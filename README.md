@@ -15,12 +15,15 @@ Both windows must use the same browser and origin on one computer. An internet c
 ## Controls
 
 - Arrows, Space, PageUp/PageDown: previous/next slide.
+- P: play/pause the selected audio sample; resume continues from the paused position.
 - R: restart the selected audio sample from zero.
 - F: fullscreen the active window. Escape exits fullscreen.
 - B: black out the audience screen without changing the selected slide.
 - G: slide overview. Home/End: first/last slide.
 
-The audience window contains only the slide after setup. Original PowerPoint links are available as moderator-only buttons. Slides are rendered static images: original animations, timed transitions and click-to-reveal effects are not reproduced.
+The audience window contains only the slide after setup. Original PowerPoint links are available as moderator-only buttons. The first audio track starts from the beginning whenever the moderator enters an audio slide; navigation starts it in the same user interaction to improve browser autoplay reliability. Use P to pause/resume, the seek bar to move within a track, R to restart it, and Stop to reset it to zero. If a browser blocks the initial autoplay, click Přehrát once in the moderator console.
+
+Slides are rendered static images: original PowerPoint animations, timed transitions and click-to-reveal effects are not reproduced. The audience window is silent by design; audio plays from the moderator computer's selected speakers or HDMI output.
 
 ## Edit or extend the deck through GitHub/GPT
 
