@@ -13,9 +13,9 @@ describe('Original quiz deck integrity', () => {
   it('resolves every slide image and audio file through its asset pointer', () => {
     expect(slides).toHaveLength(registry.length);
     for (const slide of slides) {
-      expect(slide.image.startsWith('http')).toBe(true);
+      expect(slide.image.startsWith('/__l5e/assets-v1/')).toBe(true);
       for (const clip of slide.audio) {
-        expect(clip.url.startsWith('http')).toBe(true);
+        expect(clip.url.startsWith('/__l5e/assets-v1/')).toBe(true);
         expect(clip.file).toBeTruthy();
         expect(clip.label.trim().length).toBeGreaterThan(0);
       }
