@@ -33,3 +33,12 @@ export async function toggleAudioPlayback(
   await audio.play();
   return 'playing';
 }
+
+
+export function resolveSessionId(
+  session: string | undefined,
+  createId: () => string,
+): string {
+  const existing = session?.trim();
+  return existing || createId();
+}

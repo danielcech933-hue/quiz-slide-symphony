@@ -8,9 +8,9 @@ Browser-based moderator-controlled presentation of the supplied 92-slide PowerPo
 2. Otevřete aplikaci a klikněte na **Otevřít promítací okno**.
 3. Přesuňte nové okno na projektor a klikněte na **Spustit promítání**.
 4. Moderátorský pult ponechte na notebooku. Zvuk se přehrává pouze zde; nastavte systémový zvukový výstup na reproduktory nebo HDMI.
-5. Pokud prohlížeč blokuje první automatický zvuk, klikněte na **Přehrát od začátku**.
+5. Pokud prohlížeč blokuje první automatický zvuk, klikněte na **Přehrát**.
 
-Both windows must use the same browser and origin on one computer. An internet connection is required for CDN media. No cross-device synchronization or offline guarantee is provided.
+Both windows must use the same browser and origin on one computer. The presenter session ID is saved in the URL, so reloading the moderator page keeps the same BroadcastChannel session as an already-open audience window. An internet connection is required for CDN media. No cross-device synchronization or offline guarantee is provided.
 
 ## Controls
 

@@ -1,8 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
-import { clampSlide, isDisplayMessage, restartAudio, toggleAudioPlayback } from '@/lib/presentation';
+import { clampSlide, isDisplayMessage, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
 describe('Presentation rules', () => {
   it('does not navigate before the first slide', () => { expect(clampSlide(0,92)).toBe(1); });
   it('does not navigate beyond the 92 original slides', () => { expect(clampSlide(93,92)).toBe(92); });
+  it('reuses the presenter session saved in the URL after a page refresh', () => {
+    const createId = vi.fn(() => 'new-session');
+    expect(resolveSessionId('existing-session', createId)).toBe('existing-session');
+    expect(createId).not.toHaveBeenCalled();
+  });
+  it('creates a session ID when the URL does not contain one yet', () => {
+    const createId = vi.fn(() => 'new-session');
+    expect(resolveSessionId('', createId)).toBe('new-session');
+    expect(createId).toHaveBeenCalledOnce();
+  });
   it('restarts the same audio from zero on every entry, including backwards and replay', async () => {
     const audio = { pause:vi.fn(), play:vi.fn().mockResolvedValue(undefined), currentTime:37, src:'original.mp3' };
     await restartAudio(audio,'original.mp3'); expect(audio.currentTime).toBe(0);

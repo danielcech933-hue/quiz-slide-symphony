@@ -6,6 +6,7 @@
 - [x] Start the first audio track from the moderator's slide-navigation interaction when entering an audio slide.
 - [x] Add explicit Play/Pause, resume, replay, stop, volume and seek controls.
 - [x] Add keyboard shortcut P for Play/Pause and R for replay.
+- [x] Persist the presenter session ID in the URL so a console reload can reconnect to the already-open audience window.
 - [x] Validate slide order, image/audio asset pointers and every internal link with automated tests.
 - [x] Run lint, tests and production build in GitHub Actions on pushes and pull requests.
 

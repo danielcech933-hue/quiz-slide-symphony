@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, AudioLines, Check, ChevronLeft, ChevronRight, CircleHelp, Clock3, ExternalLink, Grid2X2, Maximize, Monitor, Pause, Play, RotateCcw, Search, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { slides } from '@/data/deck';
 import { SlideImage } from '@/components/SlideImage';
-import { clampSlide, isDisplayMessage, restartAudio, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
+import { clampSlide, isDisplayMessage, restartAudio, resolveSessionId, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
 
 export const Route = createFileRoute('/')({
   validateSearch: z.object({ slide: z.number().default(1).catch(1), mode: z.string().default('').catch(''), session: z.string().default('').catch('') }),
@@ -74,8 +74,16 @@ function Presentation() {
 
   useEffect(() => {
     setReady(true);
-    if (!session) setSession(crypto.randomUUID());
-  }, [session]);
+    if (!session) {
+      const sessionId = resolveSessionId(search.session, () => crypto.randomUUID());
+      setSession(sessionId);
+      void navigate({
+        to: '.',
+        search: previous => ({ ...previous, session: sessionId }),
+        replace: true,
+      });
+    }
+  }, [session, search.session, navigate]);
   useEffect(() => {
     document.title = `${index} / ${slides.length} — ${display ? 'Promítání' : 'VÍM'}`;
     if (next) { const img = new Image(); img.src = next.image; }
