@@ -13,3 +13,23 @@ export function isDisplayMessage(value: unknown): value is DisplayMessage {
   if (value.type === 'hello' || value.type === 'ping' || value.type === 'bye') return true;
   return value.type === 'state' && 'slide' in value && typeof value.slide === 'number' && Number.isFinite(value.slide) && 'black' in value && typeof value.black === 'boolean';
 }
+
+
+export async function toggleAudioPlayback(
+  audio: Pick<HTMLAudioElement, 'paused' | 'pause' | 'play' | 'ended' | 'currentTime' | 'duration'>,
+): Promise<'playing' | 'paused'> {
+  if (!audio.paused) {
+    audio.pause();
+    return 'paused';
+  }
+
+  if (
+    audio.ended ||
+    (Number.isFinite(audio.duration) && audio.duration > 0 && audio.currentTime >= audio.duration)
+  ) {
+    audio.currentTime = 0;
+  }
+
+  await audio.play();
+  return 'playing';
+}
