@@ -1,29 +1,41 @@
-# Welcome to your Lovable project
+# VÍM — Kvízová režie
 
-This project was built with [Lovable](https://lovable.dev).
+Browser-based moderator-controlled presentation of the supplied 92-slide PowerPoint. No accounts or database.
 
-## Build with Lovable
+## Promítání
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+1. Připojte druhou obrazovku nebo projektor a nastavte **Rozšířit obrazovky**, nikoli duplikování.
+2. Otevřete aplikaci a klikněte na **Otevřít promítací okno**.
+3. Přesuňte nové okno na projektor a klikněte na **Spustit promítání**.
+4. Moderátorský pult ponechte na notebooku. Zvuk se přehrává pouze zde; nastavte systémový zvukový výstup na reproduktory nebo HDMI.
+5. Pokud prohlížeč blokuje první automatický zvuk, klikněte na **Přehrát od začátku**.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+Both windows must use the same browser and origin on one computer. An internet connection is required for CDN media. No cross-device synchronization or offline guarantee is provided.
+
+## Controls
+
+- Arrows, Space, PageUp/PageDown: previous/next slide.
+- R: restart the selected audio sample from zero.
+- F: fullscreen the active window. Escape exits fullscreen.
+- B: black out the audience screen without changing the selected slide.
+- G: slide overview. Home/End: first/last slide.
+
+The audience window contains only the slide after setup. Original PowerPoint links are available as moderator-only buttons. Slides are rendered static images: original animations, timed transitions and click-to-reveal effects are not reproduced.
+
+## Edit or extend the deck through GitHub/GPT
+
+`src/data/deck.json` is the editable ordered slide registry. Each entry has an id, title, image filename, optional audio sample filenames/labels, original internal links, and notes. `src/data/deck.ts` resolves filenames against CDN asset pointers in `src/assets/`.
+
+To add/replace a slide, upload its image/audio with `lovable-assets create --file /tmp/slide.webp --filename slide-093.webp > src/assets/slide-093.webp.asset.json`, then add the registry entry. Keep ids consecutive and update links when reordering. Do not edit CDN pointer JSON manually. A newly uploaded PowerPoint can be converted and the registry replaced while preserving the player.
+
+The imported source deck was `Finální_ropracovana_verze_OPRAVA_ZVUKU.pptx`. Slide images were rendered with LibreOffice and exported to 1600×1200 WebP. Embedded MP3/WAV files and internal slide links were extracted from the original OOXML relationships. Rendering may differ from Microsoft PowerPoint in fonts and animations; compare important slides before an event.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bun run test -- --maxWorkers=2
 ```
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+TanStack Start, React, TypeScript and Tailwind CSS. Publish through Lovable for a public browser URL; saving to GitHub does not publish changes.

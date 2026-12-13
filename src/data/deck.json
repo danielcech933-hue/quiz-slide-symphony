@@ -1,0 +1,1827 @@
+[
+  {
+    "id": 1,
+    "title": "PROJEKT PODPOŘILI, PŘIPRAVILI MAKLÉŘ",
+    "audio": [
+      {
+        "file": "media1.mp3",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [],
+    "notes": "",
+    "image": "slide-001.webp"
+  },
+  {
+    "id": 2,
+    "title": "Zábavný kvíz znalostí VÍM ",
+    "audio": [],
+    "links": [
+      {
+        "label": "VÍM",
+        "slide": 3
+      }
+    ],
+    "notes": "",
+    "image": "slide-002.webp"
+  },
+  {
+    "id": 3,
+    "title": "     Začínáme hrát první kolo  VÍM ",
+    "audio": [
+      {
+        "file": "media2.mp3",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "VÍM",
+        "slide": 4
+      }
+    ],
+    "notes": "",
+    "image": "slide-003.webp"
+  },
+  {
+    "id": 4,
+    "title": "HISTORIE DIVADLO SPORT HUDBA ZEMĚPIS FYZIKA BURZA ČESKÉ BANKY EXCEL TABULKY HPP – SMLOUVY ČESKÁ TRADIČNÍ KUCHYNĚ ALKOHOL",
+    "audio": [
+      {
+        "file": "media3.mp3",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "HISTORIE",
+        "slide": 5
+      },
+      {
+        "label": "DIVADLO",
+        "slide": 6
+      },
+      {
+        "label": "SPORT",
+        "slide": 8
+      },
+      {
+        "label": "HUDBA",
+        "slide": 13
+      },
+      {
+        "label": "ZEMĚPIS",
+        "slide": 7
+      },
+      {
+        "label": "FYZIKA",
+        "slide": 11
+      },
+      {
+        "label": "BURZA",
+        "slide": 14
+      },
+      {
+        "label": "ČESKÉ BANKY",
+        "slide": 15
+      },
+      {
+        "label": "EXCEL TABULKY",
+        "slide": 16
+      },
+      {
+        "label": "HPP – SMLOUVY",
+        "slide": 17
+      },
+      {
+        "label": "ČESKÁ TRADIČNÍ KUCHYNĚ",
+        "slide": 18
+      },
+      {
+        "label": "ALKOHOL",
+        "slide": 19
+      }
+    ],
+    "notes": "",
+    "image": "slide-004.webp"
+  },
+  {
+    "id": 5,
+    "title": "V kterém roce se potopil luxusní oceánský parník třídy Olympic patřící společnosti White Star Line, velmi známý TITANIC?",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "B)  1912",
+        "slide": 9
+      },
+      {
+        "label": "A)  1911",
+        "slide": 10
+      },
+      {
+        "label": "C)  1913",
+        "slide": 10
+      },
+      {
+        "label": "D)  1914",
+        "slide": 10
+      }
+    ],
+    "notes": "",
+    "image": "slide-005.webp"
+  },
+  {
+    "id": 6,
+    "title": "V jakém státě bylo založeno divadlo MCHAT? A)  Bělorusko   B)  Ukrajina C)  Rusko D)  Lotyšsko",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "A)  Bělorusko",
+        "slide": 10
+      },
+      {
+        "label": "B)  Ukrajina",
+        "slide": 10
+      },
+      {
+        "label": "C)  Rusko",
+        "slide": 9
+      },
+      {
+        "label": "D)  Lotyšsko",
+        "slide": 10
+      }
+    ],
+    "notes": "",
+    "image": "slide-006.webp"
+  },
+  {
+    "id": 7,
+    "title": "Jaký je úřední jazyk Guatemaly? A)  Gruzínsky  B) Estonsky C)  Katalánsky  D)   Španělsky",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "A)  Gruzínsky",
+        "slide": 10
+      },
+      {
+        "label": "B) Estonsky",
+        "slide": 10
+      },
+      {
+        "label": "C)  Katalánsky",
+        "slide": 10
+      },
+      {
+        "label": "D)   Španělsky",
+        "slide": 9
+      }
+    ],
+    "notes": "",
+    "image": "slide-007.webp"
+  },
+  {
+    "id": 8,
+    "title": "Název fotbalového klubu Arsenal: A) City   B) Albion C) FC  D) United",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "A) City",
+        "slide": 10
+      },
+      {
+        "label": "B) Albion",
+        "slide": 10
+      },
+      {
+        "label": "C) FC",
+        "slide": 9
+      },
+      {
+        "label": "D) United",
+        "slide": 10
+      }
+    ],
+    "notes": "",
+    "image": "slide-008.webp"
+  },
+  {
+    "id": 9,
+    "title": "FTD POKRAČOVAT DO 2. KOLA  →",
+    "audio": [
+      {
+        "file": "media5.mp3",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "FTD",
+        "slide": 4
+      },
+      {
+        "label": "POKRAČOVAT DO 2. KOLA  →",
+        "slide": 20
+      }
+    ],
+    "notes": "",
+    "image": "slide-009.webp"
+  },
+  {
+    "id": 10,
+    "title": "FTD POKRAČOVAT DO 2. KOLA  →",
+    "audio": [
+      {
+        "file": "media6.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "FTD",
+        "slide": 4
+      },
+      {
+        "label": "POKRAČOVAT DO 2. KOLA  →",
+        "slide": 20
+      }
+    ],
+    "notes": "",
+    "image": "slide-010.webp"
+  },
+  {
+    "id": 11,
+    "title": "Isaac Newton trpěl velmi zvláštní fobií, co to bylo? A)  Karnofobie  – z masa   B)  Makrofobie  – z dlouhého čekání  C) ",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "A)  Karnofobie  – z masa",
+        "slide": 10
+      },
+      {
+        "label": "B)  Makrofobie  – z dlouhého čekání",
+        "slide": 10
+      },
+      {
+        "label": "C)   Peladofobie  – od plešatých lidí",
+        "slide": 10
+      },
+      {
+        "label": "D)  Helifobie  – ze slunečního světla",
+        "slide": 9
+      }
+    ],
+    "notes": "",
+    "image": "slide-011.webp"
+  },
+  {
+    "id": 12,
+    "title": "HISTORIE DIVADLO ZEMĚPIS SPORT FYZIKA HUDBA",
+    "audio": [],
+    "links": [
+      {
+        "label": "HISTORIE",
+        "slide": 5
+      },
+      {
+        "label": "DIVADLO",
+        "slide": 6
+      },
+      {
+        "label": "ZEMĚPIS",
+        "slide": 7
+      },
+      {
+        "label": "SPORT",
+        "slide": 8
+      },
+      {
+        "label": "FYZIKA",
+        "slide": 11
+      },
+      {
+        "label": "HUDBA",
+        "slide": 13
+      }
+    ],
+    "notes": "",
+    "image": "slide-012.webp"
+  },
+  {
+    "id": 13,
+    "title": "V jaké kapele hrál zpěvák Robie Williams? A) Take That  B) Backstreet Boys  C)  U2     D) Nickelback",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "A) Take That",
+        "slide": 9
+      },
+      {
+        "label": "B) Backstreet Boys",
+        "slide": 10
+      },
+      {
+        "label": "C)  U2",
+        "slide": 10
+      },
+      {
+        "label": "D) Nickelback",
+        "slide": 10
+      }
+    ],
+    "notes": "",
+    "image": "slide-013.webp"
+  },
+  {
+    "id": 14,
+    "title": "Co znamená zkratka IPO na akciovém trhu? B)  Převod peněz mezi účty A)  Průměrná cena obchodovaného titulu C)  První veř",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "B)  Převod peněz mezi účty",
+        "slide": 10
+      },
+      {
+        "label": "A)  Průměrná cena obchodovaného titulu",
+        "slide": 10
+      },
+      {
+        "label": "C)  První veřejná nabídka akcií",
+        "slide": 9
+      },
+      {
+        "label": "D)  Povinný investiční účet",
+        "slide": 10
+      }
+    ],
+    "notes": "",
+    "image": "slide-014.webp"
+  },
+  {
+    "id": 15,
+    "title": "Která instituce v Česku vydává české bankovky a mince? B)  Česká národní banka A)  Ministerstvo financí ČR C)  Česká spo",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "B)  Česká národní banka",
+        "slide": 9
+      },
+      {
+        "label": "A)  Ministerstvo financí ČR",
+        "slide": 10
+      },
+      {
+        "label": "C)  Česká spořitelna",
+        "slide": 10
+      },
+      {
+        "label": "D)  Finanční úřad",
+        "slide": 10
+      }
+    ],
+    "notes": "",
+    "image": "slide-015.webp"
+  },
+  {
+    "id": 16,
+    "title": "Jakým znakem musí v Excelu začínat běžný vzorec? B)  Znakem procenta (%) A)  Mřížkou (#) C)  Hvězdičkou (*) D)  Rovná se",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "B)  Znakem procenta (%)",
+        "slide": 10
+      },
+      {
+        "label": "A)  Mřížkou (#)",
+        "slide": 10
+      },
+      {
+        "label": "C)  Hvězdičkou (*)",
+        "slide": 10
+      },
+      {
+        "label": "D)  Rovná se (=)",
+        "slide": 9
+      }
+    ],
+    "notes": "",
+    "image": "slide-016.webp"
+  },
+  {
+    "id": 17,
+    "title": "Který dokument zakládá pracovní poměr (běžně označovaný jako HPP)? B)  Faktura A)  Pracovní smlouva C)  Dohoda o provede",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "B)  Faktura",
+        "slide": 10
+      },
+      {
+        "label": "A)  Pracovní smlouva",
+        "slide": 9
+      },
+      {
+        "label": "C)  Dohoda o provedení práce",
+        "slide": 10
+      },
+      {
+        "label": "D)  Objednávka služeb",
+        "slide": 10
+      }
+    ],
+    "notes": "",
+    "image": "slide-017.webp"
+  },
+  {
+    "id": 18,
+    "title": "Která příloha se tradičně podává ke svíčkové na smetaně? B)  Houskový knedlík A)  Bramborové placky C)  Těstoviny D)  Rý",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "B)  Houskový knedlík",
+        "slide": 9
+      },
+      {
+        "label": "A)  Bramborové placky",
+        "slide": 10
+      },
+      {
+        "label": "C)  Těstoviny",
+        "slide": 10
+      },
+      {
+        "label": "D)  Rýže",
+        "slide": 10
+      }
+    ],
+    "notes": "",
+    "image": "slide-018.webp"
+  },
+  {
+    "id": 19,
+    "title": "Z jakého ovoce se tradičně vyrábí pravá slivovice? B)  Z hrušek A)  Z jablek C)  Ze švestek D)  Z meruněk",
+    "audio": [
+      {
+        "file": "media4.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "B)  Z hrušek",
+        "slide": 10
+      },
+      {
+        "label": "A)  Z jablek",
+        "slide": 10
+      },
+      {
+        "label": "C)  Ze švestek",
+        "slide": 9
+      },
+      {
+        "label": "D)  Z meruněk",
+        "slide": 10
+      }
+    ],
+    "notes": "",
+    "image": "slide-019.webp"
+  },
+  {
+    "id": 20,
+    "title": "     Začínáme hrát druhé kolo  VÍM  ZAČÍT 2. KOLO  →",
+    "audio": [
+      {
+        "file": "media2.mp3",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "ZAČÍT 2. KOLO  →",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-020.webp"
+  },
+  {
+    "id": 21,
+    "title": "1 2 3 4 5 6 7 8 9 10 11 12",
+    "audio": [],
+    "links": [
+      {
+        "label": "1",
+        "slide": 22
+      },
+      {
+        "label": "2",
+        "slide": 23
+      },
+      {
+        "label": "3",
+        "slide": 31
+      },
+      {
+        "label": "4",
+        "slide": 39
+      },
+      {
+        "label": "5",
+        "slide": 47
+      },
+      {
+        "label": "6",
+        "slide": 55
+      },
+      {
+        "label": "7",
+        "slide": 58
+      },
+      {
+        "label": "8",
+        "slide": 61
+      },
+      {
+        "label": "9",
+        "slide": 69
+      },
+      {
+        "label": "10",
+        "slide": 77
+      },
+      {
+        "label": "11",
+        "slide": 85
+      },
+      {
+        "label": "12",
+        "slide": 86
+      }
+    ],
+    "notes": "",
+    "image": "slide-021.webp"
+  },
+  {
+    "id": 22,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI SOUNDTRACK (5 UKÁZEK)",
+    "audio": [
+      {
+        "file": "media7.mp3",
+        "label": "Ukázka 1"
+      },
+      {
+        "file": "media8.mp3",
+        "label": "Ukázka 2"
+      },
+      {
+        "file": "media9.mp3",
+        "label": "Ukázka 3"
+      },
+      {
+        "file": "media10.mp3",
+        "label": "Ukázka 4"
+      },
+      {
+        "file": "media11.mp3",
+        "label": "Ukázka 5"
+      }
+    ],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-022.webp"
+  },
+  {
+    "id": 23,
+    "title": "TIPY HÁDAT Máte na to 5 sekund Uvidíš 5 vlajek, každá se ukáže na 5 sekund SPUSTIT ▶ FTD $",
+    "audio": [],
+    "links": [
+      {
+        "label": "SPUSTIT ▶",
+        "slide": 24
+      },
+      {
+        "label": "FTD $",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-023.webp"
+  },
+  {
+    "id": 24,
+    "title": "HÁDEJ VLAJKU 01 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-024.webp"
+  },
+  {
+    "id": 25,
+    "title": "HÁDEJ VLAJKU 02 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-025.webp"
+  },
+  {
+    "id": 26,
+    "title": "HÁDEJ VLAJKU 03 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-026.webp"
+  },
+  {
+    "id": 27,
+    "title": "HÁDEJ VLAJKU 04 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-027.webp"
+  },
+  {
+    "id": 28,
+    "title": "HÁDEJ VLAJKU 05 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-028.webp"
+  },
+  {
+    "id": 29,
+    "title": "VLAJKOVÁ VÝZVA DOKONČENA Chcete zkontrolovat správné odpovědi? REKAP →",
+    "audio": [],
+    "links": [
+      {
+        "label": "REKAP →",
+        "slide": 30
+      }
+    ],
+    "notes": "",
+    "image": "slide-029.webp"
+  },
+  {
+    "id": 30,
+    "title": "REKAPITULACE – SPRÁVNÉ ODPOVĚDI 1 Estonsko 2 Malta 3 Španělsko 4 Írán 5 Rumunsko ← ZPĚT NA VÝBĚR",
+    "audio": [],
+    "links": [
+      {
+        "label": "← ZPĚT NA VÝBĚR",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-030.webp"
+  },
+  {
+    "id": 31,
+    "title": "UHÁDNI 5 HLAVNÍCH MĚST Máte na to 5 sekund Uvidíš 5 států, každý se ukáže na 5 sekund SPUSTIT ▶ FTD $",
+    "audio": [],
+    "links": [
+      {
+        "label": "SPUSTIT ▶",
+        "slide": 32
+      },
+      {
+        "label": "FTD $",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-031.webp"
+  },
+  {
+    "id": 32,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 01 / 05 ŠPANĚLSKO 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-032.webp"
+  },
+  {
+    "id": 33,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 02 / 05 LOTYŠSKO 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-033.webp"
+  },
+  {
+    "id": 34,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 03 / 05 KANADA 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-034.webp"
+  },
+  {
+    "id": 35,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 04 / 05 THAJSKO 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-035.webp"
+  },
+  {
+    "id": 36,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 05 / 05 VIETNAM 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-036.webp"
+  },
+  {
+    "id": 37,
+    "title": "FTD $ UKONČIT 2. KOLO  → PĚT UKÁZEK DOKONČENO HLAVNÍ MĚSTA REKAP →",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "REKAP →",
+        "slide": 38
+      }
+    ],
+    "notes": "",
+    "image": "slide-037.webp"
+  },
+  {
+    "id": 38,
+    "title": "FTD $ UKONČIT 2. KOLO  →  REKAPITULACE HLAVNÍCH MĚST ŠPANĚLSKO – MADRID LOTYŠSKO – RIGA KANADA – OTTAWA THAJSKO – BANGKO",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-038.webp"
+  },
+  {
+    "id": 39,
+    "title": "UHÁDNI 5 OBRYSŮ STÁTŮ Připraveni? SPUSTIT ▶ FTD $",
+    "audio": [],
+    "links": [
+      {
+        "label": "SPUSTIT ▶",
+        "slide": 40
+      },
+      {
+        "label": "FTD $",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-039.webp"
+  },
+  {
+    "id": 40,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 01 / 05 7 6 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-040.webp"
+  },
+  {
+    "id": 41,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 02 / 05 7 6 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-041.webp"
+  },
+  {
+    "id": 42,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 03 / 05 7 6 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-042.webp"
+  },
+  {
+    "id": 43,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 04 / 05 7 6 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-043.webp"
+  },
+  {
+    "id": 44,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 05 / 05 7 6 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-044.webp"
+  },
+  {
+    "id": 45,
+    "title": "FTD $ UKONČIT 2. KOLO  → PĚT UKÁZEK DOKONČENO OBRYSY STÁTŮ REKAP →",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "REKAP →",
+        "slide": 46
+      }
+    ],
+    "notes": "",
+    "image": "slide-045.webp"
+  },
+  {
+    "id": 46,
+    "title": "FTD $ UKONČIT 2. KOLO  → SLIDE 25 – REKAPITULACE STÁTŮ A SOUSEDŮ NORSKO SOUSEDÉ: ŠVÉDSKO • FINSKO • RUSKO KYPR OKOLÍ: TU",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-046.webp"
+  },
+  {
+    "id": 47,
+    "title": "UHÁDNI 5 TICKERŮ Připraveni? SPUSTIT ▶ FTD $",
+    "audio": [],
+    "links": [
+      {
+        "label": "SPUSTIT ▶",
+        "slide": 48
+      },
+      {
+        "label": "FTD $",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-047.webp"
+  },
+  {
+    "id": 48,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 01 / 05 WMT 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-048.webp"
+  },
+  {
+    "id": 49,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 02 / 05 JPY / TRY 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-049.webp"
+  },
+  {
+    "id": 50,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 03 / 05 ZW 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-050.webp"
+  },
+  {
+    "id": 51,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 04 / 05 MDLZ 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-051.webp"
+  },
+  {
+    "id": 52,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 05 / 05 PRASÁTKO 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-052.webp"
+  },
+  {
+    "id": 53,
+    "title": "FTD $ UKONČIT 2. KOLO  → PĚT UKÁZEK DOKONČENO TICKERY REKAP →",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "REKAP →",
+        "slide": 54
+      }
+    ],
+    "notes": "",
+    "image": "slide-053.webp"
+  },
+  {
+    "id": 54,
+    "title": "FTD $ UKONČIT 2. KOLO  → SLIDE 26 – REKAPITULACE TICKERŮ WMT Walmart Inc. Americký maloobchodní řetězec JPY / TRY Japons",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-054.webp"
+  },
+  {
+    "id": 55,
+    "title": "UHÁDNI INTERPRETA A PÍSNIČKU Připraveni? SPUSTIT  ▶ FTD $",
+    "audio": [],
+    "links": [
+      {
+        "label": "SPUSTIT  ▶",
+        "slide": 56
+      },
+      {
+        "label": "FTD $",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-055.webp"
+  },
+  {
+    "id": 56,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI INTERPRETA A PÍSNIČKU (DOHROMADY 6 BODŮ) REKAPITULACE ORIGINÁLŮ  →",
+    "audio": [
+      {
+        "file": "media12.mp3",
+        "label": "Ukázka 1"
+      },
+      {
+        "file": "media13.mp3",
+        "label": "Ukázka 2"
+      },
+      {
+        "file": "media14.mp3",
+        "label": "Ukázka 3"
+      }
+    ],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "REKAPITULACE ORIGINÁLŮ  →",
+        "slide": 57
+      }
+    ],
+    "notes": "",
+    "image": "slide-056.webp"
+  },
+  {
+    "id": 57,
+    "title": "← ZPĚT NA KVÍZ UKONČIT 2. KOLO  → REKAPITULACE – ORIGINÁLNÍ VERZE ABBA • ELÁN • QUEEN Zpět na výběr ",
+    "audio": [
+      {
+        "file": "media15.mp3",
+        "label": "Ukázka 1"
+      },
+      {
+        "file": "media16.mp3",
+        "label": "Ukázka 2"
+      },
+      {
+        "file": "media17.mp3",
+        "label": "Ukázka 3"
+      }
+    ],
+    "links": [
+      {
+        "label": "← ZPĚT NA KVÍZ",
+        "slide": 56
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "Zpět na výběr",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-057.webp"
+  },
+  {
+    "id": 58,
+    "title": "UHÁDNI 5 HLÁŠEK Z FILMŮ Připraveni? SPUSTIT  ▶ FTD $",
+    "audio": [],
+    "links": [
+      {
+        "label": "SPUSTIT  ▶",
+        "slide": 59
+      },
+      {
+        "label": "FTD $",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-058.webp"
+  },
+  {
+    "id": 59,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLÁŠEK Z FILMŮ REKAPITULACE FILMOVÝCH HLÁŠEK  →",
+    "audio": [
+      {
+        "file": "media18.mp3",
+        "label": "Ukázka 1"
+      },
+      {
+        "file": "media19.mp3",
+        "label": "Ukázka 2"
+      },
+      {
+        "file": "media20.mp3",
+        "label": "Ukázka 3"
+      },
+      {
+        "file": "media21.mp3",
+        "label": "Ukázka 4"
+      },
+      {
+        "file": "media22.mp3",
+        "label": "Ukázka 5"
+      }
+    ],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "REKAPITULACE FILMOVÝCH HLÁŠEK  →",
+        "slide": 60
+      }
+    ],
+    "notes": "",
+    "image": "slide-059.webp"
+  },
+  {
+    "id": 60,
+    "title": "UKONČIT 2. KOLO  → REKAPITULACE – HLÁŠKY Z FILMŮ ← ZPĚT NA VÝBĚR HLÁŠKA 1 NÁZEV FILMU DOPLNIT HLÁŠKA 2 NÁZEV FILMU DOPLN",
+    "audio": [],
+    "links": [
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "← ZPĚT NA VÝBĚR",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-060.webp"
+  },
+  {
+    "id": 61,
+    "title": "HÁDEJ VLAJKU Připraveni? SPUSTIT  ▶ FTD $",
+    "audio": [],
+    "links": [
+      {
+        "label": "SPUSTIT  ▶",
+        "slide": 62
+      },
+      {
+        "label": "FTD $",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-061.webp"
+  },
+  {
+    "id": 62,
+    "title": "HÁDEJ VLAJKU 01 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-062.webp"
+  },
+  {
+    "id": 63,
+    "title": "HÁDEJ VLAJKU 02 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-063.webp"
+  },
+  {
+    "id": 64,
+    "title": "HÁDEJ VLAJKU 03 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-064.webp"
+  },
+  {
+    "id": 65,
+    "title": "HÁDEJ VLAJKU 04 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-065.webp"
+  },
+  {
+    "id": 66,
+    "title": "HÁDEJ VLAJKU 05 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-066.webp"
+  },
+  {
+    "id": 67,
+    "title": "VLAJKOVÁ VÝZVA DOKONČENA Chcete zkontrolovat správné odpovědi? REKAP →",
+    "audio": [],
+    "links": [
+      {
+        "label": "REKAP →",
+        "slide": 68
+      }
+    ],
+    "notes": "",
+    "image": "slide-067.webp"
+  },
+  {
+    "id": 68,
+    "title": "REKAPITULACE – SPRÁVNÉ ODPOVĚDI 1 Itálie 2 Lichtenštejnsko 3 Alžírsko 4 Bulharsko 5 Irsko ← ZPĚT NA VÝBĚR",
+    "audio": [],
+    "links": [
+      {
+        "label": "← ZPĚT NA VÝBĚR",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-068.webp"
+  },
+  {
+    "id": 69,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ SPUSTIT ▶",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "SPUSTIT ▶",
+        "slide": 70
+      }
+    ],
+    "notes": "",
+    "image": "slide-069.webp"
+  },
+  {
+    "id": 70,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 01 / 05 KO 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-070.webp"
+  },
+  {
+    "id": 71,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 02 / 05 AXP 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-071.webp"
+  },
+  {
+    "id": 72,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 03 / 05 DIS 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-072.webp"
+  },
+  {
+    "id": 73,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 04 / 05 NKE 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-073.webp"
+  },
+  {
+    "id": 74,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 05 / 05 PEP 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-074.webp"
+  },
+  {
+    "id": 75,
+    "title": "FTD $ UKONČIT 2. KOLO  → PĚT UKÁZEK DOKONČENO TICKERY REKAP →",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "REKAP →",
+        "slide": 76
+      }
+    ],
+    "notes": "",
+    "image": "slide-075.webp"
+  },
+  {
+    "id": 76,
+    "title": "FTD $ UKONČIT 2. KOLO  → SLIDE 62 – REKAPITULACE TICKERŮ KO Společnost Coca-Cola Nápoje a nealkoholické nápoje AXP Ameri",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "ZPĚT NA VÝBĚR  →",
+        "slide": 21
+      }
+    ],
+    "notes": "",
+    "image": "slide-076.webp"
+  },
+  {
+    "id": 77,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST SPUSTIT ▶",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "SPUSTIT ▶",
+        "slide": 78
+      }
+    ],
+    "notes": "",
+    "image": "slide-077.webp"
+  },
+  {
+    "id": 78,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 01 / 05 FINSKO 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-078.webp"
+  },
+  {
+    "id": 79,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 02 / 05 SLOVINSKO 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-079.webp"
+  },
+  {
+    "id": 80,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 03 / 05 KAZACHSTÁN 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-080.webp"
+  },
+  {
+    "id": 81,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 04 / 05 JIŽNÍ KOREA 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-081.webp"
+  },
+  {
+    "id": 82,
+    "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 05 / 05 NĚMECKO 5 4 3 2 1",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-082.webp"
+  },
+  {
+    "id": 83,
+    "title": "FTD $ UKONČIT 2. KOLO  → PĚT ZEMÍ DOKONČENO HLAVNÍ MĚSTA REKAP →",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      },
+      {
+        "label": "REKAP →",
+        "slide": 84
+      }
+    ],
+    "notes": "",
+    "image": "slide-083.webp"
+  },
+  {
+    "id": 84,
+    "title": "FTD $ UKONČIT 2. KOLO  → SLIDE 70 – REKAPITULACE HLAVNÍCH MĚST FINSKO – HELSINKY SLOVINSKO – LUBLAŇ KAZACHSTÁN – ASTANA ",
+    "audio": [],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-084.webp"
+  },
+  {
+    "id": 85,
+    "title": "7 7 JACKPOT! ZLATÁ CIHLA + 5 BODŮ FTD $ UKONČIT 2. KOLO  →",
+    "audio": [
+      {
+        "file": "media23.wav",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-085.webp"
+  },
+  {
+    "id": 86,
+    "title": "FTD $ UKONČIT 2. KOLO  → MÍNUS 5 BODŮ",
+    "audio": [
+      {
+        "file": "media25.mp3",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "FTD $",
+        "slide": 21
+      },
+      {
+        "label": "UKONČIT 2. KOLO  →",
+        "slide": 87
+      }
+    ],
+    "notes": "",
+    "image": "slide-086.webp"
+  },
+  {
+    "id": 87,
+    "title": "    Začínáme hrát třetí kolo  VÍM  ZAČÍT 3. KOLO  →",
+    "audio": [
+      {
+        "file": "media2.mp3",
+        "label": "Zvuk snímku"
+      }
+    ],
+    "links": [
+      {
+        "label": "ZAČÍT 3. KOLO  →",
+        "slide": 88
+      }
+    ],
+    "notes": "",
+    "image": "slide-087.webp"
+  },
+  {
+    "id": 88,
+    "title": "PŘEKVAPENÍ č. 1. PŘEKVAPENÍ č. 2.",
+    "audio": [],
+    "links": [
+      {
+        "label": "PŘEKVAPENÍ č. 1.",
+        "slide": 89
+      },
+      {
+        "label": "PŘEKVAPENÍ č. 2.",
+        "slide": 90
+      }
+    ],
+    "notes": "",
+    "image": "slide-088.webp"
+  },
+  {
+    "id": 89,
+    "title": "     KANADA      V. BRITÁNIE      LIBANON         ANGOLA   MONGOLSKO       IZRAEL        KAMERUN          SÚDÁN    KOSTA",
+    "audio": [],
+    "links": [
+      {
+        "label": "← ZPĚT NA PŘEKVAPENÍ",
+        "slide": 88
+      }
+    ],
+    "notes": "",
+    "image": "slide-089.webp"
+  },
+  {
+    "id": 90,
+    "title": "Soundtrack ← ZPĚT NA PŘEKVAPENÍ POKRAČOVAT  →",
+    "audio": [],
+    "links": [
+      {
+        "label": "← ZPĚT NA PŘEKVAPENÍ",
+        "slide": 88
+      },
+      {
+        "label": "POKRAČOVAT  →",
+        "slide": 91
+      }
+    ],
+    "notes": "",
+    "image": "slide-090.webp"
+  },
+  {
+    "id": 91,
+    "title": "0:01 SLOVO 1:00 0:30 0:15 0:05 0:03 0:02 KONEC",
+    "audio": [],
+    "links": [
+      {
+        "label": "KONEC",
+        "slide": 92
+      }
+    ],
+    "notes": "",
+    "image": "slide-091.webp"
+  },
+  {
+    "id": 92,
+    "title": "DĚKUJEME ZA POZORNOST PŘEJEME VÁM HEZKÝ VEČER NIKOLAS KADLUBJAK  •  RENKEI  •  BRANDLIFT  •  SIRIS BROKER",
+    "audio": [],
+    "links": [],
+    "notes": "",
+    "image": "slide-092.webp"
+  }
+]
