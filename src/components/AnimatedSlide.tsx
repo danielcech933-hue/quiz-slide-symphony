@@ -160,7 +160,7 @@ export function AnimatedSlide({
               <g
                 key={link?.label ?? index}
                 className="category-card-enter"
-                style={{ animationDuration: `${item.durationMs ?? 800}ms`, animationDelay: `${delay}ms` }}
+                style={{ animationDuration: `${item.durationMs ?? 800}ms`, animationDelay: `${delay}ms`, cursor: link ? "pointer" : "default" }}
                 role={link ? "button" : undefined}
                 tabIndex={link ? 0 : -1}
                 aria-label={link?.label}
@@ -175,7 +175,6 @@ export function AnimatedSlide({
                     onNavigate?.(link.slide);
                   }
                 }}
-                style={{ cursor: link ? "pointer" : "default" }}
               >
                 <rect x={x - 3} y={y + 3} width={width + 6} height={height + 8} rx="48" fill="#087db0" opacity=".8" filter={`url(#blue-glow-${slide.id})`} />
                 <rect x={x} y={y} width={width} height={height} rx="46" fill={`url(#gold-${slide.id})`} stroke="#e9ad00" strokeWidth="2" />
@@ -191,8 +190,8 @@ export function AnimatedSlide({
             const link = answerLink(slide, letter);
             const label = link?.label ?? `${letter})`;
             const [x, y, width, height] = item.rect;
-            const letterPart = label.match(/^\\s*[A-D]\\s*\\)/)?.[0]?.trim() ?? `${letter})`;
-            const rest = label.slice(label.indexOf(letterPart) + letterPart.length).trim();
+            const letterPart = `${letter})`;
+            const rest = label.trimStart().slice(letterPart.length).trim();
             return (
               <g
                 key={letter}
