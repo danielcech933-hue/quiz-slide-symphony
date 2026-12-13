@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import registry from '@/data/deck.json';
 import { slides } from '@/data/deck';
+import { animationManifest } from '@/data/animationManifest';
 
 describe('Original quiz deck integrity', () => {
   it('contains the complete 92-slide source deck in consecutive order', () => {
@@ -22,6 +23,16 @@ describe('Original quiz deck integrity', () => {
     }
   });
 
+  it('restores interactive animation definitions for answer, countdown and ending slides', () => {
+    expect(animationManifest[4]?.kind).toBe("categories");
+    expect(animationManifest[5]?.items).toHaveLength(4);
+    expect(animationManifest[24]?.transition?.autoAdvanceMs).toBe(5000);
+    expect(animationManifest[40]?.transition?.autoAdvanceMs).toBe(7000);
+    expect(animationManifest[59]?.items).toHaveLength(5);
+    expect(animationManifest[89]?.items).toHaveLength(16);
+    expect(animationManifest[90]?.kind).toBe("soundtrack-title");
+    expect(animationManifest[91]?.timerDelaysMs).toEqual([0, 30000, 45000, 50000, 53000, 55000, 56000]);
+  });
   it('keeps every internal navigation target inside the deck', () => {
     const ids = new Set(registry.map((slide) => slide.id));
     for (const slide of registry) {

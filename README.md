@@ -23,7 +23,7 @@ Both windows must use the same browser and origin on one computer. The presenter
 
 The audience window contains only the slide after setup. Original PowerPoint links are available as moderator-only buttons. The first audio track starts from the beginning whenever the moderator enters an audio slide; navigation starts it in the same user interaction to improve browser autoplay reliability. Use P to pause/resume, the seek bar to move within a track, R to restart it, and Stop to reset it to zero. If a browser blocks the initial autoplay, click Přehrát once in the moderator console.
 
-Slides are rendered static images: original PowerPoint animations, timed transitions and click-to-reveal effects are not reproduced. The audience window is silent by design; audio plays from the moderator computer's selected speakers or HDMI output.
+The original PowerPoint motion has been rebuilt in the browser for the animated slide families: category tiles, answers, countdown rounds, the five audio buttons, the flag-label reveal and the two final screens. The audience window receives the same animation step and timestamps from the moderator, so both screens stay in sync. The audience window is silent by design; audio plays from the moderator computer's selected speakers or HDMI output.
 
 ## Edit or extend the deck through GitHub/GPT
 

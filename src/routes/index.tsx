@@ -4,10 +4,20 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, AudioLines, Check, ChevronLeft, ChevronRight, CircleHelp, Clock3, ExternalLink, Grid2X2, Maximize, Monitor, Pause, Play, RotateCcw, Search, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { slides } from '@/data/deck';
 import { SlideImage } from '@/components/SlideImage';
+import { AnimatedSlide } from '@/components/AnimatedSlide';
+import { animationManifest } from '@/data/animationManifest';
 import { clampSlide, isDisplayMessage, restartAudio, resolveSessionId, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
 
 export const Route = createFileRoute('/')({
-  validateSearch: z.object({ slide: z.number().default(1).catch(1), mode: z.string().default('').catch(''), session: z.string().default('').catch('') }),
+  validateSearch: z.object({
+    slide: z.number().default(1).catch(1),
+    mode: z.string().default('').catch(''),
+    session: z.string().default('').catch(''),
+    step: z.number().default(0).catch(0),
+    enteredAt: z.number().default(0).catch(0),
+    revealStartedAt: z.number().default(0).catch(0),
+    timerStartedAt: z.number().default(0).catch(0),
+  }),
   head: () => ({ meta: [{ title: 'VÍM — Moderátorský pult' }, { name: 'description', content: 'Původní kvízová prezentace. Moderátorský pult, zvukové ukázky a čisté promítání na druhou obrazovku.' }, { property: 'og:title', content: 'VÍM — Kvíz pod vaší kontrolou' }, { property: 'og:description', content: '92 původních snímků, zvukové ukázky a oddělené promítací okno.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
   component: Presentation,
 });
@@ -20,6 +30,10 @@ function Presentation() {
   const slide = slides[index - 1]!;
   const next = slides[index];
   const [session, setSession] = useState(search.session);
+  const [animationStep, setAnimationStep] = useState(search.step);
+  const [enteredAt, setEnteredAt] = useState(search.enteredAt || Date.now());
+  const [revealStartedAt, setRevealStartedAt] = useState<number | null>(search.revealStartedAt || null);
+  const [timerStartedAt, setTimerStartedAt] = useState<number | null>(search.timerStartedAt || null);
   const [connected, setConnected] = useState(false);
   const [black, setBlack] = useState(false);
   const [started, setStarted] = useState(false);
@@ -40,14 +54,23 @@ function Presentation() {
   const output = useRef<Window | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const prestartedSlide = useRef<number | null>(null);
-  const state = useRef({ slide: index, black });
+  const state = useRef({ slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt });
   const lastSeen = useRef(0);
   const touchX = useRef<number | null>(null);
-  const currentState = { slide: index, black };
+  const currentState = { slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt };
   useEffect(() => { state.current = currentState; });
   const go = useCallback((value: number) => {
     const targetId = clampSlide(value, slides.length);
     const targetSlide = slides[targetId - 1];
+    const changedSlide = targetId !== state.current.slide;
+    const timestamp = Date.now();
+
+    if (changedSlide) {
+      setAnimationStep(0);
+      setEnteredAt(timestamp);
+      setRevealStartedAt(null);
+      setTimerStartedAt(null);
+    }
 
     // Start audio in the same user interaction as navigation. This preserves the
     // browser's user-activation grant, unlike relying only on a later React effect.
@@ -57,7 +80,7 @@ function Presentation() {
       setDuration(0);
       setNotice('');
 
-      if (targetSlide?.audio[0] && audio.current) {
+      if (targetSlide?.audio[0] && animationManifest[targetId]?.kind !== "audio-buttons" && audio.current) {
         prestartedSlide.current = targetId;
         void restartAudio(audio.current, targetSlide.audio[0].url).catch(() => {
           setNotice('Automatické přehrání prohlížeč zablokoval. Klikněte na Přehrát.');
@@ -95,7 +118,14 @@ function Presentation() {
     bc.onmessage = (event: MessageEvent<unknown>) => {
       if (!isDisplayMessage(event.data)) return;
       const message = event.data;
-      if (display && message.type === 'state') { go(message.slide); setBlack(message.black); }
+      if (display && message.type === 'state') {
+        go(message.slide);
+        setBlack(message.black);
+        setAnimationStep(message.step ?? 0);
+        setEnteredAt(message.enteredAt ?? Date.now());
+        setRevealStartedAt(message.revealStartedAt ?? null);
+        setTimerStartedAt(message.timerStartedAt ?? null);
+      }
       if (!display && (message.type === 'hello' || message.type === 'ping')) {
         lastSeen.current = Date.now(); setConnected(true);
         bc.postMessage({ type: 'state', ...state.current } satisfies DisplayMessage);
@@ -110,8 +140,16 @@ function Presentation() {
     return () => { if (display) bc.postMessage({ type: 'bye' } satisfies DisplayMessage); window.clearInterval(interval); bc.close(); channel.current = null; };
   }, [session, display, go]);
   useEffect(() => {
-    if (!display) channel.current?.postMessage({ type: 'state', slide: index, black } satisfies DisplayMessage);
-  }, [index, black, display, session]);
+    if (!display) channel.current?.postMessage({
+      type: 'state',
+      slide: index,
+      black,
+      step: animationStep,
+      enteredAt,
+      revealStartedAt,
+      timerStartedAt,
+    } satisfies DisplayMessage);
+  }, [index, black, display, session, animationStep, enteredAt, revealStartedAt, timerStartedAt]);
   useEffect(() => {
     if (!timerRunning) return;
     const interval = window.setInterval(() => setSeconds(v => v + 1), 1000);
@@ -156,19 +194,74 @@ function Presentation() {
     setAudioTime(0);
     setDuration(0);
     setNotice('');
-    if (slide.audio.length && !startedDuringNavigation) void playTrack(0);
+    if (slide.audio.length && !startedDuringNavigation && animationManifest[slide.id]?.kind !== "audio-buttons") void playTrack(0);
   }, [slide, display, playTrack]);
+  useEffect(() => {
+    const autoAdvanceMs = animationManifest[index]?.transition?.autoAdvanceMs;
+    if (display || !autoAdvanceMs) return;
+    const remaining = Math.max(0, autoAdvanceMs - (Date.now() - enteredAt));
+    const timer = window.setTimeout(() => go(index + 1), remaining);
+    return () => window.clearTimeout(timer);
+  }, [index, display, enteredAt, go]);
+
+  const advance = useCallback(() => {
+    const config = animationManifest[index];
+    if (!config?.kind) { go(index + 1); return; }
+
+    if (config.kind === "categories") {
+      if (animationStep === 0) {
+        setAnimationStep(1);
+        setRevealStartedAt(Date.now());
+      } else go(index + 1);
+      return;
+    }
+    if (config.kind === "answers") {
+      if (animationStep < (config.items?.length ?? 4)) setAnimationStep(value => value + 1);
+      else go(index + 1);
+      return;
+    }
+    if (config.kind === "country-labels") {
+      if (animationStep < (config.items?.length ?? 16)) setAnimationStep(value => value + 1);
+      else go(index + 1);
+      return;
+    }
+    if (config.kind === "soundtrack-title") {
+      if (animationStep === 0) setAnimationStep(1);
+      else go(index + 1);
+      return;
+    }
+    if (config.kind === "word-timer") {
+      if (animationStep === 0) setAnimationStep(1);
+      else if (timerStartedAt === null) {
+        setAnimationStep(2);
+        setTimerStartedAt(Date.now());
+      }
+      return;
+    }
+    go(index + 1);
+  }, [index, animationStep, timerStartedAt, go]);
+
+  const retreat = useCallback(() => {
+    if (animationStep > 0) {
+      setAnimationStep(value => Math.max(0, value - 1));
+      if (animationManifest[index]?.kind === "categories") setRevealStartedAt(null);
+      if (animationManifest[index]?.kind === "word-timer") setTimerStartedAt(null);
+    } else go(index - 1);
+  }, [animationStep, index, go]);
+
   const fullscreen = useCallback(async () => {
     try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
     catch { setNotice('Celou obrazovku otevřete klávesou F11 v promítacím okně.'); }
   }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || (e.target instanceof HTMLElement && e.target.closest('button,[role="button"]')) || e.ctrlKey || e.metaKey || e.altKey) return;
       if (['ArrowRight', 'PageDown', ' ', 'ArrowLeft', 'PageUp', 'Home', 'End'].includes(e.key)) {
         e.preventDefault();
-        if (e.key === 'Home') go(1); else if (e.key === 'End') go(slides.length);
-        else go(index + (['ArrowLeft', 'PageUp'].includes(e.key) ? -1 : 1));
+        if (e.key === 'Home') go(1);
+        else if (e.key === 'End') go(slides.length);
+        else if (['ArrowLeft', 'PageUp'].includes(e.key)) retreat();
+        else advance();
       }
       if (e.key.toLowerCase() === 'r') void playTrack(track);
       if (e.key.toLowerCase() === 'p') void toggleTrackPlayback();
@@ -179,11 +272,17 @@ function Presentation() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [go, index, playTrack, track, toggleTrackPlayback, fullscreen, display]);
+  }, [go, index, playTrack, track, toggleTrackPlayback, fullscreen, display, advance, retreat]);
   function openDisplay() {
     setNotice('');
     const url = new URL(window.location.href);
-    url.searchParams.set('mode', 'display'); url.searchParams.set('session', session); url.searchParams.set('slide', String(index));
+    url.searchParams.set('mode', 'display');
+    url.searchParams.set('session', session);
+    url.searchParams.set('slide', String(index));
+    url.searchParams.set('step', String(animationStep));
+    url.searchParams.set('enteredAt', String(enteredAt));
+    url.searchParams.set('revealStartedAt', String(revealStartedAt ?? 0));
+    url.searchParams.set('timerStartedAt', String(timerStartedAt ?? 0));
     if (output.current && !output.current.closed) { output.current.focus(); return; }
     output.current = window.open(url, `vim-${session}`, 'popup,width=1100,height=800');
     if (!output.current) setNotice('Prohlížeč zablokoval nové okno. Povolte vyskakovací okna pro tuto stránku a zkuste to znovu.');
@@ -192,7 +291,7 @@ function Presentation() {
   const filtered = slides.filter(s => `${s.id} ${s.title}`.toLowerCase().includes(filter.toLowerCase()));
 
   if (display) return <main className="audience" onTouchStart={e => { touchX.current = e.touches[0]?.clientX ?? null; }} onTouchEnd={e => { const x = e.changedTouches[0]?.clientX; if (touchX.current !== null && x !== undefined && Math.abs(x - touchX.current) > 50) go(index + (x < touchX.current ? 1 : -1)); touchX.current = null; }}>
-    {!black && <SlideImage slide={slide} priority />}
+    {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} priority />}
     {!started && <div className="audience-setup"><div><Monitor size={32}/><h1>Obrazovka pro diváky</h1><p>Přetáhněte toto okno na projektor nebo druhou obrazovku.<br/>Potom spusťte promítání. Ovládání zůstává na notebooku.</p><button className="primary-button" onClick={() => { setStarted(true); void fullscreen(); }}><Maximize size={18}/> Spustit promítání</button><p className="small-note">Zvuk přehrává moderátorský notebook. Připojte jeho zvuk k reproduktorům.</p></div></div>}
   </main>;
 
@@ -202,7 +301,22 @@ function Presentation() {
     <div className="workspace">
       <aside className="slide-sidebar"><div className="sidebar-title"><span>Vaše prezentace</span><span className="pill">{slides.length}</span></div><label className="search-box"><Search size={15}/><input aria-label="Vyhledat snímek" placeholder="Najít snímek…" value={filter} onChange={e => setFilter(e.target.value)}/><kbd>⌕</kbd></label><div className="slide-list">{filtered.map(s => <button key={s.id} className={`slide-list-item ${s.id === index ? 'selected' : ''}`} aria-label={`Přejít na snímek ${s.id}`} aria-current={s.id === index ? 'step' : undefined} onClick={() => go(s.id)}><div className="thumbnail"><SlideImage slide={s}/><span className="slide-number">{String(s.id).padStart(2,'0')}</span>{s.audio.length > 0 && <span className="thumbnail-audio"><Volume2 size={12}/></span>}</div><span className="thumbnail-title">{s.title}</span></button>)}{filtered.length === 0 && <p className="small-note">Žádný odpovídající snímek.</p>}</div><div className="sidebar-footer"><Check size={14}/> Původní PowerPoint · 92 snímků</div></aside>
       <main className="main-workspace"><div className="page-heading"><div><div className="eyebrow">VAŠE PÓDIUM. VAŠE TEMPO.</div><h1>Všechno pod kontrolou<span>.</span></h1><p>Vy řídíte kvíz. Diváci vidí jen prezentaci.</p></div><div className="session-timer"><Clock3 size={17}/><span>{formatTime(seconds)}</span><button className="icon-button" aria-label={timerRunning ? 'Pozastavit časomíru' : 'Spustit časomíru'} onClick={() => setTimerRunning(v => !v)}>{timerRunning ? <Pause size={14}/> : <Play size={14}/>}</button><button className="icon-button" aria-label="Vynulovat časomíru" onClick={() => {setSeconds(0);setTimerRunning(false);}}><RotateCcw size={14}/></button></div></div>
-      <div className="presentation-columns"><section className="current-panel"><div className="panel-caption"><span><i className="live-dot"/> AKTUÁLNĚ NA PLÁTNĚ</span><span>Snímek {index} <span className="muted-text">/ {slides.length}</span></span></div><div className={`main-stage ${black ? 'blacked' : ''}`} onTouchStart={e => {touchX.current = e.touches[0]?.clientX ?? null;}} onTouchEnd={e => { const x=e.changedTouches[0]?.clientX; if(x !== undefined && touchX.current !== null && Math.abs(x-touchX.current)>50) go(index+(x<touchX.current?1:-1)); touchX.current=null; }}><SlideImage slide={slide} priority />{black && <div className="black-indicator"><Monitor size={24}/><span>Diváci nyní vidí černou obrazovku</span></div>}</div><div className="navigation-bar"><button className="secondary-button" aria-label="Předchozí snímek" disabled={index === 1} onClick={() => go(index-1)}><ArrowLeft size={18}/><span>Předchozí</span></button><div className="slide-position"><input aria-label="Číslo snímku" type="number" key={index} min="1" max={slides.length} defaultValue={index} onBlur={e => go(Number(e.currentTarget.value))} onKeyDown={e => {if(e.key==='Enter') e.currentTarget.blur();}}/><span>/ {slides.length}</span></div><button className="next-button" aria-label="Další snímek" disabled={index === slides.length} onClick={() => go(index+1)}><span>Další snímek</span><ArrowRight size={18}/></button></div><div className="below-stage"><span><span className="keyboard-pair"><kbd>←</kbd><kbd>→</kbd></span> pro přepínání snímků</span><button className="text-button" onClick={() => setGrid(true)}><Grid2X2 size={15}/> Přehled snímků</button></div>
+      <div className="presentation-columns"><section className="current-panel"><div className="panel-caption"><span><i className="live-dot"/> AKTUÁLNĚ NA PLÁTNĚ</span><span>Snímek {index} <span className="muted-text">/ {slides.length}</span></span></div><div className={`main-stage ${black ? 'blacked' : ''}`} onClick={advance} onTouchStart={e => {touchX.current = e.touches[0]?.clientX ?? null;}} onTouchEnd={e => { const x=e.changedTouches[0]?.clientX; if(x !== undefined && touchX.current !== null && Math.abs(x-touchX.current)>50) go(index+(x<touchX.current?1:-1)); touchX.current=null; }}>
+        <AnimatedSlide
+          slide={slide}
+          step={animationStep}
+          enteredAt={enteredAt}
+          revealStartedAt={revealStartedAt}
+          timerStartedAt={timerStartedAt}
+          onNavigate={go}
+          onAudioPlay={n => {
+            if (n === track) void toggleTrackPlayback();
+            else void playTrack(n);
+          }}
+          priority
+        />
+        {black && <div className="black-indicator"><Monitor size={24}/><span>Diváci nyní vidí černou obrazovku</span></div>}
+      </div><div className="navigation-bar"><button className="secondary-button" aria-label="Předchozí snímek" disabled={index === 1} onClick={() => go(index-1)}><ArrowLeft size={18}/><span>Předchozí</span></button><div className="slide-position"><input aria-label="Číslo snímku" type="number" key={index} min="1" max={slides.length} defaultValue={index} onBlur={e => go(Number(e.currentTarget.value))} onKeyDown={e => {if(e.key==='Enter') e.currentTarget.blur();}}/><span>/ {slides.length}</span></div><button className="next-button" aria-label="Další snímek" disabled={index === slides.length} onClick={() => go(index+1)}><span>Další snímek</span><ArrowRight size={18}/></button></div><div className="below-stage"><span><span className="keyboard-pair"><kbd>←</kbd><kbd>→</kbd></span> pro přepínání snímků</span><button className="text-button" onClick={() => setGrid(true)}><Grid2X2 size={15}/> Přehled snímků</button></div>
       <section className="notes-panel"><div className="panel-caption"><span>POZNÁMKY MODERÁTORA</span><span className="private-tag">Jen pro vás</span></div><p>{slide.notes || 'Tento snímek nemá poznámky v původní prezentaci.'}</p>{slide.links.length > 0 && <div className="original-links"><span>Původní odkazy na snímku</span>{slide.links.map((link,n) => <button className="link-chip" key={`${link.slide}-${n}`} onClick={() => go(link.slide)}>{link.label}<ChevronRight size={13}/><span>{link.slide}</span></button>)}</div>}</section></section>
       <aside className="right-panels"><section className="next-panel"><div className="panel-caption"><span>NÁSLEDUJE</span><span>{next ? String(index+1).padStart(2,'0') : 'KONEC'}</span></div>{next ? <button className="next-preview" aria-label="Otevřít následující snímek" onClick={() => go(index+1)}><SlideImage slide={next}/><span className="preview-arrow"><ArrowRight size={18}/></span></button> : <div className="end-preview"><Check size={28}/><p>Konec prezentace</p></div>}<p className="next-title">{next?.title ?? 'Všech 92 snímků je za vámi.'}</p></section>
       <section className="audio-panel"><div className="panel-caption"><span><AudioLines size={15}/> ZVUK SNÍMKU</span><span className="pill">{slide.audio.length} {slide.audio.length === 1 ? 'stopa' : 'stop'}</span></div>{slide.audio.length ? <><div className={`audio-status ${playing ? 'playing' : ''}`}><div className="audio-symbol"><AudioLines size={25}/></div><div><strong>{slide.audio[track]?.label}</strong><span>{playing ? 'Právě hraje' : 'Připraveno k přehrání'}</span></div>{playing && <span className="playing-dot"/>}</div>{slide.audio.length>1 && <div className="track-list">{slide.audio.map((clip,n) => <button key={clip.url} className={`track-button ${track === n ? 'active' : ''}`} onClick={() => void playTrack(n)}><Play size={13}/>{clip.label}<span>{n+1}</span></button>)}</div>}<button
@@ -232,6 +346,6 @@ function Presentation() {
       <button className={`black-button ${black?'active':''}`} onClick={() => setBlack(v=>!v)}><Monitor size={17}/><span>{black?'Obnovit promítání':'Zatemnit plátno'}</span><kbd>B</kbd></button><div className="presenter-note"><Monitor size={17}/><p>Tohle je váš soukromý pohled.<br/><span>Diváci vaše ovládání nevidí.</span></p></div></aside></div>
       {notice && <div className="notice" role="status">{notice}<button className="icon-button" aria-label="Zavřít upozornění" onClick={()=>setNotice('')}><X size={16}/></button></div>}
       <footer className="workspace-footer"><span><i/> Připraveno na váš kvíz</span><span>Originální snímky. Žádné účty. Jen prezentace.</span></footer></main></div>
-      {(help || grid) && <div className="modal-backdrop" onClick={()=>{setHelp(false);setGrid(false);}}><section className={`modal ${grid?'grid-modal':''}`} role="dialog" aria-modal="true" aria-label={grid?'Přehled snímků':'Jak promítat'} onClick={e=>e.stopPropagation()}><div className="modal-heading"><h2>{grid?'Přehled snímků':'Připraveno k promítání'}</h2><button className="icon-button" aria-label="Zavřít" onClick={()=>{setHelp(false);setGrid(false);}}><X size={20}/></button></div>{grid?<div className="overview-grid">{slides.map(s=><button key={s.id} aria-label={`Vybrat snímek ${s.id}`} className={s.id===index?'selected':''} onClick={()=>{go(s.id);setGrid(false);}}><SlideImage slide={s}/><span>{s.id} · {s.title}</span></button>)}</div>:<><ol className="help-steps"><li>Připojte projektor a nastavte obrazovky na <strong>Rozšířit</strong>, ne Duplikovat.</li><li>Klikněte na <strong>Otevřít promítací okno</strong>, přetáhněte nové okno na projektor a zvolte <strong>Spustit promítání</strong>.</li><li>Na notebooku ovládejte snímky a zvuk. Zvukový výstup notebooku nastavte na HDMI nebo reproduktory.</li></ol><div className="shortcut-table"><span>Další / předchozí</span><span><kbd>←</kbd> <kbd>→</kbd> <kbd>Space</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd></span><span>Přehrát / pozastavit zvuk</span><kbd>P</kbd><span>Zvuk od začátku</span><kbd>R</kbd><span>Zatemnit plátno</span><kbd>B</kbd><span>Celá obrazovka aktivního okna</span><kbd>F</kbd><span>Přehled snímků</span><kbd>G</kbd></div><p className="small-note">Obě okna musí být ve stejném prohlížeči na jednom počítači. Prohlížeč může první zvuk vyžadovat spustit tlačítkem. Snímky jsou statické obrazy původní prezentace; PowerPoint animace a časované přechody nejsou součástí tohoto přehrávače.</p></>}</section></div>}
+      {(help || grid) && <div className="modal-backdrop" onClick={()=>{setHelp(false);setGrid(false);}}><section className={`modal ${grid?'grid-modal':''}`} role="dialog" aria-modal="true" aria-label={grid?'Přehled snímků':'Jak promítat'} onClick={e=>e.stopPropagation()}><div className="modal-heading"><h2>{grid?'Přehled snímků':'Připraveno k promítání'}</h2><button className="icon-button" aria-label="Zavřít" onClick={()=>{setHelp(false);setGrid(false);}}><X size={20}/></button></div>{grid?<div className="overview-grid">{slides.map(s=><button key={s.id} aria-label={`Vybrat snímek ${s.id}`} className={s.id===index?'selected':''} onClick={()=>{go(s.id);setGrid(false);}}><SlideImage slide={s}/><span>{s.id} · {s.title}</span></button>)}</div>:<><ol className="help-steps"><li>Připojte projektor a nastavte obrazovky na <strong>Rozšířit</strong>, ne Duplikovat.</li><li>Klikněte na <strong>Otevřít promítací okno</strong>, přetáhněte nové okno na projektor a zvolte <strong>Spustit promítání</strong>.</li><li>Na notebooku ovládejte snímky a zvuk. Zvukový výstup notebooku nastavte na HDMI nebo reproduktory.</li></ol><div className="shortcut-table"><span>Další / předchozí</span><span><kbd>←</kbd> <kbd>→</kbd> <kbd>Space</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd></span><span>Přehrát / pozastavit zvuk</span><kbd>P</kbd><span>Zvuk od začátku</span><kbd>R</kbd><span>Zatemnit plátno</span><kbd>B</kbd><span>Celá obrazovka aktivního okna</span><kbd>F</kbd><span>Přehled snímků</span><kbd>G</kbd></div><p className="small-note">Obě okna musí být ve stejném prohlížeči na jednom počítači. Prohlížeč může první zvuk vyžadovat spustit tlačítkem. Původní postupné odhalování, časované odpočty a přechody jsou převedené do webových animací.</p></>}</section></div>}
   </div>;
 }

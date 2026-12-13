@@ -1,0 +1,341 @@
+import { useEffect, useMemo, useState } from "react";
+import type { MouseEvent, KeyboardEvent } from "react";
+import type { Slide } from "@/data/deck";
+import { animationManifest, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
+
+const BACKGROUND_IMAGE = "/animations/christmas-background.webp";
+const numberAttrs = (rect: AnimationRect) => ({ x: rect[0], y: rect[1], width: rect[2], height: rect[3] });
+
+type AnimatedSlideProps = {
+  slide: Slide;
+  step: number;
+  enteredAt: number;
+  revealStartedAt: number | null;
+  timerStartedAt: number | null;
+  onAdvance?: () => void;
+  onNavigate?: (slideId: number) => void;
+  onAudioPlay?: (track: number) => void;
+  priority?: boolean;
+};
+
+function answerLink(slide: Slide, letter: string) {
+  return slide.links.find(link => new RegExp(`^\\s*${letter}\\s*\\)`, "i").test(link.label));
+}
+
+function wrapCategory(text: string): string[] {
+  if (text.length <= 16) return [text];
+  const words = text.split(/\\s+/);
+  const lines: string[] = [];
+  let line = "";
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (next.length > 16 && line) {
+      lines.push(line);
+      line = word;
+    } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function backgroundMasks(config: SlideAnimation | undefined): AnimationRect[] {
+  if (!config?.kind) return [];
+  if (config.kind === "categories" || config.kind === "answers" || config.kind === "country-labels") {
+    return (config.items ?? []).map(item => item.rect);
+  }
+  if (config.kind === "countdown" && config.countdown) return [config.countdown.rect];
+  if (config.kind === "soundtrack-title") return (config.items ?? []).map(item => item.rect);
+  if (config.kind === "word-timer") {
+    return [
+      ...(config.title ? [config.title.rect] : []),
+      ...(config.timers ?? []).map(item => item.rect),
+      ...(config.endCard ? [config.endCard.rect] : []),
+    ];
+  }
+  return [];
+}
+
+export function AnimatedSlide({
+  slide,
+  step,
+  enteredAt,
+  revealStartedAt,
+  timerStartedAt,
+  onNavigate,
+  onAudioPlay,
+  priority = false,
+}: AnimatedSlideProps) {
+  const config = animationManifest[slide.id];
+  const [now, setNow] = useState(() => Date.now());
+  const maskRects = useMemo(() => backgroundMasks(config), [config]);
+  const maskId = `slide-mask-${slide.id}`;
+  const elapsedOnSlide = Math.max(0, now - enteredAt);
+  const elapsedReveal = revealStartedAt === null ? 0 : Math.max(0, now - revealStartedAt);
+  const elapsedTimer = timerStartedAt === null ? 0 : Math.max(0, now - timerStartedAt);
+
+  useEffect(() => {
+    const kind = config?.kind;
+    const needsClock = kind === "categories" || kind === "countdown" || kind === "word-timer";
+    if (!needsClock) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 80);
+    return () => window.clearInterval(timer);
+  }, [config?.kind, slide.id, revealStartedAt, timerStartedAt]);
+
+  const transition = config?.transition;
+  const transitionStyle = transition
+    ? { animationDuration: `${Math.min(transition.durationMs, 1800)}ms` }
+    : undefined;
+
+  let categoryCount = 0;
+  if (config?.kind === "categories" && step > 0 && revealStartedAt !== null) {
+    categoryCount = elapsedReveal < 800 ? Math.min(4, config.items?.length ?? 0)
+      : Math.min(config.items?.length ?? 0, 5 + Math.floor((elapsedReveal - 800) / 320));
+  }
+
+  return (
+    <div
+      className={`animated-slide ${transition ? `pptx-transition pptx-transition--${transition.effect}` : ""}`}
+      style={transitionStyle}
+      data-slide={slide.id}
+      data-animation-kind={config?.kind ?? "none"}
+    >
+      <img
+        className="slide-image"
+        src={slide.image}
+        alt={`Snímek ${slide.id}: ${slide.title}`}
+        width={1600}
+        height={1200}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        draggable={false}
+      />
+
+      {config?.kind && (
+        <svg
+          className="animated-slide-overlay"
+          viewBox="0 0 1600 1200"
+          preserveAspectRatio="none"
+          role="group"
+          aria-label={`Animovaný obsah snímku ${slide.id}`}
+        >
+          <defs>
+            <clipPath id={maskId} clipPathUnits="userSpaceOnUse">
+              {maskRects.map((rect, index) => <rect key={index} {...numberAttrs(rect)} />)}
+            </clipPath>
+            <radialGradient id={`gold-${slide.id}`} cx="50%" cy="48%" r="65%">
+              <stop offset="0%" stopColor="#c98600" />
+              <stop offset="60%" stopColor="#e9a900" />
+              <stop offset="100%" stopColor="#f8c400" />
+            </radialGradient>
+            <linearGradient id={`answer-${slide.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#dce4fb" />
+              <stop offset="100%" stopColor="#8ca9e9" />
+            </linearGradient>
+            <filter id={`blue-glow-${slide.id}`} x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="10" />
+            </filter>
+          </defs>
+
+          {maskRects.length > 0 && (
+            <image
+              href={BACKGROUND_IMAGE}
+              x="0"
+              y="0"
+              width="1600"
+              height="1200"
+              preserveAspectRatio="none"
+              clipPath={`url(#${maskId})`}
+            />
+          )}
+
+          {config.kind === "categories" && (config.items ?? []).slice(0, categoryCount).map((item, index) => {
+            const link = slide.links[index];
+            const [x, y, width, height] = item.rect;
+            const lines = wrapCategory(link?.label ?? "");
+            const fontSize = (link?.label.length ?? 0) > 18 ? 31 : 39;
+            const lineHeight = fontSize * 1.18;
+            const firstLineY = y + height / 2 - ((lines.length - 1) * lineHeight) / 2 + fontSize * 0.34;
+            const delay = index < 4 ? 0 : 0;
+            return (
+              <g
+                key={link?.label ?? index}
+                className="category-card-enter"
+                style={{ animationDuration: `${item.durationMs ?? 800}ms`, animationDelay: `${delay}ms`, cursor: link ? "pointer" : "default" }}
+                role={link ? "button" : undefined}
+                tabIndex={link ? 0 : -1}
+                aria-label={link?.label}
+                onClick={(event: MouseEvent<SVGGElement>) => {
+                  event.stopPropagation();
+                  if (link) onNavigate?.(link.slide);
+                }}
+                onKeyDown={(event: KeyboardEvent<SVGGElement>) => {
+                  if ((event.key === "Enter" || event.key === " ") && link) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onNavigate?.(link.slide);
+                  }
+                }}
+              >
+                <rect x={x - 3} y={y + 3} width={width + 6} height={height + 8} rx="48" fill="#087db0" opacity=".8" filter={`url(#blue-glow-${slide.id})`} />
+                <rect x={x} y={y} width={width} height={height} rx="46" fill={`url(#gold-${slide.id})`} stroke="#e9ad00" strokeWidth="2" />
+                <text x={x + width / 2} y={firstLineY} textAnchor="middle" fill="#fff" fontFamily="Arial, sans-serif" fontSize={fontSize} fontWeight="500">
+                  {lines.map((line, lineIndex) => <tspan key={lineIndex} x={x + width / 2} dy={lineIndex === 0 ? 0 : lineHeight}>{line}</tspan>)}
+                </text>
+              </g>
+            );
+          })}
+
+          {config.kind === "answers" && (config.items ?? []).slice(0, Math.min(step, 4)).map((item, index) => {
+            const letter = String.fromCharCode(65 + index);
+            const link = answerLink(slide, letter);
+            const label = link?.label ?? `${letter})`;
+            const [x, y, width, height] = item.rect;
+            const letterPart = `${letter})`;
+            const rest = label.trimStart().slice(letterPart.length).trim();
+            return (
+              <g
+                key={letter}
+                className="answer-card-enter"
+                style={{ animationDuration: `${item.durationMs ?? 750}ms` }}
+                role="button"
+                tabIndex={0}
+                aria-label={label}
+                onClick={(event: MouseEvent<SVGGElement>) => {
+                  event.stopPropagation();
+                  if (link) onNavigate?.(link.slide);
+                }}
+                onKeyDown={(event: KeyboardEvent<SVGGElement>) => {
+                  if ((event.key === "Enter" || event.key === " ") && link) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onNavigate?.(link.slide);
+                  }
+                }}
+              >
+                <rect x={x} y={y + 3} width={width} height={height} rx="12" fill="#182b51" opacity=".35" />
+                <rect x={x} y={y} width={width} height={height} rx="12" fill={`url(#answer-${slide.id})`} stroke="#f4f6ff" strokeWidth="2" />
+                <text x={x + 20} y={y + height / 2 + 11} fill="#090909" fontFamily="Arial, sans-serif" fontSize="33">
+                  <tspan fontWeight="700">{letterPart}</tspan>
+                  <tspan dx="8" fontWeight="400">{rest}</tspan>
+                </text>
+              </g>
+            );
+          })}
+
+          {config.kind === "countdown" && config.countdown && (() => {
+            const value = config.countdown.from - Math.floor(elapsedOnSlide / 1000);
+            if (value < 1) return null;
+            const [x, y, width, height] = config.countdown.rect;
+            const fontSize = width > 200 ? 76 : 48;
+            return (
+              <g className="countdown-number-enter">
+                <text x={x + width / 2} y={y + height / 2 + fontSize * .34} textAnchor="middle" fill="#f3d54b" fontFamily="Arial, sans-serif" fontWeight="700" fontSize={fontSize}>
+                  {value}
+                </text>
+              </g>
+            );
+          })()}
+
+          {config.kind === "audio-buttons" && (config.items ?? []).map((item, index) => (
+            <g
+              key={index}
+              role="button"
+              tabIndex={0}
+              aria-label={item.label ?? `Přehrát ukázku ${index + 1}`}
+              onClick={(event: MouseEvent<SVGGElement>) => {
+                event.stopPropagation();
+                onAudioPlay?.(index);
+              }}
+              onKeyDown={(event: KeyboardEvent<SVGGElement>) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onAudioPlay?.(index);
+                }
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              <rect {...numberAttrs(item.rect)} fill="transparent" />
+            </g>
+          ))}
+
+          {config.kind === "country-labels" && (config.items ?? []).slice(0, step).map((item, index) => {
+            const [x, y, width, height] = item.rect;
+            return (
+              <g key={item.text ?? index} className="country-label-enter" style={{ animationDuration: `${item.durationMs ?? 1000}ms` }}>
+                <text x={x + width / 2} y={y + height / 2 + 11} textAnchor="middle" fill="#fff" stroke="#14253d" strokeWidth="1.5" paintOrder="stroke" fontFamily="Arial, sans-serif" fontSize="30" fontWeight="700">
+                  {item.text}
+                </text>
+              </g>
+            );
+          })}
+
+          {config.kind === "soundtrack-title" && step > 0 && config.items?.map(item => {
+            const [x, y, width, height] = item.rect;
+            return (
+              <g key={item.text} className="soundtrack-title-enter" style={{ animationDuration: `${item.durationMs ?? 500}ms` }}>
+                <text x={x + width / 2} y={y + height / 2 + 40} textAnchor="middle" fill="#f1e10f" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="112">
+                  {item.text}
+                </text>
+              </g>
+            );
+          })}
+
+          {config.kind === "word-timer" && config.title && step > 0 && (
+            <g className="word-title-enter" style={{ animationDuration: `${config.title.durationMs}ms` }}>
+              <rect x="69.21" y="303.31" width="1461.58" height="629.99" fill="none" stroke="#53e5e9" strokeWidth="12" strokeDasharray="48 40" />
+              <text x="800" y="660" textAnchor="middle" fill="#fff" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="132">
+                {config.title.text}
+              </text>
+            </g>
+          )}
+
+          {config.kind === "word-timer" && timerStartedAt !== null && (config.timers ?? []).map((timer, index) => {
+            const delay = config.timerDelaysMs?.[index] ?? 0;
+            if (elapsedTimer < delay) return null;
+            const [x, y, width, height] = timer.rect;
+            const polygon = `M${x + 15} ${y} H${x + width - 15} L${x + width} ${y + 15} V${y + height - 15} L${x + width - 15} ${y + height} H${x + 15} L${x} ${y + height - 15} V${y + 15} Z`;
+            return (
+              <g key={timer.text} className="word-timer-enter">
+                <path d={polygon} fill="#ffe000" stroke="#0079bd" strokeWidth="2" />
+                <text x={x + width / 2} y={y + height / 2 + 11} textAnchor="middle" fill="#080808" fontFamily="Arial, sans-serif" fontSize="31" fontWeight="700">
+                  {timer.text}
+                </text>
+              </g>
+            );
+          })}
+
+          {config.kind === "word-timer" && config.endCard && timerStartedAt !== null && elapsedTimer >= config.endCard.delayMs && (() => {
+            const [x, y, width, height] = config.endCard.rect;
+            const target = slide.links.find(link => link.label.toUpperCase().includes("KONEC"))?.slide ?? slide.id + 1;
+            return (
+              <g
+                className="word-end-card-enter"
+                role="button"
+                tabIndex={0}
+                aria-label="Konec – přejít dál"
+                onClick={(event: MouseEvent<SVGGElement>) => {
+                  event.stopPropagation();
+                  onNavigate?.(target);
+                }}
+                onKeyDown={(event: KeyboardEvent<SVGGElement>) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onNavigate?.(target);
+                  }
+                }}
+                style={{ cursor: "pointer" }}
+              >
+                <ellipse cx={x + width / 2} cy={y + height / 2} rx={width / 2} ry={height / 2} fill="#000" stroke="#087fc0" strokeWidth="2" />
+                <text x={x + width / 2} y={y + height / 2 + 43} textAnchor="middle" fill="#fff" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="148">
+                  {config.endCard.text}
+                </text>
+              </g>
+            );
+          })()}
+        </svg>
+      )}
+    </div>
+  );
+}
