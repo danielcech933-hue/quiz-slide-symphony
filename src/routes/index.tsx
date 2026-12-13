@@ -80,7 +80,7 @@ function Presentation() {
       setDuration(0);
       setNotice('');
 
-      if (targetSlide?.audio[0] && audio.current) {
+      if (targetSlide?.audio[0] && animationManifest[targetId]?.kind !== "audio-buttons" && audio.current) {
         prestartedSlide.current = targetId;
         void restartAudio(audio.current, targetSlide.audio[0].url).catch(() => {
           setNotice('Automatické přehrání prohlížeč zablokoval. Klikněte na Přehrát.');
@@ -194,7 +194,7 @@ function Presentation() {
     setAudioTime(0);
     setDuration(0);
     setNotice('');
-    if (slide.audio.length && !startedDuringNavigation) void playTrack(0);
+    if (slide.audio.length && !startedDuringNavigation && animationManifest[slide.id]?.kind !== "audio-buttons") void playTrack(0);
   }, [slide, display, playTrack]);
   useEffect(() => {
     const autoAdvanceMs = animationManifest[index]?.transition?.autoAdvanceMs;
