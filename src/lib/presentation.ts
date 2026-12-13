@@ -7,11 +7,20 @@ export async function restartAudio(audio: Pick<HTMLAudioElement, 'pause' | 'play
   audio.currentTime = 0;
   await audio.play();
 }
-export type DisplayMessage = { type: 'state'; slide: number; black: boolean } | { type: 'hello' } | { type: 'ping' } | { type: 'bye' };
+export type DisplayMessage =
+  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null }
+  | { type: 'hello' }
+  | { type: 'ping' }
+  | { type: 'bye' };
 export function isDisplayMessage(value: unknown): value is DisplayMessage {
   if (!value || typeof value !== 'object' || !('type' in value)) return false;
   if (value.type === 'hello' || value.type === 'ping' || value.type === 'bye') return true;
-  return value.type === 'state' && 'slide' in value && typeof value.slide === 'number' && Number.isFinite(value.slide) && 'black' in value && typeof value.black === 'boolean';
+  if (value.type !== 'state' || !('slide' in value) || typeof value.slide !== 'number' || !Number.isFinite(value.slide) || !('black' in value) || typeof value.black !== 'boolean') return false;
+  if ('step' in value && value.step !== undefined && (typeof value.step !== 'number' || !Number.isFinite(value.step))) return false;
+  if ('enteredAt' in value && value.enteredAt !== undefined && (typeof value.enteredAt !== 'number' || !Number.isFinite(value.enteredAt))) return false;
+  if ('revealStartedAt' in value && value.revealStartedAt !== undefined && value.revealStartedAt !== null && (typeof value.revealStartedAt !== 'number' || !Number.isFinite(value.revealStartedAt))) return false;
+  if ('timerStartedAt' in value && value.timerStartedAt !== undefined && value.timerStartedAt !== null && (typeof value.timerStartedAt !== 'number' || !Number.isFinite(value.timerStartedAt))) return false;
+  return true;
 }
 
 

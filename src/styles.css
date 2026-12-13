@@ -333,3 +333,41 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 @media(max-width:850px) { .console { min-height: 100dvh; height: auto; } .workspace { min-height: calc(100dvh - 78px); } .connection { display: none; } .slide-sidebar { width: 140px; } .presentation-columns { grid-template-columns: minmax(0,1fr); } .right-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; } .page-heading { align-items: start; } .session-timer { display: none; } .slide-list { max-height: calc(100dvh - 230px); position: sticky; top: 0; } .sidebar-footer { display: none; } .main-workspace { overflow: visible; } .next-panel { margin: 0; } .black-button { margin: 0; } .presenter-note { margin: 4px; } .workspace-footer>span:last-child { display: none; } .overview-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media(max-width:550px) { .topbar { height: 65px; padding-inline: 15px; } .wordmark { font-size: 26px; gap: 9px; } .wordmark span { display: none; } .top-actions { gap: 7px; } .primary-button { font-size: 10px; padding: 10px; gap: 7px; } .primary-button>svg:last-child { display: none; } .slide-sidebar { display: none; } .main-workspace { padding: 23px 16px 0; } .page-heading h1 { font-size: 27px; } .page-heading p { font-size: 11px; } .right-panels { grid-template-columns: 1fr; } .next-panel { display: none; } .presenter-note { display: none; } .below-stage { gap: 5px; } .below-stage>span { font-size: 9px; } .overview-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .modal { padding: 18px; } .shortcut-table { gap: 10px; font-size: 10px; } }
 @media(prefers-reduced-motion:reduce) { button { transition: none; } }
+
+
+/* Recreated PowerPoint transitions and click/timed animation overlays */
+.animated-slide { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--canvas); }
+.animated-slide > .slide-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.animated-slide-overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.main-stage { cursor: pointer; }
+.animated-slide [role="button"]:focus-visible { outline: none; filter: drop-shadow(0 0 7px #fff); }
+.animated-slide .category-card-enter { transform-box: fill-box; transform-origin: center; animation-name: pptx-float-in; animation-timing-function: cubic-bezier(.16,.84,.27,1); animation-fill-mode: both; }
+.animated-slide .answer-card-enter { animation-name: pptx-barn-in; animation-timing-function: cubic-bezier(.2,.8,.2,1); animation-fill-mode: both; }
+.animated-slide .country-label-enter, .animated-slide .soundtrack-title-enter { animation-name: pptx-fade-in; animation-timing-function: ease-out; animation-fill-mode: both; }
+.animated-slide .countdown-number-enter { animation: pptx-number-pop 260ms ease-out both; }
+.animated-slide .word-title-enter { animation: pptx-word-wheel 1250ms cubic-bezier(.16,.75,.2,1) both; }
+.animated-slide .word-timer-enter { animation: pptx-fade-in 450ms ease-out both; }
+.animated-slide .word-end-card-enter { animation: pptx-circle-in 500ms ease-out both; }
+@keyframes pptx-float-in { from { opacity: 0; transform: translateY(28px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes pptx-barn-in { from { opacity: .15; clip-path: inset(0 50% 0 50%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes pptx-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pptx-number-pop { from { opacity: .3; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes pptx-word-wheel { from { opacity: 0; transform: rotate(-24deg) scale(.25); filter: blur(14px); } to { opacity: 1; transform: rotate(0) scale(1); filter: blur(0); } }
+@keyframes pptx-circle-in { from { opacity: 0; transform: scale(.15); } to { opacity: 1; transform: scale(1); } }
+.pptx-transition { transform-origin: center; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.75,.2,1); }
+.pptx-transition--fade { animation-name: pptx-transition-fade; }
+.pptx-transition--doors { animation-name: pptx-transition-doors; }
+.pptx-transition--ripple { animation-name: pptx-transition-ripple; }
+.pptx-transition--switch { animation-name: pptx-transition-switch; }
+.pptx-transition--warp { animation-name: pptx-transition-warp; }
+.pptx-transition--vortex { animation-name: pptx-transition-vortex; }
+.pptx-transition--cut { animation: none; }
+@keyframes pptx-transition-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pptx-transition-doors { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pptx-transition-ripple { from { opacity: .2; transform: scale(.86); filter: blur(12px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+@keyframes pptx-transition-switch { from { opacity: 0; transform: translateX(4%) scale(.98); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes pptx-transition-warp { from { opacity: 0; transform: scale(.88) rotate(-2deg); filter: blur(10px); } to { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); } }
+@keyframes pptx-transition-vortex { from { opacity: 0; transform: rotate(-85deg) scale(.4); filter: blur(18px); } to { opacity: 1; transform: rotate(0) scale(1); filter: blur(0); } }
+@media(prefers-reduced-motion:reduce) {
+  .pptx-transition, .animated-slide .category-card-enter, .animated-slide .answer-card-enter, .animated-slide .country-label-enter, .animated-slide .soundtrack-title-enter, .animated-slide .countdown-number-enter, .animated-slide .word-title-enter, .animated-slide .word-timer-enter, .animated-slide .word-end-card-enter { animation-duration: 1ms !important; }
+}
