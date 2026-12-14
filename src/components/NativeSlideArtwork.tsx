@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Slide } from "@/data/deck";
+import { CountryOutline, FlagArtwork, type OutlineCountryCode } from "@/components/FlagArtwork";
 
 type Rect = { x: number; y: number; w: number; h: number };
 type NativeSlideArtworkProps = {
@@ -108,17 +109,17 @@ const introData: Record<number, { title: string; subtitle: string; detail: strin
   77: { title: "UHÁDNI 5 HLAVNÍCH MĚST", subtitle: "PĚT STÁTŮ · PĚT SEKUND", detail: "U každé země uveď její hlavní město.", action: "SPUSTIT VÝZVU" },
 };
 
-const countryRounds: Record<number, { heading: string; subject: string; flag?: string; symbol?: string; count: string }> = {
-  24: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 1", flag: "🇪🇪", count: "01 / 05" },
-  25: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 2", flag: "🇲🇹", count: "02 / 05" },
-  26: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 3", flag: "🇪🇸", count: "03 / 05" },
-  27: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 4", flag: "🇮🇷", count: "04 / 05" },
-  28: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 5", flag: "🇷🇴", count: "05 / 05" },
-  32: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "ŠPANĚLSKO", flag: "🇪🇸", count: "01 / 05" },
-  33: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "LOTYŠSKO", flag: "🇱🇻", count: "02 / 05" },
-  34: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KANADA", flag: "🇨🇦", count: "03 / 05" },
-  35: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "THAJSKO", flag: "🇹🇭", count: "04 / 05" },
-  36: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "VIETNAM", flag: "🇻🇳", count: "05 / 05" },
+const countryRounds: Record<number, { heading: string; subject: string; flagCode?: string; symbol?: string; count: string }> = {
+  24: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 1", flagCode: "EE", count: "01 / 05" },
+  25: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 2", flagCode: "MT", count: "02 / 05" },
+  26: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 3", flagCode: "ES", count: "03 / 05" },
+  27: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 4", flagCode: "IR", count: "04 / 05" },
+  28: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 5", flagCode: "RO", count: "05 / 05" },
+  32: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "ŠPANĚLSKO", flagCode: "ES", count: "01 / 05" },
+  33: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "LOTYŠSKO", flagCode: "LV", count: "02 / 05" },
+  34: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KANADA", flagCode: "CA", count: "03 / 05" },
+  35: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "THAJSKO", flagCode: "TH", count: "04 / 05" },
+  36: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "VIETNAM", flagCode: "VN", count: "05 / 05" },
   40: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 01", count: "01 / 05" },
   41: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 02", count: "02 / 05" },
   42: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 03", count: "03 / 05" },
@@ -129,21 +130,21 @@ const countryRounds: Record<number, { heading: string; subject: string; flag?: s
   50: { heading: "UHÁDNI 5 TICKERŮ", subject: "ZW", symbol: "ZW", count: "03 / 05" },
   51: { heading: "UHÁDNI 5 TICKERŮ", subject: "MDLZ", symbol: "MDLZ", count: "04 / 05" },
   52: { heading: "UHÁDNI 5 TICKERŮ", subject: "PRASÁTKO", symbol: "PRASÁTKO", count: "05 / 05" },
-  62: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 01", flag: "🇮🇹", count: "01 / 05" },
-  63: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 02", flag: "🇱🇮", count: "02 / 05" },
-  64: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 03", flag: "🇩🇿", count: "03 / 05" },
-  65: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 04", flag: "🇧🇬", count: "04 / 05" },
-  66: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 05", flag: "🇮🇪", count: "05 / 05" },
+  62: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 01", flagCode: "IT", count: "01 / 05" },
+  63: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 02", flagCode: "LI", count: "02 / 05" },
+  64: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 03", flagCode: "DZ", count: "03 / 05" },
+  65: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 04", flagCode: "BG", count: "04 / 05" },
+  66: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 05", flagCode: "IE", count: "05 / 05" },
   70: { heading: "UHÁDNI 5 TICKERŮ", subject: "KO", symbol: "KO", count: "01 / 05" },
   71: { heading: "UHÁDNI 5 TICKERŮ", subject: "AXP", symbol: "AXP", count: "02 / 05" },
   72: { heading: "UHÁDNI 5 TICKERŮ", subject: "DIS", symbol: "DIS", count: "03 / 05" },
   73: { heading: "UHÁDNI 5 TICKERŮ", subject: "NKE", symbol: "NKE", count: "04 / 05" },
   74: { heading: "UHÁDNI 5 TICKERŮ", subject: "PEP", symbol: "PEP", count: "05 / 05" },
-  78: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "FINSKO", flag: "🇫🇮", count: "01 / 05" },
-  79: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "SLOVINSKO", flag: "🇸🇮", count: "02 / 05" },
-  80: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KAZACHSTÁN", flag: "🇰🇿", count: "03 / 05" },
-  81: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "JIŽNÍ KOREA", flag: "🇰🇷", count: "04 / 05" },
-  82: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "NĚMECKO", flag: "🇩🇪", count: "05 / 05" },
+  78: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "FINSKO", flagCode: "FI", count: "01 / 05" },
+  79: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "SLOVINSKO", flagCode: "SI", count: "02 / 05" },
+  80: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KAZACHSTÁN", flagCode: "KZ", count: "03 / 05" },
+  81: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "JIŽNÍ KOREA", flagCode: "KR", count: "04 / 05" },
+  82: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "NĚMECKO", flagCode: "DE", count: "05 / 05" },
 };
 
 const cityRecap = [
@@ -182,10 +183,10 @@ const cityRecap84 = [
   ["🇩🇪", "NĚMECKO", "BERLÍN"],
 ];
 const countryGrid89 = [
-  ["KANADA", 0], ["V. BRITÁNIE", 1], ["LIBANON", 2], ["ANGOLA", 3],
-  ["MONGOLSKO", 4], ["IZRAEL", 5], ["KAMERUN", 6], ["SÚDÁN", 7],
-  ["KOSTARIKA", 8], ["JIŽNÍ KOREA", 9], ["PORTUGALSKO", 10], ["VIETNAM", 11],
-  ["VATIKÁN", 12], ["SAN MARINO", 13], ["URUGUAY", 14], ["ČESKO", 15],
+  ["KANADA", "CA"], ["V. BRITÁNIE", "GB"], ["LIBANON", "LB"], ["ANGOLA", "AO"],
+  ["MONGOLSKO", "MN"], ["IZRAEL", "IL"], ["KAMERUN", "CM"], ["SÚDÁN", "SD"],
+  ["KOSTARIKA", "CR"], ["JIŽNÍ KOREA", "KR"], ["PORTUGALSKO", "PT"], ["VIETNAM", "VN"],
+  ["VATIKÁN", "VA"], ["SAN MARINO", "SM"], ["URUGUAY", "UY"], ["ČESKO", "CZ"],
 ];
 
 function Crop({ slide, rect, className = "" }: { slide: Slide; rect: Rect; className?: string }) {
@@ -315,9 +316,9 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
 
   if (countryRounds[id]) {
     const item = countryRounds[id];
-    const crop = cropMap[id]?.[0];
     const isOutline = id >= 40 && id <= 44;
     const isTicker = Boolean(item.symbol);
+    const outlineCode = ({ 40: "NO", 41: "CY", 42: "HU", 43: "FR", 44: "AR" } as Record<number, OutlineCountryCode>)[id];
     return <div className="native-slide native-timed-round">
       {nav}
       <div className="native-timed-heading">
@@ -326,10 +327,10 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
       </div>
       <div className="native-timed-card">
         <span className="native-timed-label">{isOutline ? "POZNEJ PODLE OBRYSU" : isTicker ? "BURZOVNÍ SYMBOL" : "POZNEJ PODLE VLAJKY"}</span>
-        {crop ? <Crop slide={slide} rect={crop} className="native-timed-crop" /> :
+        {isOutline && outlineCode ? <CountryOutline code={outlineCode} /> :
           isTicker ? <div className="native-ticker-symbol">{item.symbol}</div> :
-          isOutline ? <svg className="native-outline-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M183 25 L229 46 250 78 232 103 263 125 243 154 270 186 235 207 224 246 189 260 160 238 133 246 118 216 87 198 102 168 79 142 106 116 97 82 133 68 146 40Z" /></svg> :
-          <div className="native-flag-hero">{item.flag ?? "🏳️"}</div>}
+          item.flagCode ? <FlagArtwork code={item.flagCode} className="native-flag-hero" /> :
+          <div className="native-flag-hero" role="img" aria-label="Vlajka není dostupná">?</div>}
         <div className="native-timed-subject">{item.subject}</div>
       </div>
       <div className="native-timed-footer"><span>POZOR – UKÁZKA SE ZA CHVÍLI VYMĚNÍ</span><span>{id >= 40 && id <= 44 ? "7 SEKUND" : "5 SEKUND"}</span></div>
@@ -413,7 +414,13 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
     return <div className="native-slide native-film-recap">
       {nav}
       <Header eyebrow="REKAPITULACE" title="Filmové hlášky" subtitle="Přehled pěti ukázek." />
-      <div className="native-film-list">{[1, 2, 3, 4, 5].map(n => <div key={n}><span>{String(n).padStart(2, "0")}</span><strong>HLÁŠKA {n}</strong><small>NÁZEV FILMU DOPLNIT</small></div>)}</div>
+      <div className="native-film-list">{[
+        "Císařův pekař – Pekařův císař",
+        "Forrest Gump",
+        "Kurva, hoši, guten tag!",
+        "Marečku, podejte mi pero!",
+        "Sněženky a machři",
+      ].map((film, index) => <div key={film}><span>{String(index + 1).padStart(2, "0")}</span><strong>HLÁŠKA {index + 1}</strong><small>{film}</small></div>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;
   }
@@ -430,13 +437,12 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
   if (id === 89) {
     return <div className="native-slide native-country-grid-slide">
       <Header eyebrow="TŘETÍ KOLO · POZNEJ VLAJKU" title="Poznej stát podle vlajky" subtitle="Přiřaďte správný název ke každé vlajce." />
-      <div className="native-country-grid">{countryGrid89.map(([name, cropIndex], index) => {
-        const rect = cropMap[89]?.[Number(cropIndex)];
-        return <article key={name} className="native-country-card">
-          {rect && <Crop slide={slide} rect={rect} className="native-country-flag-crop" />}
+      <div className="native-country-grid">{countryGrid89.map(([name, code], index) => (
+        <article key={name} className="native-country-card">
+          <FlagArtwork code={code} className="native-country-flag" title={name} />
           {index < step && <strong>{name}</strong>}
-        </article>;
-      })}</div>
+        </article>
+      ))}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA PŘEKVAPENÍ" />
     </div>;
   }
