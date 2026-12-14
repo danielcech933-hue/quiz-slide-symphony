@@ -101,7 +101,7 @@ function Presentation() {
       }
     }
 
-    void navigate({ to: '.', search: prev => ({ ...prev, slide: targetId, usedCategories: nextUsedCategories.join(',') }), replace: true });
+    void navigate({ to: '.', search: prev => ({ ...prev, slide: targetId, ...(display ? {} : { usedCategories: nextUsedCategories.join(',') }) }), replace: true });
   }, [navigate, display]);
 
   useEffect(() => {
@@ -136,7 +136,9 @@ function Presentation() {
         setEnteredAt(message.enteredAt ?? Date.now());
         setRevealStartedAt(message.revealStartedAt ?? null);
         setTimerStartedAt(message.timerStartedAt ?? null);
-        setUsedCategories(message.usedCategories ?? []);
+        const receivedUsedCategories = message.usedCategories ?? [];
+        setUsedCategories(receivedUsedCategories);
+        void navigate({ to: '.', search: previous => ({ ...previous, usedCategories: receivedUsedCategories.join(',') }), replace: true });
       }
       if (!display && (message.type === 'hello' || message.type === 'ping')) {
         lastSeen.current = Date.now(); setConnected(true);
@@ -164,7 +166,7 @@ function Presentation() {
       timerStartedAt,
       usedCategories,
     } satisfies DisplayMessage);
-  }, [index, black, display, session, animationStep, enteredAt, revealStartedAt, timerStartedAt]);
+  }, [index, black, display, session, animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories]);
   useEffect(() => {
     if (!timerRunning) return;
     const interval = window.setInterval(() => setSeconds(v => v + 1), 1000);
