@@ -35,5 +35,6 @@ use the editor.
 - Synchronize presenter and audience with a session-scoped BroadcastChannel on one browser/computer; no database or accounts are needed.
 - Play audio only in the moderator window and restart it on slide entry or replay; this avoids duplicated audio and audience autoplay restrictions.
 - Preserve original 4:3 slide proportions using the shared SlideImage renderer; no cropping or reconstructed quiz content.
-- Original slideshow animations are not emulated; retain internal navigation links as moderator-only actions.
+- Original slideshow animation families are recreated in `src/data/animationManifest.ts` and `src/components/AnimatedSlide.tsx`; preserve the category, answer, countdown, audio-button, country-label and ending animations when changing the player.
+- Internal PowerPoint navigation links remain available as moderator-only actions, except interactive elements explicitly recreated inside the slide renderer.
 - Answer slides reveal A–D on timers started only in the moderator window (`startAutoReveal` in `src/lib/presentation.ts`); the audience window follows the broadcast `step` and runs no reveal timers, so both screens stay in step.
