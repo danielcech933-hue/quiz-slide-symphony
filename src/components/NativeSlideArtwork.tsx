@@ -154,6 +154,7 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
       <h1>PROJEKT PODPOŘILI</h1>
       <div className="native-sponsor-row native-sponsor-wordmarks">
         <span>RENKEI</span><span>BRANDLIFT</span><span>SIRIS BROKER</span>
+        <span className="native-sponsor-vintas"><img src="/sponsors/vintas.webp" alt="VINTAS" /></span>
       </div>
     </div>;
   }
