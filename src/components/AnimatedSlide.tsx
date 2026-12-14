@@ -101,6 +101,59 @@ export function AnimatedSlide({
       : Math.min(config.items?.length ?? 0, 5 + Math.floor((elapsedReveal - 800) / 320));
   }
 
+  if (slide.id === 4) {
+    return (
+      <div
+        key={slide.id}
+        className={`animated-slide category-board-slide ${transition && !skipEntryAnimation ? `pptx-transition pptx-transition--${transition.effect}` : ""}`}
+        style={skipEntryAnimation ? undefined : transitionStyle}
+        data-slide={slide.id}
+        data-animation-kind="categories"
+      >
+        <div className="category-board-backdrop" aria-hidden="true" />
+        <div className="category-board-vignette" aria-hidden="true" />
+        <div className="category-board-content">
+          <header className="category-board-heading">
+            <div>
+              <span className="category-board-kicker">VÍM · KVÍZOVÝ VEČER</span>
+              <h1>Vyberte si téma</h1>
+              <p>Každé téma skrývá vlastní sadu otázek.</p>
+            </div>
+            <div className="category-board-count">
+              <span>{slide.links.length - hiddenCategorySlideIds.length}</span>
+              <small>témat zbývá</small>
+            </div>
+          </header>
+          <div className="category-board-grid">
+            {(slide.links ?? []).map((link, index) => {
+              if (hiddenCategorySlideIds.includes(link.slide) || index >= categoryCount) return null;
+              return (
+                <button
+                  key={link.slide}
+                  type="button"
+                  className={`category-board-card ${skipEntryAnimation ? "" : "category-card-enter"}`}
+                  style={skipEntryAnimation ? undefined : { animationDuration: "720ms", animationDelay: `${index * 65}ms` }}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onNavigate?.(link.slide);
+                  }}
+                >
+                  <span className="category-board-card-index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="category-board-card-label">{link.label}</span>
+                  <span className="category-board-card-arrow" aria-hidden="true">↗</span>
+                </button>
+              );
+            })}
+          </div>
+          <footer className="category-board-footer">
+            <span>VYBERTE KATEGORII A ZAČNĚTE HRÁT</span>
+            <span>{hiddenCategorySlideIds.length ? `ODEHRÁNO ${hiddenCategorySlideIds.length} / ${slide.links.length}` : "12 KATEGORIÍ"}</span>
+          </footer>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       key={slide.id}
