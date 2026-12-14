@@ -4,7 +4,9 @@ import { CountryOutline, FlagArtwork, type OutlineCountryCode } from "@/componen
 type NativeSlideArtworkProps = {
   slide: Slide;
   step?: number;
+  hiddenCategorySlideIds?: number[];
   onNavigate?: (slideId: number) => void;
+  onResetCategories?: () => void;
   onAudioPlay?: (track: number) => void;
 };
 
@@ -137,7 +139,7 @@ function AudioTiles({ slide, onAudioPlay, startIndex = 0 }: { slide: Slide; onAu
   </div>;
 }
 
-export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }: NativeSlideArtworkProps) {
+export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [], onNavigate, onResetCategories, onAudioPlay }: NativeSlideArtworkProps) {
   const id = slide.id;
   const navTo = (pattern: RegExp) => slide.links.find(link => pattern.test(link.label))?.slide;
   const ftd = navTo(/FTD/i);
@@ -186,13 +188,29 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
   if (id === 4) return null;
 
   if (id === 12 || id === 21) {
+    const availableCategories = slide.links
+      .map((link, index) => ({ link, index }))
+      .filter(({ link }) => !hiddenCategorySlideIds.includes(link.slide));
     return <div className="native-slide native-category-picker">
       <Header eyebrow={id === 12 ? "PRVNÍ KOLO" : "DRUHÉ KOLO"} title={id === 12 ? "Vyberte téma" : "Vyberte soutěžní disciplínu"} subtitle="Vyberte jednu kategorii a pokračujte do hry." />
-      <div className={"native-category-grid " + (id === 21 ? "twelve" : "six")}>
-        {slide.links.map((link, index) => <button key={link.slide} type="button" className="native-category-tile" onClick={event => { event.stopPropagation(); onNavigate?.(link.slide); }}>
-          <span>{String(index + 1).padStart(2, "0")}</span><strong>{link.label}</strong><i>↗</i>
-        </button>)}
-      </div>
+      {id === 21 && hiddenCategorySlideIds.length > 0 && (
+        <div className="native-category-menu-meta">
+          <span>{availableCategories.length} / {slide.links.length} DISCIPLÍN ZBÝVÁ</span>
+          {onResetCategories && <button type="button" onClick={event => { event.stopPropagation(); onResetCategories(); }}>Obnovit všechna</button>}
+        </div>
+      )}
+      {availableCategories.length > 0 ? (
+        <div className={"native-category-grid " + (id === 21 ? "twelve" : "six")}>
+          {availableCategories.map(({ link, index }) => <button key={link.slide} type="button" className="native-category-tile" onClick={event => { event.stopPropagation(); onNavigate?.(link.slide); }}>
+            <span>{String(index + 1).padStart(2, "0")}</span><strong>{link.label}</strong><i>↗</i>
+          </button>)}
+        </div>
+      ) : (
+        <div className="native-category-empty">
+          <strong>Všechny disciplíny jsou odehrané.</strong>
+          {id === 21 && onResetCategories && <button type="button" onClick={event => { event.stopPropagation(); onResetCategories(); }}>Obnovit všechna témata</button>}
+        </div>
+      )}
     </div>;
   }
 

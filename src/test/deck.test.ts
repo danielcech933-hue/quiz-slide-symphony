@@ -38,6 +38,16 @@ describe('Original quiz deck integrity', () => {
     );
   });
 
+  it('keeps the first- and second-round category menus separate and complete', () => {
+    const firstRound = registry.find(slide => slide.id === 4)!;
+    const secondRound = registry.find(slide => slide.id === 21)!;
+    const firstRoundTargets = new Set(firstRound.links.map(link => link.slide));
+    const secondRoundTargets = secondRound.links.map(link => link.slide);
+    expect(secondRoundTargets).toHaveLength(12);
+    expect(new Set(secondRoundTargets).size).toBe(12);
+    expect(secondRoundTargets.some(target => firstRoundTargets.has(target))).toBe(false);
+  });
+
   it('resolves every slide image and audio file through its asset pointer', () => {
     expect(slides).toHaveLength(registry.length);
     for (const slide of slides) {

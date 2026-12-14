@@ -24,6 +24,7 @@ export const Route = createFileRoute('/')({
 });
 
 const categorySlideIds = new Set(slides.find(item => item.id === 4)?.links.map(link => link.slide) ?? []);
+const secondRoundCategorySlideIds = new Set(slides.find(item => item.id === 21)?.links.map(link => link.slide) ?? []);
 
 function Presentation() {
   const search = Route.useSearch();
@@ -64,11 +65,13 @@ function Presentation() {
   const currentState = { slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories };
   useEffect(() => { state.current = currentState; });
   const resetCategories = useCallback(() => {
-    setUsedCategories([]);
+    const currentMenuIds = state.current.slide === 21 ? secondRoundCategorySlideIds : categorySlideIds;
+    const remainingCategories = state.current.usedCategories.filter(id => !currentMenuIds.has(id));
+    setUsedCategories(remainingCategories);
     setAnimationStep(0);
     setEnteredAt(Date.now());
     setRevealStartedAt(null);
-    void navigate({ to: '.', search: previous => ({ ...previous, usedCategories: '' }), replace: true });
+    void navigate({ to: '.', search: previous => ({ ...previous, usedCategories: remainingCategories.join(',') }), replace: true });
   }, [navigate]);
 
   const go = useCallback((value: number) => {
@@ -76,14 +79,17 @@ function Presentation() {
     const targetSlide = slides[targetId - 1];
     const changedSlide = targetId !== state.current.slide;
     const timestamp = Date.now();
-    const selectedCategory = !display && state.current.slide === 4 && categorySlideIds.has(targetId);
+    const selectedCategory = !display && (
+      (state.current.slide === 4 && categorySlideIds.has(targetId)) ||
+      (state.current.slide === 21 && secondRoundCategorySlideIds.has(targetId))
+    );
     const nextUsedCategories = selectedCategory
       ? [...new Set([...state.current.usedCategories, targetId])]
       : state.current.usedCategories;
 
     if (selectedCategory) setUsedCategories(nextUsedCategories);
     if (changedSlide) {
-      setAnimationStep(targetId === 4 && nextUsedCategories.length > 0 ? 1 : 0);
+      setAnimationStep(targetId === 4 && nextUsedCategories.some(id => categorySlideIds.has(id)) ? 1 : 0);
       setEnteredAt(timestamp);
       setRevealStartedAt(null);
       setTimerStartedAt(null);
@@ -333,7 +339,7 @@ function Presentation() {
   const filtered = slides.filter(s => `${s.id} ${s.title}`.toLowerCase().includes(filter.toLowerCase()));
 
   if (display) return <main className="audience">
-    {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={usedCategories} skipEntryAnimation={index === 4 && usedCategories.length > 0} priority />}
+    {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []} skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))} priority />}
     {started && !connected && <div className="audience-connection-warning" role="status"><Monitor size={22}/><strong>Promítací okno ztratilo spojení</strong><span>Zkontrolujte, že moderátorský panel stále běží.</span></div>}
     {!started && <div className="audience-setup"><div><Monitor size={32}/><h1>Obrazovka pro diváky</h1><p>Přetáhněte toto okno na projektor nebo druhou obrazovku.<br/>Potom spusťte promítání. Ovládání zůstává na notebooku.</p><button className="primary-button" onClick={() => { setStarted(true); void fullscreen(); }}><Maximize size={18}/> Spustit promítání</button><p className="small-note">Zvuk přehrává moderátorský notebook. Připojte jeho zvuk k reproduktorům.</p></div></div>}
   </main>;
@@ -351,8 +357,8 @@ function Presentation() {
           enteredAt={enteredAt}
           revealStartedAt={revealStartedAt}
           timerStartedAt={timerStartedAt}
-          hiddenCategorySlideIds={usedCategories}
-          skipEntryAnimation={index === 4 && usedCategories.length > 0}
+          hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []}
+          skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))}
           onNavigate={go}
           onResetCategories={resetCategories}
           onAudioPlay={n => {

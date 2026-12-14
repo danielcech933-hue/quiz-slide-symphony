@@ -166,7 +166,7 @@ export function AnimatedSlide({
       data-slide={slide.id}
       data-animation-kind={config?.kind ?? "none"}
     >
-      <NativeSlideArtwork slide={slide} step={step} onNavigate={onNavigate} onAudioPlay={onAudioPlay} />
+      <NativeSlideArtwork slide={slide} step={step} hiddenCategorySlideIds={hiddenCategorySlideIds} onNavigate={onNavigate} onResetCategories={onResetCategories} onAudioPlay={onAudioPlay} />
       <QuestionArtwork slide={slide} showAnswers={false} />
 
       {config?.kind && (
