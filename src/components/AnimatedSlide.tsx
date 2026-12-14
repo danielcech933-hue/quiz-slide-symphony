@@ -24,7 +24,7 @@ function answerLink(slide: Slide, letter: string) {
   return slide.links.find(link => new RegExp(`^\\s*${letter}\\s*\\)`, "i").test(link.label));
 }
 
-function wrapCategory(text: string): string[] {
+export function wrapCategory(text: string): string[] {
   if (text.length <= 16) return [text];
   const words = text.split(/\s+/);
   const lines: string[] = [];
