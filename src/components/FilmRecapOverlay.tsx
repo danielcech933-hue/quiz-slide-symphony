@@ -24,7 +24,7 @@ export function FilmRecapOverlay() {
         const x = PANEL_X[index] ?? 0;
         const centerX = x + PANEL_WIDTH / 2;
         const lineHeight = 32;
-        const fontSize = film.lines.length === 3 ? 24 : film.lines.length === 2 ? 27 : 30;
+        const fontSize = 27;
         const centerY = 731;
         const firstBaseline = centerY - ((film.lines.length - 1) * lineHeight) / 2;
 
