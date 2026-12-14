@@ -51,3 +51,40 @@ export function resolveSessionId(
   const existing = session?.trim();
   return existing || createId();
 }
+
+
+/** Slides whose answers A–D reveal themselves after the slide is entered. */
+export const AUTO_REVEAL_SLIDE_IDS: readonly number[] = [5, 6, 7, 8, 11, 13, 14, 15, 16, 17, 18, 19];
+export const AUTO_REVEAL_FIRST_DELAY_MS = 1500;
+export const AUTO_REVEAL_INTERVAL_MS = 900;
+
+export function isAutoRevealSlide(slideId: number): boolean {
+  return AUTO_REVEAL_SLIDE_IDS.includes(slideId);
+}
+
+/** Delay from slide entry for each answer, in reveal order; empty for other slides. */
+export function autoRevealSchedule(slideId: number, answerCount = 4): number[] {
+  if (!isAutoRevealSlide(slideId)) return [];
+  return Array.from({ length: Math.max(0, answerCount) }, (_, index) => AUTO_REVEAL_FIRST_DELAY_MS + index * AUTO_REVEAL_INTERVAL_MS);
+}
+
+/** A timed step never lowers the step and never jumps past the answer it reveals. */
+export function applyAutoRevealStep(currentStep: number, revealedStep: number): number {
+  return Math.max(currentStep, revealedStep);
+}
+
+/**
+ * Starts the reveal timers for one slide entry and returns a function that cancels them.
+ * Only the moderator window calls this; the audience window follows the broadcast step.
+ */
+export function startAutoReveal(
+  slideId: number,
+  answerCount: number,
+  elapsedMs: number,
+  onStep: (step: number) => void,
+): () => void {
+  const timers = autoRevealSchedule(slideId, answerCount).map((delay, index) =>
+    setTimeout(() => onStep(index + 1), Math.max(0, delay - elapsedMs)),
+  );
+  return () => timers.forEach(timer => clearTimeout(timer));
+}

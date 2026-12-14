@@ -6,7 +6,7 @@ import { slides } from '@/data/deck';
 import { SlideImage } from '@/components/SlideImage';
 import { AnimatedSlide } from '@/components/AnimatedSlide';
 import { animationManifest } from '@/data/animationManifest';
-import { clampSlide, isDisplayMessage, restartAudio, resolveSessionId, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
+import { applyAutoRevealStep, clampSlide, isDisplayMessage, restartAudio, resolveSessionId, startAutoReveal, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
 
 export const Route = createFileRoute('/')({
   validateSearch: z.object({
@@ -203,6 +203,16 @@ function Presentation() {
     const timer = window.setTimeout(() => go(index + 1), remaining);
     return () => window.clearTimeout(timer);
   }, [index, display, enteredAt, go]);
+  // Answers A–D reveal themselves after slide entry. Only the moderator window runs
+  // these timers; each step reaches the audience window through the state broadcast.
+  useEffect(() => {
+    if (display) return;
+    const answerCount = animationManifest[index]?.items?.length ?? 4;
+    // Timed from the moment this window shows the slide; enteredAt restarts it on re-entry.
+    return startAutoReveal(index, answerCount, 0, step => {
+      setAnimationStep(value => applyAutoRevealStep(value, step));
+    });
+  }, [index, display, enteredAt]);
 
   const advance = useCallback(() => {
     const config = animationManifest[index];

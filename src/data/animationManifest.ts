@@ -1,7 +1,7 @@
 export type AnimationRect = [number, number, number, number];
 
 export type SlideAnimation = {
-  transition?: { effect: "cut" | "fade" | "doors" | "ripple" | "switch" | "warp" | "vortex"; durationMs: number; autoAdvanceMs?: number };
+  transition?: { effect: "cut" | "fade" | "doors" | "ripple" | "switch" | "warp" | "vortex"; durationMs: number; autoAdvanceMs?: number } | undefined;
   kind?: "categories" | "answers" | "countdown" | "audio-buttons" | "country-labels" | "soundtrack-title" | "word-timer";
   items?: { text?: string; label?: string; rect: AnimationRect; durationMs?: number; effect?: string }[];
   countdown?: { from: number; rect: AnimationRect; values: string[] };

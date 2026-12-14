@@ -36,3 +36,4 @@ use the editor.
 - Play audio only in the moderator window and restart it on slide entry or replay; this avoids duplicated audio and audience autoplay restrictions.
 - Preserve original 4:3 slide proportions using the shared SlideImage renderer; no cropping or reconstructed quiz content.
 - Original slideshow animations are not emulated; retain internal navigation links as moderator-only actions.
+- Answer slides reveal A–D on timers started only in the moderator window (`startAutoReveal` in `src/lib/presentation.ts`); the audience window follows the broadcast `step` and runs no reveal timers, so both screens stay in step.

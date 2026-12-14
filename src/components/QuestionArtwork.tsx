@@ -30,6 +30,7 @@ function wrapWords(text: string, limit: number): string[] {
 export function QuestionArtwork({ slide, showAnswers = true }: { slide: Slide; showAnswers?: boolean }) {
   if (!QUESTION_SLIDES.has(slide.id)) return null;
   const titleRect = TITLE_RECTS[slide.id];
+  if (!titleRect) return null;
   const [tx, ty, tw, th] = titleRect;
   const titleLines = wrapWords(slide.title, 50);
   const titleFont = 48;

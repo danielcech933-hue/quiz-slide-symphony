@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-import { clampSlide, isDisplayMessage, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { animationManifest } from '@/data/animationManifest';
+import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
 describe('Presentation rules', () => {
   it('does not navigate before the first slide', () => { expect(clampSlide(0,92)).toBe(1); });
   it('does not navigate beyond the 92 original slides', () => { expect(clampSlide(93,92)).toBe(92); });
@@ -44,4 +45,72 @@ describe('Presentation rules', () => {
     expect(audio.play).toHaveBeenCalledOnce();
   });
   it('only accepts well-formed synchronization messages', () => { expect(isDisplayMessage({type:'state',slide:22,black:false})).toBe(true); expect(isDisplayMessage({type:'state',slide:'22',black:false})).toBe(false); });
+});
+
+describe('Automatic answer reveal', () => {
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('applies to exactly the 12 answer slides 5–8, 11 and 13–19', () => {
+    expect([...AUTO_REVEAL_SLIDE_IDS]).toEqual([5, 6, 7, 8, 11, 13, 14, 15, 16, 17, 18, 19]);
+    const matching = Array.from({ length: 92 }, (_, i) => i + 1).filter(isAutoRevealSlide);
+    expect(matching).toEqual([5, 6, 7, 8, 11, 13, 14, 15, 16, 17, 18, 19]);
+  });
+
+  it('covers every slide that has answer cards and no other slide', () => {
+    const answerSlides = Object.entries(animationManifest)
+      .filter(([, config]) => config.kind === 'answers')
+      .map(([id]) => Number(id))
+      .sort((a, b) => a - b);
+    expect(answerSlides).toEqual([...AUTO_REVEAL_SLIDE_IDS]);
+    for (const id of answerSlides) expect(animationManifest[id]?.items).toHaveLength(4);
+  });
+
+  it('reveals A at 1500 ms and B, C, D 900 ms apart', () => {
+    expect(AUTO_REVEAL_FIRST_DELAY_MS).toBe(1500);
+    expect(AUTO_REVEAL_INTERVAL_MS).toBe(900);
+    expect(autoRevealSchedule(5)).toEqual([1500, 2400, 3300, 4200]);
+    expect(autoRevealSchedule(19)).toEqual([1500, 2400, 3300, 4200]);
+  });
+
+  it('schedules nothing on slides outside the set', () => {
+    for (const id of [1, 4, 9, 10, 12, 20, 89]) expect(autoRevealSchedule(id)).toEqual([]);
+  });
+
+  it('fires the steps in order at the scheduled times and then stops', () => {
+    vi.useFakeTimers();
+    const onStep = vi.fn();
+    startAutoReveal(5, 4, 0, onStep);
+    vi.advanceTimersByTime(1499); expect(onStep).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1); expect(onStep.mock.calls).toEqual([[1]]);
+    vi.advanceTimersByTime(899); expect(onStep).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(1); expect(onStep.mock.calls).toEqual([[1], [2]]);
+    vi.advanceTimersByTime(900); expect(onStep.mock.calls).toEqual([[1], [2], [3]]);
+    vi.advanceTimersByTime(900); expect(onStep.mock.calls).toEqual([[1], [2], [3], [4]]);
+    vi.advanceTimersByTime(60000); expect(onStep).toHaveBeenCalledTimes(4);
+  });
+
+  it('cancels pending steps when the slide is left', () => {
+    vi.useFakeTimers();
+    const onStep = vi.fn();
+    const cancel = startAutoReveal(6, 4, 0, onStep);
+    vi.advanceTimersByTime(1500);
+    cancel();
+    vi.advanceTimersByTime(60000);
+    expect(onStep.mock.calls).toEqual([[1]]);
+  });
+
+  it('starts no timers on a slide outside the set', () => {
+    vi.useFakeTimers();
+    const onStep = vi.fn();
+    startAutoReveal(9, 4, 0, onStep);
+    vi.advanceTimersByTime(60000);
+    expect(onStep).not.toHaveBeenCalled();
+  });
+
+  it('does not skip or hide answers when the moderator advances by hand', () => {
+    expect(applyAutoRevealStep(0, 1)).toBe(1);
+    expect(applyAutoRevealStep(2, 1)).toBe(2);
+    expect(applyAutoRevealStep(2, 2)).toBe(2);
+    expect(applyAutoRevealStep(4, 3)).toBe(4);
+  });
 });
