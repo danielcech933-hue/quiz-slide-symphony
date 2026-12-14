@@ -719,7 +719,7 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
     radial-gradient(ellipse at 50% 46%, rgba(3, 17, 38, .02), rgba(2, 10, 25, .18) 82%),
     linear-gradient(180deg, rgba(2, 11, 26, .02), rgba(2, 10, 24, .16));
 }
-.native-slide > * { position: relative; z-index: 2; }
+.native-slide > * { z-index: 2; }
 .native-timed-card {
   background: linear-gradient(145deg, rgba(12, 37, 66, .72), rgba(4, 16, 36, .76));
   backdrop-filter: blur(3px);
