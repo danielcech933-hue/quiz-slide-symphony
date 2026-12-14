@@ -71,10 +71,18 @@ describe('Original quiz deck integrity', () => {
     for (const slide of slides) {
       expect(slide.image.startsWith('/__l5e/assets-v1/')).toBe(true);
       for (const clip of slide.audio) {
-        expect(clip.url.startsWith('/__l5e/assets-v1/')).toBe(true);
+        if (clip.file.startsWith('/')) {
+          expect(clip.url).toBe(clip.file);
+        } else {
+          expect(clip.url.startsWith('/__l5e/assets-v1/')).toBe(true);
+        }
         expect(clip.file).toBeTruthy();
         expect(clip.label.trim().length).toBeGreaterThan(0);
       }
+    }
+    expect(slides.find(slide => slide.id === 1)?.audio).toEqual([
+      expect.objectContaining({ file: '/Moja_skladba_3_oriznuto.m4a', label: 'Úvodní hudba', url: '/Moja_skladba_3_oriznuto.m4a' }),
+    ]);
     }
   });
 

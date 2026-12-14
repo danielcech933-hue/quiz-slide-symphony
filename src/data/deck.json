@@ -2,7 +2,12 @@
   {
     "id": 1,
     "title": "PROJEKT PODPOŘILI, PŘIPRAVILI MAKLÉŘ",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/Moja_skladba_3_oriznuto.m4a",
+        "label": "Úvodní hudba"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-001.webp"

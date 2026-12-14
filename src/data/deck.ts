@@ -13,4 +13,4 @@ export type Slide = {
   links: { label: string; slide: number }[];
   notes: string;
 };
-export const slides: Slide[] = registry.map(slide => ({ ...slide, image: assetUrl(slide.image), audio: slide.audio.map(clip => ({ ...clip, url: assetUrl(clip.file) })) }));
+export const slides: Slide[] = registry.map(slide => ({ ...slide, image: assetUrl(slide.image), audio: slide.audio.map(clip => ({ ...clip, url: clip.file.startsWith('/') ? clip.file : assetUrl(clip.file) })) }));
