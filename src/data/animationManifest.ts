@@ -64,8 +64,8 @@ export const COUNTDOWN_STANDARD_RADIUS_X = 118;
 export const COUNTDOWN_STANDARD_RADIUS_Y = 58;
 // Slides 24–28 have a legacy underline beneath the baked-in numeral; extend
 // only their mask downward so it disappears without enlarging other counters.
-export const COUNTDOWN_24_MASK_RADIUS_X = 132;
-export const COUNTDOWN_24_MASK_RADIUS_Y = 86;
+export const COUNTDOWN_24_MASK_RADIUS_X = 92;
+export const COUNTDOWN_24_MASK_RADIUS_Y = 42;
 export const COUNTDOWN_FRAME_SLIDE_IDS = [32, 33, 34, 35, 36] as const;
 export const COUNTDOWN_PANEL_COLOR = "#08213d";
 export const COUNTDOWN_FRAME_STROKE = "#e3b52c";
@@ -89,23 +89,24 @@ export type CountdownMaskGeometry = {
  */
 export function getCountdownMaskGeometry(rect: AnimationRect, slideId?: number): CountdownMaskGeometry {
   const compact = rect[2] < 100;
-  const earlyRound = slideId !== undefined && slideId >= 24 && slideId <= 28;
+  void slideId;
   const centerY = rect[1] + rect[3] / 2;
   return {
     cx: rect[0] + rect[2] / 2,
     cy: centerY + (compact ? COUNTDOWN_COMPACT_OFFSET_Y : COUNTDOWN_STANDARD_OFFSET_Y),
-    rx: earlyRound ? COUNTDOWN_24_MASK_RADIUS_X : compact ? COUNTDOWN_COMPACT_RADIUS_X : COUNTDOWN_STANDARD_RADIUS_X,
-    ry: earlyRound ? COUNTDOWN_24_MASK_RADIUS_Y : compact ? COUNTDOWN_COMPACT_RADIUS_Y : COUNTDOWN_STANDARD_RADIUS_Y,
+    rx: compact ? COUNTDOWN_COMPACT_RADIUS_X : COUNTDOWN_STANDARD_RADIUS_X,
+    ry: compact ? COUNTDOWN_COMPACT_RADIUS_Y : COUNTDOWN_STANDARD_RADIUS_Y,
     fontSize: compact ? COUNTDOWN_COMPACT_FONT_SIZE : COUNTDOWN_FONT_SIZE,
   };
 }
 
-const countdown5A: AnimationRect = [560, 920, 480, 144];
-const countdown5B: AnimationRect = [560, 1059.2, 480, 96];
-const countdown7: AnimationRect = [766.31, 1093.42, 67.37, 91.55];
-const countdown5C: AnimationRect = [766.31, 1093.42, 67.37, 91.55];
-const countdown5D: AnimationRect = [560, 928, 480, 112];
-const smallFlags: AnimationRect = [766.31, 1093.42, 67.37, 91.55];
+const countdownCorner: AnimationRect = [120, 110, 100, 100];
+const countdown5A: AnimationRect = countdownCorner;
+const countdown5B: AnimationRect = countdownCorner;
+const countdown7: AnimationRect = countdownCorner;
+const countdown5C: AnimationRect = countdownCorner;
+const countdown5D: AnimationRect = countdownCorner;
+const smallFlags: AnimationRect = countdownCorner;
 const countryLabels = [
   ["KANADA", [62.06, 189.63, 241.43, 64.63]],
   ["V. BRITÁNIE", [421.21, 191.4, 237.64, 64.63]],
