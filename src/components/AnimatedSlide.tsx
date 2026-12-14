@@ -96,8 +96,8 @@ export function AnimatedSlide({
   let categoryCount = 0;
   if (config?.kind === "categories" && (skipEntryAnimation || (step > 0 && revealStartedAt !== null))) {
     categoryCount = skipEntryAnimation ? config.items?.length ?? 0
-      : elapsedReveal < 800 ? Math.min(4, config.items?.length ?? 0)
-      : Math.min(config.items?.length ?? 0, 5 + Math.floor((elapsedReveal - 800) / 320));
+      : elapsedReveal < 900 ? Math.min(4, config.items?.length ?? 0)
+      : Math.min(config.items?.length ?? 0, 5 + Math.floor((elapsedReveal - 900) / 360));
   }
 
   if (slide.id === 4) {
@@ -136,7 +136,7 @@ export function AnimatedSlide({
                   key={link.slide}
                   type="button"
                   className={`category-board-card ${skipEntryAnimation ? "" : "category-card-enter"}`}
-                  style={skipEntryAnimation ? undefined : { animationDuration: "720ms", animationDelay: `${index * 65}ms` }}
+                  style={skipEntryAnimation ? undefined : { animationDuration: "900ms", animationDelay: `${index * 180}ms` }}
                   onClick={(event) => {
                     event.stopPropagation();
                     onNavigate?.(link.slide);
