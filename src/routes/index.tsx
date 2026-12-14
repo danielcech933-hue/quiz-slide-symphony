@@ -63,6 +63,14 @@ function Presentation() {
   const touchX = useRef<number | null>(null);
   const currentState = { slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories };
   useEffect(() => { state.current = currentState; });
+  const resetCategories = useCallback(() => {
+    setUsedCategories([]);
+    setAnimationStep(0);
+    setEnteredAt(Date.now());
+    setRevealStartedAt(null);
+    void navigate({ to: '.', search: previous => ({ ...previous, usedCategories: '' }), replace: true });
+  }, [navigate]);
+
   const go = useCallback((value: number) => {
     const targetId = clampSlide(value, slides.length);
     const targetSlide = slides[targetId - 1];
@@ -346,6 +354,7 @@ function Presentation() {
           hiddenCategorySlideIds={usedCategories}
           skipEntryAnimation={index === 4 && usedCategories.length > 0}
           onNavigate={go}
+          onResetCategories={resetCategories}
           onAudioPlay={n => {
             if (n === track) void toggleTrackPlayback();
             else void playTrack(n);
