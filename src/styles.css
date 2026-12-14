@@ -701,3 +701,143 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .audience-connection-warning strong { white-space: nowrap; }
 .audience-connection-warning span { color: #e1d1b3; }
 @media(max-width:600px) { .audience-connection-warning { align-items: flex-start; flex-wrap: wrap; justify-content: center; text-align: center; bottom: 12px; font-size: 11px; } .audience-connection-warning strong { white-space: normal; } }
+
+
+/* Final native-stage polish: let the festive scene read behind every slide family. */
+.native-slide {
+  background: transparent;
+  isolation: isolate;
+}
+.native-slide::before {
+  z-index: 0;
+  opacity: .94;
+  filter: brightness(1.34) saturate(1.18);
+}
+.native-slide::after {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(3, 17, 38, .02), rgba(2, 10, 25, .18) 82%),
+    linear-gradient(180deg, rgba(2, 11, 26, .02), rgba(2, 10, 24, .16));
+}
+.native-slide > * { position: relative; z-index: 2; }
+.native-timed-card {
+  background: linear-gradient(145deg, rgba(12, 37, 66, .72), rgba(4, 16, 36, .76));
+  backdrop-filter: blur(3px);
+}
+.native-flag-hero {
+  display: block;
+  width: min(62%, 520px) !important;
+  height: auto !important;
+  aspect-ratio: 3 / 2;
+  flex: 0 1 auto;
+  margin: 1% auto;
+  border: 2px solid rgba(255,255,255,.55);
+  border-radius: 16px;
+  background: #fff;
+  object-fit: cover;
+  box-shadow: 0 14px 34px rgba(0,0,0,.32), 0 0 24px rgba(255,255,255,.12);
+}
+.native-country-flag {
+  display: block;
+  width: 92%;
+  height: auto;
+  max-height: 67%;
+  aspect-ratio: 3 / 2;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 8px;
+  background: #fff;
+  object-fit: cover;
+  box-shadow: 0 5px 12px rgba(0,0,0,.28);
+}
+.native-recap-flag {
+  display: block;
+  width: min(76%, 210px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 9px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+}
+.native-sponsor-wordmarks {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(88%, 1100px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 64px);
+  margin-top: 3%;
+  flex-wrap: wrap;
+}
+.native-sponsor-wordmarks span {
+  padding: .8em 1.15em;
+  border: 1px solid rgba(245,216,143,.55);
+  border-radius: 12px;
+  background: rgba(5,20,40,.58);
+  color: #fff0c8;
+  font-size: clamp(14px,1.8vw,28px);
+  font-weight: 900;
+  letter-spacing: .12em;
+  box-shadow: 0 8px 22px rgba(0,0,0,.2);
+}
+.native-audio-wave {
+  display: flex;
+  height: 48%;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  opacity: .78;
+}
+.native-audio-wave i {
+  display: block;
+  width: clamp(3px,.45vw,7px);
+  height: 35%;
+  border-radius: 99px;
+  background: linear-gradient(180deg,#ffe6a2,#d99a2e);
+}
+.native-audio-wave i:nth-child(3n) { height: 82%; }
+.native-audio-wave i:nth-child(3n + 1) { height: 58%; }
+.native-audio-wave i:nth-child(4n) { height: 100%; }
+.native-audio-icon {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  display: grid;
+  width: clamp(44px,5vw,76px);
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255,230,162,.65);
+  border-radius: 50%;
+  background: rgba(4,18,39,.88);
+  color: #ffe6a2;
+  font-size: clamp(18px,2vw,30px);
+  box-shadow: 0 5px 18px rgba(0,0,0,.3);
+}
+.native-ticker-logo {
+  display: grid;
+  width: 76%;
+  height: 42%;
+  place-items: center;
+  border: 1px solid rgba(245,216,143,.35);
+  border-radius: 12px;
+  background: linear-gradient(145deg,rgba(244,211,124,.2),rgba(4,18,39,.75));
+  color: #ffe5a2;
+  font-size: clamp(20px,3vw,42px);
+  font-weight: 950;
+  letter-spacing: -.04em;
+  box-shadow: inset 0 0 22px rgba(255,255,255,.04);
+}
+.native-film-list small {
+  max-width: 100%;
+  color: rgba(255,241,207,.8);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (max-width: 720px) {
+  .native-flag-hero { width: min(76%, 420px) !important; }
+  .native-country-flag { width: 96%; }
+  .native-sponsor-wordmarks { gap: 8px; }
+  .native-sponsor-wordmarks span { font-size: 11px; }
+}
