@@ -290,13 +290,13 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
   }
 
   if (id === 9 || id === 10) {
-    return <div className="native-slide native-answer-result">
-      <div className="native-result-orbit" />
-      {cropMap[id]?.[0] && <Crop slide={slide} rect={cropMap[id][0]} className="native-result-icon" />}
-      <span className="native-eyebrow">VYHODNOCENÍ ODPOVĚDI</span>
-      <h1>{id === 9 ? "SPRÁVNÁ ODPOVĚĎ" : "TO NEVADÍ"}</h1>
-      <p>{id === 9 ? "Výborně! Získáváte bod." : "Zkuste štěstí v další otázce."}</p>
+    const correct = id === 9;
+    return <div className={"native-slide native-answer-result " + (correct ? "is-correct" : "is-incorrect")}>
       {nav}
+      <div className="native-result-symbol" role="img" aria-label={correct ? "Správná odpověď" : "Špatná odpověď"}>
+        {correct ? "✓" : "×"}
+      </div>
+      <h1>{correct ? "SPRÁVNĚ!!!" : "ŠPATNĚ!!!"}</h1>
       <ActionButton slide={slide} onNavigate={onNavigate} label="POKRAČOVAT" />
     </div>;
   }
