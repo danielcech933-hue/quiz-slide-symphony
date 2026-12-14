@@ -1,8 +1,12 @@
 import type { Slide } from "@/data/deck";
 import { animationManifest } from "@/data/animationManifest";
 
-const QUESTION_SLIDES = new Set([8, 11, 14, 15, 17, 18, 19]);
+const QUESTION_SLIDES = new Set([5, 6, 7, 8, 11, 13, 14, 15, 16, 17, 18, 19]);
 const TITLE_RECTS: Record<number, [number, number, number, number]> = {
+  5: [68.8, 9.6, 1449.6, 264],
+  6: [88, 44.8, 1424, 276.8],
+  7: [92.8, 70.4, 1424, 251.2],
+  13: [88, 44.8, 1424, 276.8],
   8: [88, 83, 1424, 277],
   11: [92.8, 36.8, 1424, 276.8],
   14: [68.8, 9.6, 1449.6, 264],
