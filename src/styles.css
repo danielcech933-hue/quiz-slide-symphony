@@ -379,3 +379,9 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .question-artwork { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
 .animated-slide > .question-artwork { z-index: 1; }
 .animated-slide-overlay { z-index: 2; }
+
+.audience-connection-warning { position: absolute; z-index: 20; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 13px 18px; border: 1px solid #9a6a22; border-radius: 10px; background: rgba(32, 25, 14, .94); color: #fff0cf; box-shadow: 0 8px 28px rgba(0,0,0,.35); font-size: 13px; }
+.audience-connection-warning svg { flex: 0 0 auto; color: #f0b54d; }
+.audience-connection-warning strong { white-space: nowrap; }
+.audience-connection-warning span { color: #e1d1b3; }
+@media(max-width:600px) { .audience-connection-warning { align-items: flex-start; flex-wrap: wrap; justify-content: center; text-align: center; bottom: 12px; font-size: 11px; } .audience-connection-warning strong { white-space: normal; } }
