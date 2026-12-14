@@ -3,6 +3,8 @@ import type { MouseEvent, KeyboardEvent } from "react";
 import type { Slide } from "@/data/deck";
 import { wrapCategory } from "@/lib/category-text";
 import { QuestionArtwork } from "@/components/QuestionArtwork";
+import { FilmRecapOverlay } from "@/components/FilmRecapOverlay";
+import { FILM_RECAP_SLIDE_ID } from "@/data/filmRecap";
 import { animationManifest, COUNTDOWN_FRAME_BOTTOM_PATH, COUNTDOWN_FRAME_CLIP_RECT, COUNTDOWN_FRAME_MASK_RECT, COUNTDOWN_FRAME_SLIDE_IDS, COUNTDOWN_FRAME_STROKE, COUNTDOWN_MASK_COLOR, COUNTDOWN_PANEL_COLOR, COUNTDOWN_TEXT_COLOR, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
 
 const BACKGROUND_IMAGE = "/animations/christmas-background.webp";
@@ -112,6 +114,7 @@ export function AnimatedSlide({
         draggable={false}
       />
       <QuestionArtwork slide={slide} showAnswers={false} />
+      {slide.id === FILM_RECAP_SLIDE_ID && <FilmRecapOverlay />}
 
       {config?.kind && (
         <svg
