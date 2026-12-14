@@ -2,8 +2,15 @@ import { describe, expect, it } from 'vitest';
 import registry from '@/data/deck.json';
 import { slides } from '@/data/deck';
 import { animationManifest } from '@/data/animationManifest';
+import { wrapCategory } from '@/lib/category-text';
 
 describe('Original quiz deck integrity', () => {
+  it('wraps multi-word category labels on real whitespace', () => {
+    expect(wrapCategory('ČESKÁ TRADIČNÍ KUCHYNĚ')).toEqual(['ČESKÁ TRADIČNÍ', 'KUCHYNĚ']);
+    expect(wrapCategory('EXCEL TABULKY')).toEqual(['EXCEL TABULKY']);
+    expect(wrapCategory('HPP – SMLOUVY')).toEqual(['HPP – SMLOUVY']);
+  });
+
   it('contains the complete 92-slide source deck in consecutive order', () => {
     expect(registry).toHaveLength(92);
     expect(registry.map((slide) => slide.id)).toEqual(
