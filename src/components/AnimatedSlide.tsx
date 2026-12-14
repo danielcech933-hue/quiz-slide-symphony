@@ -3,6 +3,7 @@ import type { MouseEvent, KeyboardEvent } from "react";
 import type { Slide } from "@/data/deck";
 import { wrapCategory } from "@/lib/category-text";
 import { QuestionArtwork } from "@/components/QuestionArtwork";
+import { NativeSlideArtwork } from "@/components/NativeSlideArtwork";
 import { FilmRecapOverlay } from "@/components/FilmRecapOverlay";
 import { FILM_RECAP_SLIDE_ID } from "@/data/filmRecap";
 import { animationManifest, COUNTDOWN_FRAME_BOTTOM_PATH, COUNTDOWN_FRAME_CLIP_RECT, COUNTDOWN_FRAME_MASK_RECT, COUNTDOWN_FRAME_SLIDE_IDS, COUNTDOWN_FRAME_STROKE, COUNTDOWN_MASK_COLOR, COUNTDOWN_PANEL_COLOR, COUNTDOWN_TEXT_COLOR, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
@@ -169,16 +170,7 @@ export function AnimatedSlide({
       data-slide={slide.id}
       data-animation-kind={config?.kind ?? "none"}
     >
-      <img
-        className="slide-image"
-        src={slide.image}
-        alt={`Snímek ${slide.id}: ${slide.title}`}
-        width={1600}
-        height={1200}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        draggable={false}
-      />
+      <NativeSlideArtwork slide={slide} step={step} onNavigate={onNavigate} onAudioPlay={onAudioPlay} />
       <QuestionArtwork slide={slide} showAnswers={false} />
       {slide.id === FILM_RECAP_SLIDE_ID && <FilmRecapOverlay />}
 
@@ -393,7 +385,7 @@ export function AnimatedSlide({
             </g>
           ))}
 
-          {config.kind === "country-labels" && (config.items ?? []).slice(0, step).map((item, index) => {
+          {config.kind === "country-labels" && slide.id !== 89 && (config.items ?? []).slice(0, step).map((item, index) => {
             const [x, y, width, height] = item.rect;
             return (
               <g key={item.text ?? index} className="country-label-enter" style={{ animationDuration: `${item.durationMs ?? 1000}ms` }}>
