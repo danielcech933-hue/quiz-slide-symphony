@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { MouseEvent, KeyboardEvent } from "react";
 import type { Slide } from "@/data/deck";
+import { wrapCategory } from "@/lib/category-text";
 import { QuestionArtwork } from "@/components/QuestionArtwork";
 import { animationManifest, COUNTDOWN_FRAME_BOTTOM_PATH, COUNTDOWN_FRAME_CLIP_RECT, COUNTDOWN_FRAME_MASK_RECT, COUNTDOWN_FRAME_SLIDE_IDS, COUNTDOWN_FRAME_STROKE, COUNTDOWN_MASK_COLOR, COUNTDOWN_PANEL_COLOR, COUNTDOWN_TEXT_COLOR, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
 
@@ -22,22 +23,6 @@ type AnimatedSlideProps = {
 
 function answerLink(slide: Slide, letter: string) {
   return slide.links.find(link => new RegExp(`^\\s*${letter}\\s*\\)`, "i").test(link.label));
-}
-
-export function wrapCategory(text: string): string[] {
-  if (text.length <= 16) return [text];
-  const words = text.split(/\s+/);
-  const lines: string[] = [];
-  let line = "";
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
-    if (next.length > 16 && line) {
-      lines.push(line);
-      line = word;
-    } else line = next;
-  }
-  if (line) lines.push(line);
-  return lines;
 }
 
 function wrapAnswer(text: string, maxLength: number): string[] {
