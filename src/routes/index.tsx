@@ -179,12 +179,37 @@ function Presentation() {
     if (display || state.current.slide !== 90 || state.current.countdownStartedAt > 0 || ![10, 15, 20].includes(state.current.wheelResult)) return;
     const startedAt = Date.now();
     setCountdownStartedAt(startedAt);
+    setTrack(0);
+    setAudioTime(0);
+    setNotice('');
+    const countdownClip = slide.audio[0];
+    const player = audio.current;
+    if (countdownClip && player) {
+      void restartAudio(player, countdownClip.url).catch(() => {
+        setNotice('Zvuk odpočtu se nepodařilo spustit. Zkontrolujte hlasitost a zkuste to znovu.');
+      });
+    }
     void navigate({
       to: '.',
       search: previous => ({ ...previous, countdownStartedAt: startedAt }),
       replace: true,
     });
-  }, [display, navigate]);
+  }, [display, navigate, slide]);
+
+  useEffect(() => {
+    if (display || index !== 90 || !countdownStartedAt || !wheelResult) return;
+    const expiresAt = countdownStartedAt + wheelResult * 1000;
+    const timeout = window.setTimeout(() => {
+      if (state.current.slide !== 90 || state.current.countdownStartedAt !== countdownStartedAt) return;
+      if (audio.current) {
+        audio.current.pause();
+        audio.current.currentTime = 0;
+      }
+      setPlaying(false);
+      setAudioTime(0);
+    }, Math.max(0, expiresAt - Date.now()));
+    return () => window.clearTimeout(timeout);
+  }, [display, index, countdownStartedAt, wheelResult]);
 
   const returnToThirdRoundMenu = useCallback(() => {
     if (!display && state.current.slide === 90 && state.current.countdownStartedAt > 0) go(88);

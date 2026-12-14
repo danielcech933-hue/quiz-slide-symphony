@@ -24,6 +24,15 @@ describe('Slide audio autoplay', () => {
     expect(shouldAutoPlaySlideAudio(22, true, false)).toBe(false);
   });
 
+  it('autoplays stopky on all short countdown slides but waits for moderator on slide 90', () => {
+    for (const slideId of [24, 25, 26, 27, 28, 32, 33, 34, 35, 36, 40, 41, 42, 43, 44, 48, 49, 50, 51, 52, 62, 63, 64, 65, 66, 70, 71, 72, 73, 74, 78, 79, 80, 81, 82]) {
+      expect(shouldAutoPlaySlideAudio(slideId, true, false)).toBe(true);
+    }
+    expect(shouldAutoPlaySlideAudio(90, true, false)).toBe(false);
+  });
+
+
+
   it('autoplays the background track on all eight recap slides', () => {
     for (const slideId of [60, 68, 76, 84, 54, 46, 38, 30]) {
       expect(shouldAutoPlaySlideAudio(slideId, true, false)).toBe(true);

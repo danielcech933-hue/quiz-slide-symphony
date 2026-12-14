@@ -680,7 +680,12 @@
   {
     "id": 24,
     "title": "HÁDEJ VLAJKU 01 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-024.webp"
@@ -688,7 +693,12 @@
   {
     "id": 25,
     "title": "HÁDEJ VLAJKU 02 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-025.webp"
@@ -696,7 +706,12 @@
   {
     "id": 26,
     "title": "HÁDEJ VLAJKU 03 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-026.webp"
@@ -704,7 +719,12 @@
   {
     "id": 27,
     "title": "HÁDEJ VLAJKU 04 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-027.webp"
@@ -712,7 +732,12 @@
   {
     "id": 28,
     "title": "HÁDEJ VLAJKU 05 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-028.webp"
@@ -768,7 +793,12 @@
   {
     "id": 32,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 01 / 05 ŠPANĚLSKO 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -785,7 +815,12 @@
   {
     "id": 33,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 02 / 05 LOTYŠSKO 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -802,7 +837,12 @@
   {
     "id": 34,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 03 / 05 KANADA 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -819,7 +859,12 @@
   {
     "id": 35,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 04 / 05 THAJSKO 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -836,7 +881,12 @@
   {
     "id": 36,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 05 / 05 VIETNAM 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -913,7 +963,12 @@
   {
     "id": 40,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 01 / 05 7 6 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -930,7 +985,12 @@
   {
     "id": 41,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 02 / 05 7 6 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -947,7 +1007,12 @@
   {
     "id": 42,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 03 / 05 7 6 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -964,7 +1029,12 @@
   {
     "id": 43,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 04 / 05 7 6 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -981,7 +1051,12 @@
   {
     "id": 44,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 OBRYSŮ STÁTŮ 05 / 05 7 6 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1058,7 +1133,12 @@
   {
     "id": 48,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 01 / 05 WMT 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1075,7 +1155,12 @@
   {
     "id": 49,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 02 / 05 JPY / TRY 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1092,7 +1177,12 @@
   {
     "id": 50,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 03 / 05 ZW 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1109,7 +1199,12 @@
   {
     "id": 51,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 04 / 05 MDLZ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1126,7 +1221,12 @@
   {
     "id": 52,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 05 / 05 PRASÁTKO 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1369,7 +1469,12 @@
   {
     "id": 62,
     "title": "HÁDEJ VLAJKU 01 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-062.webp"
@@ -1377,7 +1482,12 @@
   {
     "id": 63,
     "title": "HÁDEJ VLAJKU 02 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-063.webp"
@@ -1385,7 +1495,12 @@
   {
     "id": 64,
     "title": "HÁDEJ VLAJKU 03 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-064.webp"
@@ -1393,7 +1508,12 @@
   {
     "id": 65,
     "title": "HÁDEJ VLAJKU 04 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-065.webp"
@@ -1401,7 +1521,12 @@
   {
     "id": 66,
     "title": "HÁDEJ VLAJKU 05 / 05 POZOR – VLAJKA SE ZA CHVÍLI VYMĚNÍ 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-066.webp"
@@ -1461,7 +1586,12 @@
   {
     "id": 70,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 01 / 05 KO 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1478,7 +1608,12 @@
   {
     "id": 71,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 02 / 05 AXP 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1495,7 +1630,12 @@
   {
     "id": 72,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 03 / 05 DIS 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1512,7 +1652,12 @@
   {
     "id": 73,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 04 / 05 NKE 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1529,7 +1674,12 @@
   {
     "id": 74,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 TICKERŮ 05 / 05 PEP 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1614,7 +1764,12 @@
   {
     "id": 78,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 01 / 05 FINSKO 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1631,7 +1786,12 @@
   {
     "id": 79,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 02 / 05 SLOVINSKO 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1648,7 +1808,12 @@
   {
     "id": 80,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 03 / 05 KAZACHSTÁN 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1665,7 +1830,12 @@
   {
     "id": 81,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 04 / 05 JIŽNÍ KOREA 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1682,7 +1852,12 @@
   {
     "id": 82,
     "title": "FTD $ UKONČIT 2. KOLO  → UHÁDNI 5 HLAVNÍCH MĚST 05 / 05 NĚMECKO 5 4 3 2 1",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [
       {
         "label": "FTD $",
@@ -1842,7 +2017,12 @@
   {
     "id": 90,
     "title": "ODPOČET TŘETÍHO KOLA",
-    "audio": [],
+    "audio": [
+      {
+        "file": "/STOPKY.wav",
+        "label": "Stopky – zvuk odpočtu"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-090.webp"

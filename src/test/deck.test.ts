@@ -81,6 +81,22 @@ describe('Original quiz deck integrity', () => {
     }
   });
 
+  it('adds the stopky countdown sound to every timed challenge slide and slide 90 only', () => {
+    const countdownIds = [24, 25, 26, 27, 28, 32, 33, 34, 35, 36, 40, 41, 42, 43, 44, 48, 49, 50, 51, 52, 62, 63, 64, 65, 66, 70, 71, 72, 73, 74, 78, 79, 80, 81, 82];
+    const targetIds = [...countdownIds, 90];
+    for (const id of targetIds) {
+      expect(registry.find(slide => slide.id === id)?.audio).toEqual([
+        expect.objectContaining({ file: '/STOPKY.wav', label: 'Stopky – zvuk odpočtu' }),
+      ]);
+    }
+    const targetSet = new Set(targetIds);
+    for (const slide of registry) {
+      if (!targetSet.has(slide.id)) {
+        expect(slide.audio.some(clip => clip.file === '/STOPKY.wav')).toBe(false);
+      }
+    }
+  });
+
   it('resolves every slide image and audio file through its asset pointer', () => {
     expect(slides).toHaveLength(registry.length);
     for (const slide of slides) {
