@@ -32,13 +32,43 @@ export function FlagArtwork({ code, className = "", title }: FlagArtworkProps) {
   switch (code) {
     case "EE": art = stripes(["#4891d9", "#111820", "#fff"]); break;
     case "MT": art = <>{vertical(["#fff", "#d82032"])}<path d="M.36 .22h.34v.1H.36zM.48 .1h.1v.34h-.1z" fill="#aaa"/><path d="M.4 .13h.24v.24H.4z" fill="none" stroke="#aaa" strokeWidth=".025"/></>; break;
-    case "ES": art = <>{stripes(["#aa151b", "#f1bf00", "#aa151b"])}<rect x=".52" y=".72" width=".18" height=".32" rx=".025" fill="#b21f2d"/><path d="M.54 .73h.14v.22h-.14z" fill="#f3d16b"/></>; break;
+    case "ES": art = <>
+      <rect width="3" height=".5" fill="#aa151b"/>
+      <rect y=".5" width="3" height="1" fill="#f1bf00"/>
+      <rect y="1.5" width="3" height=".5" fill="#aa151b"/>
+      <g transform="translate(.72 .68)">
+        <path d="M.03 .2h.34v.19H.03z" fill="#9b1c2c"/>
+        <path d="M.08 .02h.24l.04 .16H.04z" fill="#c69a35" stroke="#8c5a27" strokeWidth=".025"/>
+        <path d="M.08 .18h.24v.33H.08z" fill="#c69a35" stroke="#8c5a27" strokeWidth=".025"/>
+        <path d="M.08 .18h.12v.16H.08zM.2 .18h.12v.16H.2zM.08 .36h.12v.15H.08zM.2 .36h.12v.15H.2z" fill="#a51d35" stroke="#8c5a27" strokeWidth=".018"/>
+        <path d="M.03 .51h.34l-.04 .12H.07z" fill="#a51d35"/>
+        <path d="M.15 -.08h.1v.08h-.1zM.09 -.13h.22v.05H.09z" fill="#c69a35" stroke="#8c5a27" strokeWidth=".018"/>
+      </g>
+    </>; break;
     case "IR": art = <>{stripes(["#239f40", "#fff", "#da0000"])}<path d="M1.5 .68l.08 .14-.08 .14-.08-.14z" fill="#da0000"/></>; break;
     case "RO": art = vertical(["#002b7f", "#fcd116", "#ce1126"]); break;
-    case "LV": art = stripes(["#9e1b34", "#fff", "#9e1b34"]); break;
-    case "CA": art = <>{vertical(["#d80621", "#fff", "#d80621"])}<path d="M1.5 .48l.12 .25.17-.08-.07.2.16.06-.22.12.04.22-.2-.1-.2.1.04-.22-.22-.12.16-.06-.07-.2.17.08z" fill="#d80621"/></>; break;
-    case "TH": art = stripes(["#a51931", "#fff", "#2d2a4a", "#2d2a4a", "#fff", "#a51931"]); break;
-    case "VN": art = <><rect width="3" height="2" fill="#da251d"/><Star x={1.5} y={1} r={.55} fill="#ffdf00"/></>; break;
+    case "LV": art = <>
+      <rect y=".25" width="3" height=".6" fill="#9e1b34"/>
+      <rect y=".85" width="3" height=".3" fill="#fff"/>
+      <rect y="1.15" width="3" height=".6" fill="#9e1b34"/>
+    </>; break;
+    case "CA": art = <>
+      <rect x=".375" y=".25" width=".75" height="1.5" fill="#d80621"/>
+      <rect x="1.125" y=".25" width="1.5" height="1.5" fill="#fff"/>
+      <rect x="2.625" y=".25" width=".75" height="1.5" fill="#d80621"/>
+      <path d="M1.875 .42l.13 .24.23-.1-.06 .24.2 .1-.23 .13.06 .21-.21-.08-.12 .26-.12-.26-.21 .08.06-.21-.23-.13.2-.1-.06-.24.23 .1z" fill="#d80621"/>
+    </>; break;
+    case "TH": art = <>
+      <rect y=".25" width="3" height=".25" fill="#a51931"/>
+      <rect y=".5" width="3" height=".25" fill="#fff"/>
+      <rect y=".75" width="3" height=".5" fill="#2d2a4a"/>
+      <rect y="1.25" width="3" height=".25" fill="#fff"/>
+      <rect y="1.5" width="3" height=".25" fill="#a51931"/>
+    </>; break;
+    case "VN": art = <>
+      <rect y=".25" width="3" height="1.5" fill="#da251d"/>
+      <Star x={1.5} y={1} r={.5} fill="#ffdf00"/>
+    </>; break;
     case "IT": art = vertical(["#009246", "#fff", "#ce2b37"]); break;
     case "LI": art = <><rect width="3" height="1" fill="#002b7f"/><rect y="1" width="3" height="1" fill="#ce1126"/><path d="M.42 .2h.55v.18H.42zM.55 .38h.3v.14h-.3z" fill="#f5d34e"/></>; break;
     case "DZ": art = <>{vertical(["#006233", "#fff"])}<path d="M1.62 .52a.48 .48 0 1 0 .36 .82.42 .42 0 1 1-.36-.82" fill="#d21034"/><Star x={1.78} y={1.08} r={.22} fill="#d21034"/></>; break;
