@@ -95,18 +95,6 @@ const cropMap: Record<number, Rect[]> = {
   ],
 };
 
-const flags: Record<string, string> = {
-  "ŠPANĚLSKO": "🇪🇸", "LOTYŠSKO": "🇱🇻", "KANADA": "🇨🇦",
-  "THAJSKO": "🇹🇭", "VIETNAM": "🇻🇳", "FINSKO": "🇫🇮", "SLOVINSKO": "🇸🇮",
-  "KAZACHSTÁN": "🇰🇿", "JIŽNÍ KOREA": "🇰🇷", "NĚMECKO": "🇩🇪",
-  "ESTONSKO": "🇪🇪", "MALTA": "🇲🇹", "ÍRÁN": "🇮🇷", "RUMUNSKO": "🇷🇴",
-  "ITÁLIE": "🇮🇹", "LICHTENŠTEJNSKO": "🇱🇮", "ALŽÍRSKO": "🇩🇿", "BULHARSKO": "🇧🇬",
-  "NORSKO": "🇳🇴", "KYPR": "🇨🇾", "MAĎARSKO": "🇭🇺", "FRANCIE": "🇫🇷", "ARGENTINA": "🇦🇷",
-  "V. BRITÁNIE": "🇬🇧", "LIBANON": "🇱🇧", "ANGOLA": "🇦🇴", "MONGOLSKO": "🇲🇳",
-  "IZRAEL": "🇮🇱", "KAMERUN": "🇨🇲", "SÚDÁN": "🇸🇩", "KOSTARIKA": "🇨🇷",
-  "PORTUGALSKO": "🇵🇹", "VATIKÁN": "🇻🇦", "SAN MARINO": "🇸🇲", "URUGUAY": "🇺🇾", "ČESKO": "🇨🇿",
-};
-
 const introData: Record<number, { title: string; subtitle: string; detail: string; action: string }> = {
   22: { title: "UHÁDNI SOUNDTRACK", subtitle: "PĚT HUDEBNÍCH UKÁZEK", detail: "Poznáte film nebo seriál podle hudby?", action: "PŘEHRÁT UKÁZKY" },
   23: { title: "HÁDEJ VLAJKU", subtitle: "PĚT VLAJEK · PĚT SEKUND", detail: "Uvidíš 5 vlajek, každá se ukáže na 5 sekund.", action: "SPUSTIT VÝZVU" },
@@ -141,11 +129,11 @@ const countryRounds: Record<number, { heading: string; subject: string; flag?: s
   50: { heading: "UHÁDNI 5 TICKERŮ", subject: "ZW", symbol: "ZW", count: "03 / 05" },
   51: { heading: "UHÁDNI 5 TICKERŮ", subject: "MDLZ", symbol: "MDLZ", count: "04 / 05" },
   52: { heading: "UHÁDNI 5 TICKERŮ", subject: "PRASÁTKO", symbol: "PRASÁTKO", count: "05 / 05" },
-  62: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 01", flag: "🇮🇪", count: "01 / 05" },
-  63: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 02", flag: "🇺🇾", count: "02 / 05" },
-  64: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 03", flag: "🇲🇳", count: "03 / 05" },
-  65: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 04", flag: "🇨🇿", count: "04 / 05" },
-  66: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 05", flag: "🇵🇹", count: "05 / 05" },
+  62: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 01", flag: "🇮🇹", count: "01 / 05" },
+  63: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 02", flag: "🇱🇮", count: "02 / 05" },
+  64: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 03", flag: "🇩🇿", count: "03 / 05" },
+  65: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 04", flag: "🇧🇬", count: "04 / 05" },
+  66: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 05", flag: "🇮🇪", count: "05 / 05" },
   70: { heading: "UHÁDNI 5 TICKERŮ", subject: "KO", symbol: "KO", count: "01 / 05" },
   71: { heading: "UHÁDNI 5 TICKERŮ", subject: "AXP", symbol: "AXP", count: "02 / 05" },
   72: { heading: "UHÁDNI 5 TICKERŮ", subject: "DIS", symbol: "DIS", count: "03 / 05" },
@@ -218,7 +206,7 @@ function NavChip({ label, target, onNavigate }: { label: string; target: number;
 }
 
 function ActionButton({ slide, onNavigate, label }: { slide: Slide; onNavigate?: (slideId: number) => void; label?: string }) {
-  const link = slide.links.find(item => /SPUSTIT|ZAČÍT|POKRAČOVAT|REKAP|ZPĚT|KONEC|POKRAČOVAT/i.test(item.label));
+  const link = slide.links.find(item => /SPUSTIT|ZAČÍT|POKRAČOVAT|REKAP|ZPĚT|KONEC/i.test(item.label)) ?? slide.links[0];
   if (!link) return null;
   return <button type="button" className="native-action-button" onClick={event => { event.stopPropagation(); onNavigate?.(link.slide); }}>
     {label ?? link.label.replace(/→/g, "").trim()} <span aria-hidden="true">↗</span>
