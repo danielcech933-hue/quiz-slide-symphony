@@ -3,6 +3,7 @@ import { animationManifest } from "@/data/animationManifest";
 
 const QUESTION_SLIDES = new Set([5, 6, 7, 8, 11, 13, 14, 15, 16, 17, 18, 19]);
 const TITLE_RECTS: Record<number, [number, number, number, number]> = {
+  16: [88, 44.8, 1424, 276.8],
   5: [68.8, 9.6, 1449.6, 264],
   6: [88, 44.8, 1424, 276.8],
   7: [92.8, 70.4, 1424, 251.2],
@@ -15,6 +16,11 @@ const TITLE_RECTS: Record<number, [number, number, number, number]> = {
   18: [68.8, 9.6, 1449.6, 264],
   19: [68.8, 9.6, 1449.6, 264],
 };
+
+export function getQuestionPrompt(title: string): string {
+  const firstAnswer = title.search(/\\s+[A-D]\\)\\s*/i);
+  return (firstAnswer >= 0 ? title.slice(0, firstAnswer) : title).trim();
+}
 
 function wrapWords(text: string, limit: number): string[] {
   const words = text.split(/\s+/);
@@ -36,7 +42,7 @@ export function QuestionArtwork({ slide, showAnswers = true }: { slide: Slide; s
   const titleRect = TITLE_RECTS[slide.id];
   if (!titleRect) return null;
   const [tx, ty, tw, th] = titleRect;
-  const titleLines = wrapWords(slide.title, 50);
+  const titleLines = wrapWords(getQuestionPrompt(slide.title), 50);
   const titleFont = 48;
   const titleLineHeight = 58;
   const titleStart = ty + th / 2 - ((titleLines.length - 1) * titleLineHeight) / 2 + titleFont * 0.34;
