@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, getCountdownMaskGeometry } from '@/data/animationManifest';
+import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, COUNTDOWN_STANDARD_OFFSET_Y, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry } from '@/data/animationManifest';
 import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
 describe('Presentation rules', () => {
   it('does not navigate before the first slide', () => { expect(clampSlide(0,92)).toBe(1); });
@@ -140,21 +140,25 @@ describe('Readable countdown overlays', () => {
     expect(COUNTDOWN_MASK_COLOR).toBe('#020f1f');
   });
 
-  it('uses a compact oval and moves the counter below the gold frame on flag slides', () => {
+  it('keeps the compact flag countdown higher and fully inside the 1200px slide canvas', () => {
     const source: [number, number, number, number] = [766.31, 1093.42, 67.37, 91.55];
     const geometry = getCountdownMaskGeometry(source);
     expect(geometry.rx).toBe(COUNTDOWN_COMPACT_RADIUS_X);
     expect(geometry.ry).toBe(COUNTDOWN_COMPACT_RADIUS_Y);
     expect(geometry.cy).toBeCloseTo(source[1] + source[3] / 2 + COUNTDOWN_COMPACT_OFFSET_Y);
+    expect(COUNTDOWN_COMPACT_OFFSET_Y).toBe(10);
     expect(geometry.fontSize).toBe(COUNTDOWN_COMPACT_FONT_SIZE);
-    expect(geometry.ry).toBeLessThan(60);
+    expect(geometry.cy + geometry.ry).toBeLessThan(1200);
+    expect(geometry.cy + geometry.fontSize * COUNTDOWN_TEXT_BASELINE_RATIO).toBeLessThan(1200);
   });
 
-  it('keeps larger countdown overlays centered without the compact downward offset', () => {
-    const source: [number, number, number, number] = [560, 920, 480, 144];
+  it('nudges larger countdown overlays slightly upward without leaving the slide canvas', () => {
+    const source: [number, number, number, number] = [560, 1059.2, 480, 96];
     const geometry = getCountdownMaskGeometry(source);
     expect(geometry.cx).toBeCloseTo(source[0] + source[2] / 2);
-    expect(geometry.cy).toBeCloseTo(source[1] + source[3] / 2);
+    expect(geometry.cy).toBeCloseTo(source[1] + source[3] / 2 + COUNTDOWN_STANDARD_OFFSET_Y);
+    expect(geometry.cy).toBeLessThan(source[1] + source[3] / 2);
+    expect(geometry.cy + geometry.ry).toBeLessThan(1200);
     expect(geometry.fontSize).toBeGreaterThanOrEqual(100);
   });
 });

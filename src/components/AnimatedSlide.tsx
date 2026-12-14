@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { MouseEvent, KeyboardEvent } from "react";
 import type { Slide } from "@/data/deck";
 import { QuestionArtwork } from "@/components/QuestionArtwork";
-import { animationManifest, COUNTDOWN_MASK_COLOR, COUNTDOWN_TEXT_COLOR, getCountdownMaskGeometry, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
+import { animationManifest, COUNTDOWN_MASK_COLOR, COUNTDOWN_TEXT_COLOR, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
 
 const BACKGROUND_IMAGE = "/animations/christmas-background.webp";
 const numberAttrs = (rect: AnimationRect) => ({ x: rect[0], y: rect[1], width: rect[2], height: rect[3] });
@@ -256,7 +256,7 @@ export function AnimatedSlide({
           {config.kind === "countdown" && config.countdown && (() => {
             const value = config.countdown.from - Math.floor(elapsedOnSlide / 1000);
             const geometry = getCountdownMaskGeometry(config.countdown.rect);
-            const baselineY = geometry.cy + geometry.fontSize * .34;
+            const baselineY = Math.min(1190, geometry.cy + geometry.fontSize * COUNTDOWN_TEXT_BASELINE_RATIO);
             return (
               <g>
                 {/* Feathered oval keeps the legacy digit hidden without covering the gold frame. */}
