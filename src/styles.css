@@ -761,37 +761,49 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .native-sponsor-wordmarks {
   position: relative;
   z-index: 2;
+  display: grid;
+  width: min(84%, 820px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 26px);
+  margin: 3% auto 0;
+}
+.native-sponsor-logo-item {
   display: flex;
-  width: min(88%, 1100px);
+  min-width: 0;
+  min-height: clamp(86px, 8.5vw, 112px);
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 4vw, 64px);
-  margin-top: 3%;
-  flex-wrap: wrap;
-}
-.native-sponsor-vintas {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.native-sponsor-vintas img {
-  display: block;
-  width: auto;
-  height: 1.2em;
-  max-width: 7em;
-  object-fit: contain;
-  border-radius: 4px;
-}
-.native-sponsor-wordmarks span {
-  padding: .8em 1.15em;
+  padding: clamp(10px, 1.3vw, 16px);
   border: 1px solid rgba(245,216,143,.55);
   border-radius: 12px;
-  background: rgba(5,20,40,.58);
-  color: #fff0c8;
-  font-size: clamp(14px,1.8vw,28px);
-  font-weight: 900;
-  letter-spacing: .12em;
+  background: rgba(5,20,40,.72);
   box-shadow: 0 8px 22px rgba(0,0,0,.2);
+}
+.native-sponsor-logo-item img {
+  display: block;
+  max-width: 90%;
+  max-height: 74px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.native-sponsor-renkei img {
+  width: clamp(66px, 6.3vw, 82px);
+  height: clamp(66px, 6.3vw, 82px);
+}
+.native-sponsor-brandlift img {
+  width: min(80%, 270px);
+  max-height: 60px;
+}
+.native-sponsor-siris img {
+  width: min(82%, 280px);
+  max-height: 74px;
+}
+.native-sponsor-vintas img {
+  width: min(80%, 250px);
+  max-height: 68px;
+  border-radius: 4px;
 }
 .native-audio-wave {
   display: flex;
@@ -851,6 +863,11 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 @media (max-width: 720px) {
   .native-flag-hero { width: min(76%, 420px) !important; }
   .native-country-flag { width: 96%; }
-  .native-sponsor-wordmarks { gap: 8px; }
-  .native-sponsor-wordmarks span { font-size: 11px; }
+  .native-sponsor-wordmarks { width: min(90%, 560px); gap: 8px; }
+  .native-sponsor-logo-item { min-height: clamp(64px, 18vw, 82px); padding: 8px; border-radius: 10px; }
+  .native-sponsor-logo-item img { max-height: 55px; }
+  .native-sponsor-renkei img { width: min(56px, 16vw); height: min(56px, 16vw); }
+  .native-sponsor-brandlift img { width: 84%; max-height: 44px; }
+  .native-sponsor-siris img { width: 86%; max-height: 56px; }
+  .native-sponsor-vintas img { max-height: 48px; }
 }

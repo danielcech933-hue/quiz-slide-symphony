@@ -153,8 +153,18 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
       <span className="native-eyebrow">DĚKUJEME NAŠIM PARTNERŮM</span>
       <h1>PROJEKT PODPOŘILI</h1>
       <div className="native-sponsor-row native-sponsor-wordmarks">
-        <span>RENKEI</span><span>BRANDLIFT</span><span>SIRIS BROKER</span>
-        <span className="native-sponsor-vintas"><img src="/sponsors/vintas.webp" alt="VINTAS" /></span>
+        <span className="native-sponsor-logo-item native-sponsor-renkei">
+          <img src="/sponsors/renkei.webp" alt="RENKEI" />
+        </span>
+        <span className="native-sponsor-logo-item native-sponsor-brandlift">
+          <img src="/sponsors/brandlift.webp" alt="BRANDLIFT" />
+        </span>
+        <span className="native-sponsor-logo-item native-sponsor-siris">
+          <img src="/sponsors/siris.webp" alt="SIRIS" />
+        </span>
+        <span className="native-sponsor-logo-item native-sponsor-vintas">
+          <img src="/sponsors/vintas.webp" alt="VINTAS" />
+        </span>
       </div>
     </div>;
   }
