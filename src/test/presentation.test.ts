@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getQuestionPrompt } from '@/components/QuestionArtwork';
-import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y , getCountdownMaskGeometry } from '@/data/animationManifest';
+import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, getCountdownMaskGeometry } from '@/data/animationManifest';
 import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
 describe('Question prompt separation', () => {
   it('removes all answer choices from question titles without changing the prompt', () => {
@@ -202,6 +202,8 @@ describe('Readable countdown overlays', () => {
       const geometry = getCountdownMaskGeometry(source);
       expect(source[0]).toBeLessThan(250);
       expect(source[1]).toBeLessThan(250);
+      expect(geometry.rx).toBe(COUNTDOWN_COMPACT_RADIUS_X);
+      expect(geometry.ry).toBe(COUNTDOWN_COMPACT_RADIUS_Y);
       expect(geometry.cy + geometry.ry).toBeLessThan(300);
       expect(geometry.cx + geometry.rx).toBeLessThan(350);
       expect(geometry.fontSize).toBe(COUNTDOWN_COMPACT_FONT_SIZE);
