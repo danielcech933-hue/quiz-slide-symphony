@@ -149,7 +149,7 @@ export const animationManifest: Record<number, SlideAnimation> = {
   8: { transition: transitions[8], kind: "answers", items: rects(answersVariant8) },
   11: { transition: transitions[11], kind: "answers", items: rects(answersVariant6) },
   13: { transition: transitions[13], kind: "answers", items: rects(answersVariant6) },
-  14: { kind: "answers", items: rects(standardAnswers) },
+  14: { kind: "answers", items: rects([[124.61, 550, 1358.99, 112], [124.61, 680, 1358.99, 112], [121.4, 810, 1358.99, 112], [121.4, 940, 1358.99, 112]]) },
   15: { kind: "answers", items: rects(standardAnswers) },
   16: { kind: "answers", items: rects(standardAnswers) },
   17: { kind: "answers", items: rects(standardAnswers) },

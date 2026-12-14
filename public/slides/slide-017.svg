@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+ <image href="/__l5e/assets-v1/f5958529-3fef-494f-bafe-8ad0c0d05207/slide-017.webp" x="0" y="0" width="1600" height="1200" preserveAspectRatio="none"/>
+ <defs>
+  <radialGradient id="titleFill" cx="50%" cy="50%" r="78%">
+   <stop offset="0%" stop-color="#9cba44"/>
+   <stop offset="58%" stop-color="#acd33f"/>
+   <stop offset="100%" stop-color="#c3f442"/>
+  </radialGradient>
+  <linearGradient id="answerFill" x1="0%" y1="0%" x2="100%" y2="0%">
+   <stop offset="0%" stop-color="#dce4f9"/>
+   <stop offset="100%" stop-color="#8ba8e9"/>
+  </linearGradient>
+ </defs>
+ <rect x="68.8" y="9.6" width="1449.6" height="264" rx="42" fill="url(#titleFill)"/>
+ <text x="800" y="99.91999999999999" text-anchor="middle" font-family="Andalus, Arial, sans-serif" font-size="48" font-weight="700" fill="#050505"><tspan x="800" dy="0">Které 3 údaje jsou podle zákoníku práce povinnými</tspan><tspan x="800" dy="58">náležitostmi pracovní smlouvy, bez kterých smlouva</tspan><tspan x="800" dy="58">nevznikne?</tspan></text>
+ <rect x="124.61" y="639.85" width="1358.99" height="88.2" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="146.61" y="694.1500000000001" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#101010"><tspan font-weight="700">A)</tspan><tspan dx="9" font-weight="400">Druh práce, výše mzdy a pracovní doba</tspan></text>
+<rect x="124.61" y="763.8" width="1358.99" height="88.2" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="146.61" y="818.1" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#101010"><tspan font-weight="700">B)</tspan><tspan dx="9" font-weight="400">Druh práce, místo výkonu práce a den nástupu do práce</tspan></text>
+<rect x="121.4" y="875.29" width="1358.99" height="88.2" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="143.4" y="929.59" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#101010"><tspan font-weight="700">C)</tspan><tspan dx="9" font-weight="400">Název pozice, délka zkušební doby a výše mzdy</tspan></text>
+<rect x="121.4" y="990.59" width="1358.99" height="88.2" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="143.4" y="1044.89" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#101010"><tspan font-weight="700">D)</tspan><tspan dx="9" font-weight="400">Popis pracovní náplně, místo výkonu práce a délka dovolené</tspan></text>
+</svg>

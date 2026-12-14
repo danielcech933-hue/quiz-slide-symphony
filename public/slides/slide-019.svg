@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+ <image href="/__l5e/assets-v1/9b3c3106-3d88-45c8-be0b-eceedbfb95f0/slide-019.webp" x="0" y="0" width="1600" height="1200" preserveAspectRatio="none"/>
+ <defs>
+  <radialGradient id="titleFill" cx="50%" cy="50%" r="78%">
+   <stop offset="0%" stop-color="#9cba44"/>
+   <stop offset="58%" stop-color="#acd33f"/>
+   <stop offset="100%" stop-color="#c3f442"/>
+  </radialGradient>
+  <linearGradient id="answerFill" x1="0%" y1="0%" x2="100%" y2="0%">
+   <stop offset="0%" stop-color="#dce4f9"/>
+   <stop offset="100%" stop-color="#8ba8e9"/>
+  </linearGradient>
+ </defs>
+ <rect x="68.8" y="9.6" width="1449.6" height="264" rx="42" fill="url(#titleFill)"/>
+ <text x="800" y="128.92" text-anchor="middle" font-family="Andalus, Arial, sans-serif" font-size="48" font-weight="700" fill="#050505"><tspan x="800" dy="0">Co v pivovarnictví přesně vyjadřuje označení „12°</tspan><tspan x="800" dy="58">pivo“ (dvanáctka)?</tspan></text>
+ <rect x="124.61" y="639.85" width="1358.99" height="88.2" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="146.61" y="691.7700000000001" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#101010"><tspan font-weight="700">A)</tspan><tspan dx="9" font-weight="400">Procento alkoholu v pivu (12 % alkoholu)</tspan></text>
+<rect x="124.61" y="763.8" width="1358.99" height="88.2" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="146.61" y="815.72" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#101010"><tspan font-weight="700">B)</tspan><tspan dx="9" font-weight="400">Teplotu, při které se pivo musí čepovat (12 °C)</tspan></text>
+<rect x="121.4" y="875.29" width="1358.99" height="88.2" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="143.4" y="913.755" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#101010"><tspan font-weight="700">C)</tspan><tspan dx="9" font-weight="400">Stupňovitost – tedy 12 % zkvasitelných extraktů (cukrů) v mladině před</tspan><tspan x="143.4" dy="26.909999999999997" font-weight="400">zahájením kvašení</tspan></text>
+<rect x="121.4" y="990.59" width="1358.99" height="88.2" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="143.4" y="1042.51" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#101010"><tspan font-weight="700">D)</tspan><tspan dx="9" font-weight="400">Délku zrání piva v ležáckém tanku v týdnech</tspan></text>
+</svg>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+ <image href="/__l5e/assets-v1/c3dac652-a38a-4da5-bc94-5e860dcb2399/slide-014.webp" x="0" y="0" width="1600" height="1200" preserveAspectRatio="none"/>
+ <defs>
+  <radialGradient id="titleFill" cx="50%" cy="50%" r="78%">
+   <stop offset="0%" stop-color="#9cba44"/>
+   <stop offset="58%" stop-color="#acd33f"/>
+   <stop offset="100%" stop-color="#c3f442"/>
+  </radialGradient>
+  <linearGradient id="answerFill" x1="0%" y1="0%" x2="100%" y2="0%">
+   <stop offset="0%" stop-color="#dce4f9"/>
+   <stop offset="100%" stop-color="#8ba8e9"/>
+  </linearGradient>
+ </defs>
+ <rect x="68.8" y="9.6" width="1449.6" height="264" rx="42" fill="url(#titleFill)"/>
+ <text x="800" y="157.92" text-anchor="middle" font-family="Andalus, Arial, sans-serif" font-size="48" font-weight="700" fill="#050505"><tspan x="800" dy="0">Co na burze přesně označuje pojem „Short Squeeze“?</tspan></text>
+ <rect x="124.61" y="550" width="1358.99" height="112" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="146.61" y="600.61" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#101010"><tspan font-weight="700">A)</tspan><tspan dx="9" font-weight="400">Prudký propad ceny akcie způsobený tím, že spekulanti na pokles hromadně otevírají nové krátké</tspan><tspan x="146.61" dy="25.74" font-weight="400">pozice pod psychologickou hranicí podpory.</tspan></text>
+<rect x="124.61" y="680" width="1358.99" height="112" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="146.61" y="730.61" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#101010"><tspan font-weight="700">B)</tspan><tspan dx="9" font-weight="400">Rychlý růst ceny akcie, který donutí investory spekulující na pokles (shortaře) uzavírat své</tspan><tspan x="146.61" dy="25.74" font-weight="400">ztrátové pozice zpětným nákupem akcií, což cenu žene ještě strměji nahoru.</tspan></text>
+<rect x="121.4" y="810" width="1358.99" height="112" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="143.4" y="860.61" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#101010"><tspan font-weight="700">C)</tspan><tspan dx="9" font-weight="400">Nucený odkup akcií minoritních akcionářů většinovým vlastníkem (tzv. vytěsnění) za cenu výrazně</tspan><tspan x="143.4" dy="25.74" font-weight="400">nižší, než je aktuální tržní kurz na burze.</tspan></text>
+<rect x="121.4" y="940" width="1358.99" height="112" rx="12" fill="url(#answerFill)" stroke="#d3ddf2" stroke-width="1.5"/><text x="143.4" y="990.61" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#101010"><tspan font-weight="700">D)</tspan><tspan dx="9" font-weight="400">Zákaz otevírání krátkých pozic vyhlášený burzovním regulátorem v době extrémní paniky a vysoké</tspan><tspan x="143.4" dy="25.74" font-weight="400">volatility na trhu.</tspan></text>
+</svg>

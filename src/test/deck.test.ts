@@ -14,7 +14,11 @@ describe('Original quiz deck integrity', () => {
   it('resolves every slide image and audio file through its asset pointer', () => {
     expect(slides).toHaveLength(registry.length);
     for (const slide of slides) {
-      expect(slide.image.startsWith('/__l5e/assets-v1/')).toBe(true);
+      if ([8, 11, 14, 15, 17, 18, 19].includes(slide.id)) {
+        expect(slide.image).toBe(`/slides/slide-${String(slide.id).padStart(3, '0')}.svg`);
+      } else {
+        expect(slide.image.startsWith('/__l5e/assets-v1/')).toBe(true);
+      }
       for (const clip of slide.audio) {
         expect(clip.url.startsWith('/__l5e/assets-v1/')).toBe(true);
         expect(clip.file).toBeTruthy();
@@ -23,6 +27,26 @@ describe('Original quiz deck integrity', () => {
     }
   });
 
+  it('uses the seven supplied questions and routes only each correct answer to the solution slide', () => {
+    const expected = new Map([
+      [8, { title: "Která země vyhrála první mistrovství světa ve fotbale v roce 1930?", correct: "C" }],
+      [11, { title: "Proč se kovová lžíce zdá chladnější než dřevěná, když mají obě stejnou teplotu?", correct: "B" }],
+      [14, { title: "Co na burze přesně označuje pojem „Short Squeeze“?", correct: "B" }],
+      [15, { title: "Která banka působící na českém trhu je nejstarší a její kořeny sahají až do roku 1825?", correct: "C" }],
+      [17, { title: "Které 3 údaje jsou podle zákoníku práce povinnými náležitostmi pracovní smlouvy, bez kterých smlouva nevznikne?", correct: "B" }],
+      [18, { title: "Co přesně je „cmunda po kaplicku“?", correct: "B" }],
+      [19, { title: "Co v pivovarnictví přesně vyjadřuje označení „12° pivo“ (dvanáctka)?", correct: "C" }],
+    ]);
+    for (const [id, value] of expected) {
+      const slide = registry.find((item) => item.id === id)!;
+      expect(slide.title).toBe(value.title);
+      expect(slide.links).toHaveLength(4);
+      for (const link of slide.links) {
+        const target = link.label.startsWith(`${value.correct})`) ? 9 : 10;
+        expect(link.slide).toBe(target);
+      }
+    }
+  });
   it('restores interactive animation definitions for answer, countdown and ending slides', () => {
     expect(animationManifest[4]?.kind).toBe("categories");
     expect(animationManifest[5]?.items).toHaveLength(4);

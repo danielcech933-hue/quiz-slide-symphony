@@ -5,6 +5,9 @@ function assetUrl(filename: string): string {
   if (!pointer) throw new Error(`Missing original presentation asset: ${filename}`);
   return pointer.url;
 }
+function imageUrl(filename: string): string {
+  return filename.endsWith('.svg') ? `/slides/${filename}` : assetUrl(filename);
+}
 export type Slide = {
   id: number;
   title: string;
@@ -13,4 +16,4 @@ export type Slide = {
   links: { label: string; slide: number }[];
   notes: string;
 };
-export const slides: Slide[] = registry.map(slide => ({ ...slide, image: assetUrl(slide.image), audio: slide.audio.map(clip => ({ ...clip, url: assetUrl(clip.file) })) }));
+export const slides: Slide[] = registry.map(slide => ({ ...slide, image: imageUrl(slide.image), audio: slide.audio.map(clip => ({ ...clip, url: assetUrl(clip.file) })) }));
