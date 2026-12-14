@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { MouseEvent, KeyboardEvent } from "react";
 import type { Slide } from "@/data/deck";
 import { QuestionArtwork } from "@/components/QuestionArtwork";
-import { animationManifest, COUNTDOWN_FONT_SIZE, COUNTDOWN_MASK_COLOR, COUNTDOWN_TEXT_COLOR, getCountdownMaskRect, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
+import { animationManifest, COUNTDOWN_MASK_COLOR, COUNTDOWN_TEXT_COLOR, getCountdownMaskGeometry, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
 
 const BACKGROUND_IMAGE = "/animations/christmas-background.webp";
 const numberAttrs = (rect: AnimationRect) => ({ x: rect[0], y: rect[1], width: rect[2], height: rect[3] });
@@ -151,6 +151,12 @@ export function AnimatedSlide({
             <filter id={`blue-glow-${slide.id}`} x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="10" />
             </filter>
+            <radialGradient id={`countdown-mask-${slide.id}`} cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor={COUNTDOWN_MASK_COLOR} stopOpacity="1" />
+              <stop offset="68%" stopColor={COUNTDOWN_MASK_COLOR} stopOpacity="1" />
+              <stop offset="86%" stopColor={COUNTDOWN_MASK_COLOR} stopOpacity=".72" />
+              <stop offset="100%" stopColor={COUNTDOWN_MASK_COLOR} stopOpacity="0" />
+            </radialGradient>
           </defs>
 
           {maskRects.length > 0 && (
@@ -249,26 +255,32 @@ export function AnimatedSlide({
 
           {config.kind === "countdown" && config.countdown && (() => {
             const value = config.countdown.from - Math.floor(elapsedOnSlide / 1000);
-            const [x, y, width, height] = config.countdown.rect;
-            const [maskX, maskY, maskWidth, maskHeight] = getCountdownMaskRect(config.countdown.rect);
+            const geometry = getCountdownMaskGeometry(config.countdown.rect);
+            const baselineY = geometry.cy + geometry.fontSize * .34;
             return (
               <g>
-                {/* Opaque clean patch permanently covers the baked-in PowerPoint counter. */}
-                <rect x={maskX} y={maskY} width={maskWidth} height={maskHeight} fill={COUNTDOWN_MASK_COLOR} />
+                {/* Feathered oval keeps the legacy digit hidden without covering the gold frame. */}
+                <ellipse
+                  cx={geometry.cx}
+                  cy={geometry.cy}
+                  rx={geometry.rx}
+                  ry={geometry.ry}
+                  fill={`url(#countdown-mask-${slide.id})`}
+                />
                 {value >= 1 && (
                   <g className="countdown-number-enter" aria-label={`${value} sekund`}>
                     <text
-                      x={x + width / 2}
-                      y={y + height / 2 + COUNTDOWN_FONT_SIZE * .34}
+                      x={geometry.cx}
+                      y={baselineY}
                       textAnchor="middle"
                       fill={COUNTDOWN_TEXT_COLOR}
                       stroke="#0b1728"
-                      strokeWidth="10"
+                      strokeWidth="9"
                       strokeLinejoin="round"
                       paintOrder="stroke"
                       fontFamily="Arial, sans-serif"
                       fontWeight="700"
-                      fontSize={COUNTDOWN_FONT_SIZE}
+                      fontSize={geometry.fontSize}
                     >
                       {value}
                     </text>
