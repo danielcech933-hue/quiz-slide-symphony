@@ -21,6 +21,10 @@ describe('Original quiz deck integrity', () => {
       "Marečku, podejte mi pero!",
       "Sněženky a machři",
     ]);
+    expect(FILM_RECAP_TITLES.map((film) => film.lines.join(" "))).toEqual(
+      FILM_RECAP_TITLES.map((film) => film.title),
+    );
+    expect(FILM_RECAP_TITLES.every((film) => film.lines.length >= 1 && film.lines.length <= 3)).toBe(true);
     const slide = registry.find((item) => item.id === 60)!;
     expect(slide.title).toBe("REKAPITULACE – HLÁŠKY Z FILMŮ");
     expect(slide.notes).toContain("5. Sněženky a machři");
