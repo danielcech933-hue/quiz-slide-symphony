@@ -189,17 +189,17 @@ function WheelOfFortune({
   </div>;
 }
 
-const countryRounds: Record<number, { heading: string; subject: string; flagCode?: string; symbol?: string; count: string }> = {
+const countryRounds: Record<number, { heading: string; subject: string; flagCode?: string; flagSrc?: string; symbol?: string; count: string }> = {
   24: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 1", flagCode: "EE", count: "01 / 05" },
   25: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 2", flagCode: "MT", count: "02 / 05" },
   26: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 3", flagCode: "ES", count: "03 / 05" },
   27: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 4", flagCode: "IR", count: "04 / 05" },
   28: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 5", flagCode: "RO", count: "05 / 05" },
-  32: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "ŠPANĚLSKO", flagCode: "ES", count: "01 / 05" },
-  33: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "LOTYŠSKO", flagCode: "LV", count: "02 / 05" },
-  34: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KANADA", flagCode: "CA", count: "03 / 05" },
-  35: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "THAJSKO", flagCode: "TH", count: "04 / 05" },
-  36: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "VIETNAM", flagCode: "VN", count: "05 / 05" },
+  32: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "ŠPANĚLSKO", flagSrc: "/vlajka španělska.webp", count: "01 / 05" },
+  33: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "LOTYŠSKO", flagSrc: "/vlajka lotyšska.webp", count: "02 / 05" },
+  34: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KANADA", flagSrc: "/vlajka kanady.webp", count: "03 / 05" },
+  35: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "THAJSKO", flagSrc: "/vlajka thajska.webp", count: "04 / 05" },
+  36: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "VIETNAM", flagSrc: "/vlajka vietnamu.webp", count: "05 / 05" },
   40: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 01", count: "01 / 05" },
   41: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 02", count: "02 / 05" },
   42: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 03", count: "03 / 05" },
@@ -435,6 +435,7 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
         <span className="native-timed-label">{isOutline ? "POZNEJ PODLE OBRYSU" : isTicker ? "BURZOVNÍ SYMBOL" : "POZNEJ PODLE VLAJKY"}</span>
         {isOutline && outlineCode ? <CountryOutline code={outlineCode} /> :
           isTicker ? <div className="native-ticker-symbol">{item.symbol}</div> :
+          item.flagSrc ? <img src={item.flagSrc} className="native-flag-hero native-flag-hero-image" alt={`Vlajka ${item.subject}`} /> :
           item.flagCode ? <FlagArtwork code={item.flagCode} className="native-flag-hero" /> :
           <div className="native-flag-hero" role="img" aria-label="Vlajka není dostupná">?</div>}
         <div className="native-timed-subject">{item.subject}</div>

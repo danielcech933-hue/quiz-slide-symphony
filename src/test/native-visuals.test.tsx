@@ -39,6 +39,23 @@ describe('Native visual system coverage', () => {
     expect(slide84Markup).not.toContain('/madrid.jpg');
   });
 
+  it('uses the uploaded national flag images on slides 32–36 in the correct country order', () => {
+    const expected = [
+      { id: 32, src: '/vlajka španělska.webp', alt: 'Vlajka ŠPANĚLSKO' },
+      { id: 33, src: '/vlajka lotyšska.webp', alt: 'Vlajka LOTYŠSKO' },
+      { id: 34, src: '/vlajka kanady.webp', alt: 'Vlajka KANADA' },
+      { id: 35, src: '/vlajka thajska.webp', alt: 'Vlajka THAJSKO' },
+      { id: 36, src: '/vlajka vietnamu.webp', alt: 'Vlajka VIETNAM' },
+    ];
+    for (const item of expected) {
+      const slide = slides.find(candidate => candidate.id === item.id)!;
+      const markup = renderToStaticMarkup(<NativeSlideArtwork slide={slide} step={0} />);
+      expect(markup).toContain(`src="${item.src}"`);
+      expect(markup).toContain(`alt="${item.alt}"`);
+      expect(markup).toContain('native-flag-hero-image');
+    }
+  });
+
   it('reveals partner logos in music order and resolves to the VÍM finale', () => {
     const intro = slides[0];
     const opening = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={0} />);
