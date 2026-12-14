@@ -89,6 +89,24 @@ describe('Automatic answer reveal', () => {
     vi.advanceTimersByTime(60000); expect(onStep).toHaveBeenCalledTimes(4);
   });
 
+  it('catches up to the slide-entry clock when the effect starts late', () => {
+    vi.useFakeTimers();
+    const onStep = vi.fn();
+    const cancel = startAutoReveal(5, 4, 2000, onStep);
+
+    vi.advanceTimersByTime(0);
+    expect(onStep.mock.calls).toEqual([[1]]);
+    vi.advanceTimersByTime(399);
+    expect(onStep).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(1);
+    expect(onStep.mock.calls).toEqual([[1], [2]]);
+    vi.advanceTimersByTime(900);
+    expect(onStep.mock.calls).toEqual([[1], [2], [3]]);
+    vi.advanceTimersByTime(900);
+    expect(onStep.mock.calls).toEqual([[1], [2], [3], [4]]);
+    cancel();
+  });
+
   it('cancels pending steps when the slide is left', () => {
     vi.useFakeTimers();
     const onStep = vi.fn();
