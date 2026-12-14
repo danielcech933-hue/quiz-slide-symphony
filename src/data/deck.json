@@ -2,7 +2,12 @@
   {
     "id": 1,
     "title": "PROJEKT PODPOŘILI, PŘIPRAVILI MAKLÉŘ",
-    "audio": [],
+    "audio": [
+      {
+        "file": "mixkit-percussions-04.mp3",
+        "label": "Zvuk snímku"
+      }
+    ],
     "links": [],
     "notes": "",
     "image": "slide-001.webp"
