@@ -98,6 +98,7 @@ export function AnimatedSlide({
 
   return (
     <div
+      key={slide.id}
       className={`animated-slide ${transition ? `pptx-transition pptx-transition--${transition.effect}` : ""}`}
       style={transitionStyle}
       data-slide={slide.id}
