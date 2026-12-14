@@ -64,16 +64,6 @@ export const COUNTDOWN_STANDARD_RADIUS_X = 118;
 export const COUNTDOWN_STANDARD_RADIUS_Y = 58;
 // Slides 24–28 have a legacy underline beneath the baked-in numeral; extend
 // only their mask downward so it disappears without enlarging other counters.
-export const COUNTDOWN_24_MASK_RADIUS_X = 92;
-export const COUNTDOWN_24_MASK_RADIUS_Y = 42;
-export const COUNTDOWN_FRAME_SLIDE_IDS = [32, 33, 34, 35, 36] as const;
-export const COUNTDOWN_PANEL_COLOR = "#08213d";
-export const COUNTDOWN_FRAME_STROKE = "#e3b52c";
-export const COUNTDOWN_FRAME_MASK_RECT: AnimationRect = [170, 790, 1260, 330];
-export const COUNTDOWN_FRAME_CLIP_RECT: AnimationRect = [179, 209, 1242, 872];
-export const COUNTDOWN_FRAME_BOTTOM_PATH =
-  "M180 800 C180 910 255 1000 330 1000 H1270 C1345 1000 1420 910 1420 800";
-
 export type CountdownMaskGeometry = {
   cx: number;
   cy: number;
@@ -82,14 +72,9 @@ export type CountdownMaskGeometry = {
   fontSize: number;
 };
 
-/**
- * Uses a slightly taller mask for slides 24–28 to hide the remnant of
- * the original PowerPoint underline. Other countdown groups keep their
- * own established geometry.
- */
-export function getCountdownMaskGeometry(rect: AnimationRect, slideId?: number): CountdownMaskGeometry {
+/** Places countdowns in a compact, reserved corner of the native slide. */
+export function getCountdownMaskGeometry(rect: AnimationRect): CountdownMaskGeometry {
   const compact = rect[2] < 100;
-  void slideId;
   const centerY = rect[1] + rect[3] / 2;
   return {
     cx: rect[0] + rect[2] / 2,
