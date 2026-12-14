@@ -1758,16 +1758,24 @@
   },
   {
     "id": 88,
-    "title": "PŘEKVAPENÍ č. 1. PŘEKVAPENÍ č. 2.",
+    "title": "TŘETÍ KOLO – VÝBĚR DISCIPLÍNY",
     "audio": [],
     "links": [
       {
-        "label": "PŘEKVAPENÍ č. 1.",
+        "label": "Filmy",
         "slide": 89
       },
       {
-        "label": "PŘEKVAPENÍ č. 2.",
+        "label": "Povolání",
         "slide": 90
+      },
+      {
+        "label": "České nářečí",
+        "slide": 91
+      },
+      {
+        "label": "Osobnosti",
+        "slide": 92
       }
     ],
     "notes": "",

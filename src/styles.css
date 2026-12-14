@@ -516,6 +516,7 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 }
 .native-category-grid { position: relative; z-index: 2; display: grid; width: 100%; flex: 1; min-height: 0; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(10px,1.3vw,20px); }
 .native-category-grid.twelve { grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); }
+.native-category-grid.four { width: min(90%, 1020px); margin: 0 auto; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(2, minmax(0,1fr)); gap: clamp(16px,2.2vw,32px); }
 .native-category-tile, .native-surprise-card {
   position: relative;
   display: flex;

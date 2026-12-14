@@ -167,6 +167,7 @@ const transitions: Record<number, SlideAnimation["transition"]> = {
   81: { effect: "fade", durationMs: 500, autoAdvanceMs: 5000 },
   82: { effect: "fade", durationMs: 500, autoAdvanceMs: 5000 },
   87: { effect: "switch", durationMs: 400 },
+  88: { effect: "switch", durationMs: 2000 },
   89: { effect: "warp", durationMs: 900 },
   90: { effect: "warp", durationMs: 900 },
   91: { effect: "warp", durationMs: 900 },

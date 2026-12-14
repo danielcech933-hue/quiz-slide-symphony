@@ -358,11 +358,13 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
   }
 
   if (id === 88) {
-    return <div className="native-slide native-surprise-menu">
-      <Header eyebrow="TŘETÍ KOLO" title="Vyberte překvapení" subtitle="Čekají na vás dvě speciální výzvy." />
-      <div className="native-surprise-grid">{slide.links.map((link, i) => <button key={link.slide} type="button" className="native-surprise-card" onClick={event => { event.stopPropagation(); onNavigate?.(link.slide); }}>
-        <span>0{i + 1}</span><strong>{link.label}</strong><i>↗</i>
-      </button>)}</div>
+    return <div className="native-slide native-category-picker">
+      <Header eyebrow="TŘETÍ KOLO" title="Vyberte soutěžní disciplínu" subtitle="Vyberte jednu kategorii a pokračujte do hry." />
+      <div className="native-category-grid four">
+        {slide.links.map((link, index) => <button key={link.slide} type="button" className="native-category-tile" onClick={event => { event.stopPropagation(); onNavigate?.(link.slide); }}>
+          <span>{String(index + 1).padStart(2, "0")}</span><strong>{link.label}</strong><i>↗</i>
+        </button>)}
+      </div>
     </div>;
   }
 

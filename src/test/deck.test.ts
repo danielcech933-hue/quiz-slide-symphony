@@ -48,6 +48,19 @@ describe('Original quiz deck integrity', () => {
     expect(secondRoundTargets.some(target => firstRoundTargets.has(target))).toBe(false);
   });
 
+  it('defines exactly four clickable third-round disciplines on slide 88', () => {
+    const menu = registry.find(slide => slide.id === 88)!;
+    expect(menu.title).toBe("TŘETÍ KOLO – VÝBĚR DISCIPLÍNY");
+    expect(menu.links).toEqual([
+      { label: "Filmy", slide: 89 },
+      { label: "Povolání", slide: 90 },
+      { label: "České nářečí", slide: 91 },
+      { label: "Osobnosti", slide: 92 },
+    ]);
+    expect(registry).toHaveLength(92);
+    expect(animationManifest[88]?.transition).toEqual({ effect: "switch", durationMs: 2000 });
+  });
+
   it('resolves every slide image and audio file through its asset pointer', () => {
     expect(slides).toHaveLength(registry.length);
     for (const slide of slides) {
