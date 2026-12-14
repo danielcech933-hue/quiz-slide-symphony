@@ -7,8 +7,13 @@ export async function restartAudio(audio: Pick<HTMLAudioElement, 'pause' | 'play
   audio.currentTime = 0;
   await audio.play();
 }
+export function parseUsedCategories(value: string | undefined): number[] {
+  if (!value) return [];
+  return [...new Set(value.split(',').map(part => Number(part.trim())).filter(id => Number.isSafeInteger(id) && id > 0))];
+}
+
 export type DisplayMessage =
-  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null }
+  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null; usedCategories?: number[] }
   | { type: 'hello' }
   | { type: 'ping' }
   | { type: 'bye' };
@@ -20,6 +25,7 @@ export function isDisplayMessage(value: unknown): value is DisplayMessage {
   if ('enteredAt' in value && value.enteredAt !== undefined && (typeof value.enteredAt !== 'number' || !Number.isFinite(value.enteredAt) || value.enteredAt < 0)) return false;
   if ('revealStartedAt' in value && value.revealStartedAt !== undefined && value.revealStartedAt !== null && (typeof value.revealStartedAt !== 'number' || !Number.isFinite(value.revealStartedAt) || value.revealStartedAt < 0)) return false;
   if ('timerStartedAt' in value && value.timerStartedAt !== undefined && value.timerStartedAt !== null && (typeof value.timerStartedAt !== 'number' || !Number.isFinite(value.timerStartedAt) || value.timerStartedAt < 0)) return false;
+  if ('usedCategories' in value && value.usedCategories !== undefined && (!Array.isArray(value.usedCategories) || value.usedCategories.some(id => typeof id !== 'number' || !Number.isSafeInteger(id) || id < 1))) return false;
   return true;
 }
 
