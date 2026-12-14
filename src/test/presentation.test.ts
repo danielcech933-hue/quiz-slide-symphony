@@ -137,7 +137,7 @@ describe('Readable countdown overlays', () => {
 
   it('uses a large, high-contrast numeral and a soft mask color', () => {
     expect(COUNTDOWN_COMPACT_FONT_SIZE).toBeGreaterThanOrEqual(90);
-    expect(COUNTDOWN_MASK_COLOR).toBe('#020f1f');
+    expect(COUNTDOWN_MASK_COLOR).toBe('#000e1e');
   });
 
   it('keeps the compact flag countdown higher and fully inside the 1200px slide canvas', () => {
@@ -174,7 +174,8 @@ describe('Readable countdown overlays', () => {
 
   it('shortens the gold panel only on slides 32–36 and puts its new lower edge above the number', () => {
     expect([...COUNTDOWN_FRAME_SLIDE_IDS]).toEqual([32, 33, 34, 35, 36]);
-    expect(COUNTDOWN_FRAME_CLIP_RECT[1] + COUNTDOWN_FRAME_MASK_RECT[3]).toBeGreaterThan(1080);
+    expect(COUNTDOWN_FRAME_MASK_RECT[1] + COUNTDOWN_FRAME_MASK_RECT[3]).toBeGreaterThan(1080);
+    expect(COUNTDOWN_FRAME_CLIP_RECT[1] + COUNTDOWN_FRAME_CLIP_RECT[3]).toBeGreaterThan(1080);
     expect(COUNTDOWN_FRAME_BOTTOM_PATH).toContain('1000');
     expect(COUNTDOWN_FRAME_BOTTOM_PATH).toContain('800');
   });
