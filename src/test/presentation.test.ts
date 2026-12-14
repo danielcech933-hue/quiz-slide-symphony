@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getQuestionPrompt } from '@/components/QuestionArtwork';
-import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, COUNTDOWN_STANDARD_OFFSET_Y, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry } from '@/data/animationManifest';
+import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y , getCountdownMaskGeometry } from '@/data/animationManifest';
 import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
 describe('Question prompt separation', () => {
   it('removes all answer choices from question titles without changing the prompt', () => {
