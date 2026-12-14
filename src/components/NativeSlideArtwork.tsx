@@ -16,6 +16,7 @@ type NativeSlideArtworkProps = {
   wheelSpinStartedAt?: number;
   onWheelSpin?: () => void;
   countdownStartedAt?: number;
+  introElapsedMs?: number;
   onCountdownStart?: () => void;
   onCountdownReturn?: () => void;
 };
@@ -34,6 +35,15 @@ const introData: Record<number, { title: string; subtitle: string; detail: strin
   69: { title: "UHÁDNI 5 TICKERŮ", subtitle: "BURZOVNÍ KOLO", detail: "Poznej pět burzovních symbolů.", action: "SPUSTIT VÝZVU" },
   77: { title: "UHÁDNI 5 HLAVNÍCH MĚST", subtitle: "PĚT STÁTŮ · PĚT SEKUND", detail: "U každé země uveď její hlavní město.", action: "SPUSTIT VÝZVU" },
 };
+
+const INTRO_PARTNERS = [
+  { id: "renkei", name: "RENKEI", src: "/sponsors/renkei.webp" },
+  { id: "brandlift", name: "BRANDLIFT", src: "/sponsors/brandlift.webp" },
+  { id: "siris", name: "SIRIS", src: "/sponsors/siris.webp" },
+  { id: "vintas", name: "VINTAS", src: "/sponsors/vintas.webp" },
+] as const;
+const INTRO_PARTNER_REVEALS_MS = [4450, 7150, 11190, 16630] as const;
+const INTRO_FINALE_START_MS = 20250;
 
 const WHEEL_SEGMENTS = [10, 15, 20, 10, 15, 20] as const;
 const WHEEL_SEGMENT_CENTERS = [-60, 0, 60, 120, 180, 240] as const;
@@ -288,7 +298,7 @@ function AudioTiles({ slide, onAudioPlay, startIndex = 0 }: { slide: Slide; onAu
   </div>;
 }
 
-export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [], onNavigate, onResetCategories, onAudioPlay, wheelRotation = 0, wheelFromRotation = 0, wheelResult = 0, wheelSpinStartedAt = 0, onWheelSpin, countdownStartedAt = 0, onCountdownStart, onCountdownReturn }: NativeSlideArtworkProps) {
+export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [], onNavigate, onResetCategories, onAudioPlay, wheelRotation = 0, wheelFromRotation = 0, wheelResult = 0, wheelSpinStartedAt = 0, onWheelSpin, countdownStartedAt = 0, introElapsedMs = 0, onCountdownStart, onCountdownReturn }: NativeSlideArtworkProps) {
   const id = slide.id;
   const navTo = (pattern: RegExp) => slide.links.find(link => pattern.test(link.label))?.slide;
   const ftd = navTo(/FTD/i);
@@ -299,24 +309,39 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
   </div> : null;
 
   if (id === 1) {
-    return <div className="native-slide native-cover native-sponsors">
-      <div className="native-cover-glow" />
-      <span className="native-eyebrow">DĚKUJEME NAŠIM PARTNERŮM</span>
-      <h1>PROJEKT PODPOŘILI</h1>
-      <div className="native-sponsor-row native-sponsor-wordmarks">
-        <span className="native-sponsor-logo-item native-sponsor-renkei">
-          <img src="/sponsors/renkei.webp" alt="RENKEI" />
-        </span>
-        <span className="native-sponsor-logo-item native-sponsor-brandlift">
-          <img src="/sponsors/brandlift.webp" alt="BRANDLIFT" />
-        </span>
-        <span className="native-sponsor-logo-item native-sponsor-siris">
-          <img src="/sponsors/siris.webp" alt="SIRIS" />
-        </span>
-        <span className="native-sponsor-logo-item native-sponsor-vintas">
-          <img src="/sponsors/vintas.webp" alt="VINTAS" />
-        </span>
+    const elapsed = Math.max(0, introElapsedMs);
+    const visibleCount = INTRO_PARTNER_REVEALS_MS.filter(time => elapsed >= time).length;
+    const finale = elapsed >= INTRO_FINALE_START_MS;
+    const layout = finale ? "is-finale" : `count-${visibleCount}`;
+
+    return <div className={`native-slide native-sponsor-intro ${finale ? "is-finale" : ""}`} data-intro-elapsed-ms={Math.floor(elapsed)}>
+      <div className="native-intro-glow native-intro-glow--left" aria-hidden="true" />
+      <div className="native-intro-glow native-intro-glow--right" aria-hidden="true" />
+      <div className={`native-intro-heading ${finale ? "is-finale" : ""}`}>
+        {!finale ? <>
+          <span className="native-eyebrow">DĚKUJEME NAŠIM PARTNERŮM</span>
+          <h1>PROJEKT PODPOŘILI</h1>
+          <p>RENKEI · BRANDLIFT · SIRIS · VINTAS</p>
+        </> : <>
+          <div className="native-intro-brand-mark">VÍM</div>
+          <span className="native-eyebrow">VÍM · VĚDOMOSTNÍ KVÍZ</span>
+          <p>ZÁBAVNÝ KVÍZ ZNALOSTÍ</p>
+        </>}
       </div>
+
+      {visibleCount > 0 && <div className={`native-intro-partner-grid ${layout}`}>
+        {INTRO_PARTNERS.slice(0, visibleCount).map((partner, index) => (
+          <div key={partner.id} className={`native-intro-partner native-intro-partner--${partner.id}`} style={{ animationDelay: `${index * 70}ms` }}>
+            <span className="native-intro-partner-glint" aria-hidden="true" />
+            <img src={partner.src} alt={partner.name} />
+          </div>
+        ))}
+      </div>}
+
+      <div className={`native-intro-bottomline ${finale ? "is-visible" : ""}`}>
+        <span>PROJEKT PODPOŘILI</span><i /><span>VÍM</span>
+      </div>
+      <div className="native-intro-audio-progress" style={{ width: `${Math.min(100, elapsed / 28534 * 100)}%` }} aria-hidden="true" />
     </div>;
   }
 

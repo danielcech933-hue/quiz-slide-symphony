@@ -16,6 +16,30 @@ describe('Native visual system coverage', () => {
     }
   });
 
+  it('reveals partner logos in music order and resolves to the VÍM finale', () => {
+    const intro = slides[0];
+    const opening = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={0} />);
+    expect(opening).toContain("PROJEKT PODPOŘILI");
+    expect(opening).not.toContain('alt="RENKEI"');
+
+    const firstReveal = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={5000} />);
+    expect(firstReveal).toContain('alt="RENKEI"');
+    expect(firstReveal).not.toContain('alt="BRANDLIFT"');
+
+    const secondReveal = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={8000} />);
+    expect(secondReveal).toContain('alt="RENKEI"');
+    expect(secondReveal).toContain('alt="BRANDLIFT"');
+    expect(secondReveal).not.toContain('alt="SIRIS"');
+
+    const allPartners = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={17500} />);
+    for (const partner of ['RENKEI', 'BRANDLIFT', 'SIRIS', 'VINTAS']) expect(allPartners).toContain(`alt="${partner}"`);
+
+    const finale = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={22000} />);
+    expect(finale).toContain('native-intro-brand-mark');
+    expect(finale).toContain('VÍM · VĚDOMOSTNÍ KVÍZ');
+    expect(finale).toContain('native-intro-partner-grid is-finale');
+  });
+
   it('renders every country flag as native vector artwork, never as a cropped slide image', () => {
     const codes = ["EE","MT","ES","IR","RO","LV","CA","TH","VN","IT","LI","DZ","BG","IE","FI","SI","KZ","KR","DE","GB","LB","AO","MN","IL","CM","SD","CR","PT","VA","SM","UY","CZ"];
     for (const code of codes) {

@@ -36,7 +36,7 @@ export function createWheelSpin(currentRotation: number, random: () => number = 
 }
 
 export type DisplayMessage =
-  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null; usedCategories?: number[]; wheelRotation?: number; wheelFromRotation?: number; wheelResult?: number; wheelSpinStartedAt?: number; countdownStartedAt?: number }
+  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null; usedCategories?: number[]; wheelRotation?: number; wheelFromRotation?: number; wheelResult?: number; wheelSpinStartedAt?: number; countdownStartedAt?: number; introElapsedMs?: number }
   | { type: 'hello' }
   | { type: 'ping' }
   | { type: 'bye' };
@@ -54,6 +54,7 @@ export function isDisplayMessage(value: unknown): value is DisplayMessage {
   if ('wheelResult' in value && value.wheelResult !== undefined && ![0, 10, 15, 20].includes(value.wheelResult as number)) return false;
   if ('wheelSpinStartedAt' in value && value.wheelSpinStartedAt !== undefined && (typeof value.wheelSpinStartedAt !== 'number' || !Number.isFinite(value.wheelSpinStartedAt) || value.wheelSpinStartedAt < 0)) return false;
   if ('countdownStartedAt' in value && value.countdownStartedAt !== undefined && (typeof value.countdownStartedAt !== 'number' || !Number.isFinite(value.countdownStartedAt) || value.countdownStartedAt < 0)) return false;
+  if ('introElapsedMs' in value && value.introElapsedMs !== undefined && (typeof value.introElapsedMs !== 'number' || !Number.isFinite(value.introElapsedMs) || value.introElapsedMs < 0)) return false;
   return true;
 }
 

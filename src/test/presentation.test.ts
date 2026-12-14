@@ -124,9 +124,10 @@ describe('Presentation rules', () => {
     expect(parseUsedCategories('')).toEqual([]);
   });
   it('accepts valid projector state and rejects invalid slide or animation values', () => {
-    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, step: 2, enteredAt: 1000, revealStartedAt: null, timerStartedAt: 2000, usedCategories: [5, 8], wheelRotation: 2400, wheelFromRotation: 300, wheelResult: 15, wheelSpinStartedAt: 3000, countdownStartedAt: 4000 })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, step: 2, enteredAt: 1000, revealStartedAt: null, timerStartedAt: 2000, usedCategories: [5, 8], wheelRotation: 2400, wheelFromRotation: 300, wheelResult: 15, wheelSpinStartedAt: 3000, countdownStartedAt: 4000, introElapsedMs: 12400 })).toBe(true);
     expect(isDisplayMessage({ type: 'state', slide: 89, black: false, wheelResult: 12 })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 90, black: false, countdownStartedAt: -1 })).toBe(false);
+    expect(isDisplayMessage({ type: 'state', slide: 1, black: false, introElapsedMs: -1 })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 22, black: false, usedCategories: [5, 0] })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 0, black: false })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 1.5, black: false })).toBe(false);
