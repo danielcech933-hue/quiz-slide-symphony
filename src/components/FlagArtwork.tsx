@@ -51,7 +51,7 @@ export function FlagArtwork({ code, className = "", title }: FlagArtworkProps) {
     case "DE": art = stripes(["#111", "#d00", "#ffce00"]); break;
     case "GB": art = <><rect width="3" height="2" fill="#012169"/><path d="M0 0l3 2M3 0L0 2" stroke="#fff" strokeWidth=".42"/><path d="M0 0l3 2M3 0L0 2" stroke="#c8102e" strokeWidth=".18"/><path d="M1.27 0h.46v2h-.46zM0 .77h3v.46H0z" fill="#fff"/><path d="M1.38 0h.24v2h-.24zM0 .88h3v.24H0z" fill="#c8102e"/></>; break;
     case "LB": art = <>{stripes(["#ed1c24", "#fff", "#ed1c24"])}<path d="M1.5 .55l-.24 .4h.15l-.18 .3h.54l-.18-.3h.15z" fill="#16864b"/></>; break;
-    case "AO": art = <><rect width="3" height="1" fill="#cc092f"/><rect y="1" width="3" height="1" fill="#111"/><circle cx="1.5" cy="1" r=".3" fill="none" stroke="#f7d34d" strokeWidth=".08"/><Star x={1.5} y=".68} r={.22}/></>; break;
+    case "AO": art = <><rect width="3" height="1" fill="#cc092f"/><rect y="1" width="3" height="1" fill="#111"/><circle cx="1.5" cy="1" r=".3" fill="none" stroke="#f7d34d" strokeWidth=".08"/><Star x={1.5} y={.68} r={.22}/></>; break;
     case "MN": art = <>{vertical(["#c4272f", "#0066b3", "#c4272f"])}<path d="M.42 .34h.16v.18h-.16zM.35 .54h.3v.1h-.3zM.42 .68h.16v.22h-.16z" fill="#f4d34c"/></>; break;
     case "IL": art = <><rect width="3" height="2" fill="#fff"/><rect y=".28" width="3" height=".22" fill="#0038b8"/><rect y="1.5" width="3" height=".22" fill="#0038b8"/><path d="M1.5 .7l.25 .15v.3l-.25 .15-.25-.15v-.3zM1.5 .7l.25 .45h-.5z" fill="none" stroke="#0038b8" strokeWidth=".06"/></>; break;
     case "CM": art = <>{vertical(["#007a5e", "#ce1126", "#fcd116"])}<Star x={1.5} y={1} r={.27}/></>; break;
