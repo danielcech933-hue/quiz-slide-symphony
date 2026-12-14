@@ -24,6 +24,12 @@ describe('Slide audio autoplay', () => {
     expect(shouldAutoPlaySlideAudio(22, true, false)).toBe(false);
   });
 
+  it('autoplays the background track on all eight recap slides', () => {
+    for (const slideId of [60, 68, 76, 84, 54, 46, 38, 30]) {
+      expect(shouldAutoPlaySlideAudio(slideId, true, false)).toBe(true);
+    }
+  });
+
   it('continues autoplaying ordinary slide audio', () => {
     expect(shouldAutoPlaySlideAudio(20, true, false)).toBe(true);
   });

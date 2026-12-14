@@ -66,6 +66,21 @@ describe('Original quiz deck integrity', () => {
     expect(animationManifest[89]?.kind).toBeUndefined();
   });
 
+  it('adds Mixkit Percussions 04 as the background track to the eight requested recap slides only', () => {
+    const targetIds = [60, 68, 76, 84, 54, 46, 38, 30];
+    for (const id of targetIds) {
+      expect(registry.find(slide => slide.id === id)?.audio).toEqual([
+        { file: '/mixkit-percussions-04-736.mp3', label: 'Mixkit Percussions 04 – podkres' },
+      ]);
+    }
+    const targetSet = new Set(targetIds);
+    for (const slide of registry) {
+      if (!targetSet.has(slide.id) && slide.id !== 1) {
+        expect(slide.audio.some(clip => clip.file === '/mixkit-percussions-04-736.mp3')).toBe(false);
+      }
+    }
+  });
+
   it('resolves every slide image and audio file through its asset pointer', () => {
     expect(slides).toHaveLength(registry.length);
     for (const slide of slides) {
