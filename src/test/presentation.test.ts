@@ -44,7 +44,14 @@ describe('Presentation rules', () => {
     expect(audio.currentTime).toBe(0);
     expect(audio.play).toHaveBeenCalledOnce();
   });
-  it('only accepts well-formed synchronization messages', () => { expect(isDisplayMessage({type:'state',slide:22,black:false})).toBe(true); expect(isDisplayMessage({type:'state',slide:'22',black:false})).toBe(false); });
+  it('accepts valid projector state and rejects invalid slide or animation values', () => {
+    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, step: 2, enteredAt: 1000, revealStartedAt: null, timerStartedAt: 2000 })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: 0, black: false })).toBe(false);
+    expect(isDisplayMessage({ type: 'state', slide: 1.5, black: false })).toBe(false);
+    expect(isDisplayMessage({ type: 'state', slide: 2, black: false, step: -1 })).toBe(false);
+    expect(isDisplayMessage({ type: 'state', slide: 2, black: false, enteredAt: -10 })).toBe(false);
+    expect(isDisplayMessage({ type: 'state', slide: '22', black: false })).toBe(false);
+  });
 });
 
 describe('Automatic answer reveal', () => {
