@@ -362,7 +362,7 @@ export function AnimatedSlide({
             );
           })()}
 
-          {config.kind === "audio-buttons" && (config.items ?? []).map((item, index) => (
+          {config.kind === "audio-buttons" && slide.id !== 59 && (config.items ?? []).map((item, index) => (
             <g
               key={index}
               role="button"
