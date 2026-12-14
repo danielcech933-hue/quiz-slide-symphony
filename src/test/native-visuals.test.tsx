@@ -33,6 +33,7 @@ describe('Native visual system coverage', () => {
       expect(slide38Markup).toContain(`alt="${city}"`);
     }
     expect(slide38Markup.match(/native-recap-photo/g)).toHaveLength(5);
+    expect(slide38Markup).toContain('native-recap-photo');
     expect(slide38Markup).not.toContain('native-recap-flag');
     expect(slide84Markup).toContain('native-recap-flag');
     expect(slide84Markup).not.toContain('/madrid.jpg');
