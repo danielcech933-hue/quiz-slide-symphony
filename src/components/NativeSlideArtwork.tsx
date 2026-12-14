@@ -52,9 +52,13 @@ function CountdownChallenge({
 
   useEffect(() => {
     if (!startedAt) return;
-    const interval = window.setInterval(() => setNow(Date.now()), 50);
+    const interval = window.setInterval(() => {
+      const currentTime = Date.now();
+      setNow(currentTime);
+      if (currentTime >= startedAt + duration * 1000) window.clearInterval(interval);
+    }, 50);
     return () => window.clearInterval(interval);
-  }, [startedAt]);
+  }, [startedAt, duration]);
 
   const remaining = getRemainingCountdownSeconds(duration, startedAt, now);
   const expired = startedAt > 0 && remaining === 0;
@@ -514,7 +518,7 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
   }
 
   if (id === 89) {
-    return <div className="native-slide native-wheel-slide">
+    return <div className="native-slide native-wheel-slide" onClick={event => event.stopPropagation()}>
       <Header eyebrow="TŘETÍ KOLO · NÁHODNÁ VÝZVA" title="KOLO ŠTĚSTÍ" subtitle="Zatočte kolem a nechte si vylosovat čas na odpověď." />
       <WheelOfFortune
         rotation={wheelRotation}
@@ -528,7 +532,7 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
   }
 
   if (id === 90) {
-    return <div className="native-slide native-countdown-slide">
+    return <div className="native-slide native-countdown-slide" onClick={event => event.stopPropagation()}>
       <Header eyebrow="TŘETÍ KOLO · ČASOVÁ VÝZVA" title="ODPOČET" subtitle="Čas vám vylosovalo kolo štěstí." />
       <CountdownChallenge
         duration={wheelResult}
