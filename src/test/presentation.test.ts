@@ -176,6 +176,6 @@ describe('Readable countdown overlays', () => {
     expect([...COUNTDOWN_FRAME_SLIDE_IDS]).toEqual([32, 33, 34, 35, 36]);
     expect(COUNTDOWN_FRAME_CLIP_RECT[1] + COUNTDOWN_FRAME_MASK_RECT[3]).toBeGreaterThan(1080);
     expect(COUNTDOWN_FRAME_BOTTOM_PATH).toContain('1000');
-    expect(COUNTDOWN_FRAME_BOTTOM_PATH).toContain('830');
+    expect(COUNTDOWN_FRAME_BOTTOM_PATH).toContain('800');
   });
 });
