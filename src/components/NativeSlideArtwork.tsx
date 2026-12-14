@@ -1,8 +1,6 @@
-import type { CSSProperties } from "react";
 import type { Slide } from "@/data/deck";
 import { CountryOutline, FlagArtwork, type OutlineCountryCode } from "@/components/FlagArtwork";
 
-type Rect = { x: number; y: number; w: number; h: number };
 type NativeSlideArtworkProps = {
   slide: Slide;
   step?: number;
