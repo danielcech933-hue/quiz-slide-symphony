@@ -3,12 +3,28 @@ import registry from '@/data/deck.json';
 import { slides } from '@/data/deck';
 import { animationManifest } from '@/data/animationManifest';
 import { wrapCategory } from '@/lib/category-text';
+import { FILM_RECAP_SLIDE_ID, FILM_RECAP_TITLES } from '@/data/filmRecap';
 
 describe('Original quiz deck integrity', () => {
   it('wraps multi-word category labels on real whitespace', () => {
     expect(wrapCategory('ČESKÁ TRADIČNÍ KUCHYNĚ')).toEqual(['ČESKÁ TRADIČNÍ', 'KUCHYNĚ']);
     expect(wrapCategory('EXCEL TABULKY')).toEqual(['EXCEL TABULKY']);
     expect(wrapCategory('HPP – SMLOUVY')).toEqual(['HPP – SMLOUVY']);
+  });
+
+  it('keeps the five film recap answers in the supplied left-to-right order', () => {
+    expect(FILM_RECAP_SLIDE_ID).toBe(60);
+    expect(FILM_RECAP_TITLES.map((film) => film.title)).toEqual([
+      "Císařův pekař – Pekařův císař",
+      "Forrest Gump",
+      "Kurva, hoši, guten tag!",
+      "Marečku, podejte mi pero!",
+      "Sněženky a machři",
+    ]);
+    const slide = registry.find((item) => item.id === 60)!;
+    expect(slide.title).toBe("REKAPITULACE – HLÁŠKY Z FILMŮ");
+    expect(slide.notes).toContain("5. Sněženky a machři");
+    expect(slide.title).not.toContain("DOPLNIT");
   });
 
   it('contains the complete 92-slide source deck in consecutive order', () => {
