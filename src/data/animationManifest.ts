@@ -85,7 +85,7 @@ export function getCountdownMaskGeometry(rect: AnimationRect): CountdownMaskGeom
   };
 }
 
-const countdownCorner: AnimationRect = [120, 110, 100, 100];
+const countdownCorner: AnimationRect = [120, 110, 90, 100];
 const countdown5A: AnimationRect = countdownCorner;
 const countdown5B: AnimationRect = countdownCorner;
 const countdown7: AnimationRect = countdownCorner;
