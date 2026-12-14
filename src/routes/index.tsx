@@ -266,6 +266,12 @@ function Presentation() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || (e.target instanceof HTMLElement && e.target.closest('button,[role="button"]')) || e.ctrlKey || e.metaKey || e.altKey) return;
+      // The audience window is a read-only receiver. Letting it navigate locally
+      // would desynchronize the projector from the moderator's actual slide.
+      if (display) {
+        if (e.key.toLowerCase() === 'f') void fullscreen();
+        return;
+      }
       if (['ArrowRight', 'PageDown', ' ', 'ArrowLeft', 'PageUp', 'Home', 'End'].includes(e.key)) {
         e.preventDefault();
         if (e.key === 'Home') go(1);
@@ -300,7 +306,7 @@ function Presentation() {
   const formatTime = (s: number) => `${Math.floor(s / 60).toString().padStart(2, '0')}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
   const filtered = slides.filter(s => `${s.id} ${s.title}`.toLowerCase().includes(filter.toLowerCase()));
 
-  if (display) return <main className="audience" onTouchStart={e => { touchX.current = e.touches[0]?.clientX ?? null; }} onTouchEnd={e => { const x = e.changedTouches[0]?.clientX; if (touchX.current !== null && x !== undefined && Math.abs(x - touchX.current) > 50) go(index + (x < touchX.current ? 1 : -1)); touchX.current = null; }}>
+  if (display) return <main className="audience">
     {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} priority />}
     {!started && <div className="audience-setup"><div><Monitor size={32}/><h1>Obrazovka pro diváky</h1><p>Přetáhněte toto okno na projektor nebo druhou obrazovku.<br/>Potom spusťte promítání. Ovládání zůstává na notebooku.</p><button className="primary-button" onClick={() => { setStarted(true); void fullscreen(); }}><Maximize size={18}/> Spustit promítání</button><p className="small-note">Zvuk přehrává moderátorský notebook. Připojte jeho zvuk k reproduktorům.</p></div></div>}
   </main>;
