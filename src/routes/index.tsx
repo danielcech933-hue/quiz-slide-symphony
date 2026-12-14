@@ -6,7 +6,7 @@ import { slides } from '@/data/deck';
 import { SlideImage } from '@/components/SlideImage';
 import { AnimatedSlide } from '@/components/AnimatedSlide';
 import { animationManifest } from '@/data/animationManifest';
-import { applyAutoRevealStep, clampSlide, isDisplayMessage, isSameAudioSource, restartAudio, resolveSessionId, startAutoReveal, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
+import { applyAutoRevealStep, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, startAutoReveal, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
 
 export const Route = createFileRoute('/')({
   validateSearch: z.object({
@@ -17,10 +17,13 @@ export const Route = createFileRoute('/')({
     enteredAt: z.number().default(0).catch(0),
     revealStartedAt: z.number().default(0).catch(0),
     timerStartedAt: z.number().default(0).catch(0),
+    usedCategories: z.string().default('').catch(''),
   }),
   head: () => ({ meta: [{ title: 'VÍM — Moderátorský pult' }, { name: 'description', content: 'Původní kvízová prezentace. Moderátorský pult, zvukové ukázky a čisté promítání na druhou obrazovku.' }, { property: 'og:title', content: 'VÍM — Kvíz pod vaší kontrolou' }, { property: 'og:description', content: '92 původních snímků, zvukové ukázky a oddělené promítací okno.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
   component: Presentation,
 });
+
+const categorySlideIds = new Set(slides.find(item => item.id === 4)?.links.map(link => link.slide) ?? []);
 
 function Presentation() {
   const search = Route.useSearch();
@@ -34,6 +37,7 @@ function Presentation() {
   const [enteredAt, setEnteredAt] = useState(search.enteredAt || Date.now());
   const [revealStartedAt, setRevealStartedAt] = useState<number | null>(search.revealStartedAt || null);
   const [timerStartedAt, setTimerStartedAt] = useState<number | null>(search.timerStartedAt || null);
+  const [usedCategories, setUsedCategories] = useState<number[]>(() => parseUsedCategories(search.usedCategories));
   const [connected, setConnected] = useState(false);
   const [black, setBlack] = useState(false);
   const [started, setStarted] = useState(false);
@@ -54,19 +58,24 @@ function Presentation() {
   const output = useRef<Window | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const prestartedSlide = useRef<number | null>(null);
-  const state = useRef({ slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt });
+  const state = useRef({ slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories });
   const lastSeen = useRef(0);
   const touchX = useRef<number | null>(null);
-  const currentState = { slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt };
+  const currentState = { slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories };
   useEffect(() => { state.current = currentState; });
   const go = useCallback((value: number) => {
     const targetId = clampSlide(value, slides.length);
     const targetSlide = slides[targetId - 1];
     const changedSlide = targetId !== state.current.slide;
     const timestamp = Date.now();
+    const selectedCategory = !display && state.current.slide === 4 && categorySlideIds.has(targetId);
+    const nextUsedCategories = selectedCategory
+      ? [...new Set([...state.current.usedCategories, targetId])]
+      : state.current.usedCategories;
 
+    if (selectedCategory) setUsedCategories(nextUsedCategories);
     if (changedSlide) {
-      setAnimationStep(0);
+      setAnimationStep(targetId === 4 && nextUsedCategories.length > 0 ? 1 : 0);
       setEnteredAt(timestamp);
       setRevealStartedAt(null);
       setTimerStartedAt(null);
@@ -92,7 +101,7 @@ function Presentation() {
       }
     }
 
-    void navigate({ to: '.', search: prev => ({ ...prev, slide: targetId }), replace: true });
+    void navigate({ to: '.', search: prev => ({ ...prev, slide: targetId, usedCategories: nextUsedCategories.join(',') }), replace: true });
   }, [navigate, display]);
 
   useEffect(() => {
@@ -127,6 +136,7 @@ function Presentation() {
         setEnteredAt(message.enteredAt ?? Date.now());
         setRevealStartedAt(message.revealStartedAt ?? null);
         setTimerStartedAt(message.timerStartedAt ?? null);
+        setUsedCategories(message.usedCategories ?? []);
       }
       if (!display && (message.type === 'hello' || message.type === 'ping')) {
         lastSeen.current = Date.now(); setConnected(true);
@@ -152,6 +162,7 @@ function Presentation() {
       enteredAt,
       revealStartedAt,
       timerStartedAt,
+      usedCategories,
     } satisfies DisplayMessage);
   }, [index, black, display, session, animationStep, enteredAt, revealStartedAt, timerStartedAt]);
   useEffect(() => {
@@ -303,6 +314,7 @@ function Presentation() {
     url.searchParams.set('enteredAt', String(enteredAt));
     url.searchParams.set('revealStartedAt', String(revealStartedAt ?? 0));
     url.searchParams.set('timerStartedAt', String(timerStartedAt ?? 0));
+    url.searchParams.set('usedCategories', usedCategories.join(','));
     if (output.current && !output.current.closed) { output.current.focus(); return; }
     output.current = window.open(url, `vim-${session}`, 'popup,width=1100,height=800');
     if (!output.current) setNotice('Prohlížeč zablokoval nové okno. Povolte vyskakovací okna pro tuto stránku a zkuste to znovu.');
@@ -311,7 +323,7 @@ function Presentation() {
   const filtered = slides.filter(s => `${s.id} ${s.title}`.toLowerCase().includes(filter.toLowerCase()));
 
   if (display) return <main className="audience">
-    {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} priority />}
+    {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={usedCategories} skipEntryAnimation={index === 4 && usedCategories.length > 0} priority />}
     {started && !connected && <div className="audience-connection-warning" role="status"><Monitor size={22}/><strong>Promítací okno ztratilo spojení</strong><span>Zkontrolujte, že moderátorský panel stále běží.</span></div>}
     {!started && <div className="audience-setup"><div><Monitor size={32}/><h1>Obrazovka pro diváky</h1><p>Přetáhněte toto okno na projektor nebo druhou obrazovku.<br/>Potom spusťte promítání. Ovládání zůstává na notebooku.</p><button className="primary-button" onClick={() => { setStarted(true); void fullscreen(); }}><Maximize size={18}/> Spustit promítání</button><p className="small-note">Zvuk přehrává moderátorský notebook. Připojte jeho zvuk k reproduktorům.</p></div></div>}
   </main>;
@@ -329,6 +341,8 @@ function Presentation() {
           enteredAt={enteredAt}
           revealStartedAt={revealStartedAt}
           timerStartedAt={timerStartedAt}
+          hiddenCategorySlideIds={usedCategories}
+          skipEntryAnimation={index === 4 && usedCategories.length > 0}
           onNavigate={go}
           onAudioPlay={n => {
             if (n === track) void toggleTrackPlayback();
