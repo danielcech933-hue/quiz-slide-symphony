@@ -17,6 +17,8 @@ type AnimatedSlideProps = {
   enteredAt: number;
   revealStartedAt: number | null;
   timerStartedAt: number | null;
+  hiddenCategorySlideIds?: number[];
+  skipEntryAnimation?: boolean;
   onAdvance?: () => void;
   onNavigate?: (slideId: number) => void;
   onAudioPlay?: (track: number) => void;
@@ -65,6 +67,8 @@ export function AnimatedSlide({
   enteredAt,
   revealStartedAt,
   timerStartedAt,
+  hiddenCategorySlideIds = [],
+  skipEntryAnimation = false,
   onNavigate,
   onAudioPlay,
   priority = false,
@@ -91,16 +95,17 @@ export function AnimatedSlide({
     : undefined;
 
   let categoryCount = 0;
-  if (config?.kind === "categories" && step > 0 && revealStartedAt !== null) {
-    categoryCount = elapsedReveal < 800 ? Math.min(4, config.items?.length ?? 0)
+  if (config?.kind === "categories" && (skipEntryAnimation || (step > 0 && revealStartedAt !== null))) {
+    categoryCount = skipEntryAnimation ? config.items?.length ?? 0
+      : elapsedReveal < 800 ? Math.min(4, config.items?.length ?? 0)
       : Math.min(config.items?.length ?? 0, 5 + Math.floor((elapsedReveal - 800) / 320));
   }
 
   return (
     <div
       key={slide.id}
-      className={`animated-slide ${transition ? `pptx-transition pptx-transition--${transition.effect}` : ""}`}
-      style={transitionStyle}
+      className={`animated-slide ${transition && !skipEntryAnimation ? `pptx-transition pptx-transition--${transition.effect}` : ""}`}
+      style={skipEntryAnimation ? undefined : transitionStyle}
       data-slide={slide.id}
       data-animation-kind={config?.kind ?? "none"}
     >
@@ -166,8 +171,9 @@ export function AnimatedSlide({
             />
           )}
 
-          {config.kind === "categories" && (config.items ?? []).slice(0, categoryCount).map((item, index) => {
+          {config.kind === "categories" && (skipEntryAnimation || (step > 0 && revealStartedAt !== null)) && (config.items ?? []).slice(0, categoryCount).map((item, index) => {
             const link = slide.links[index];
+            if (link && hiddenCategorySlideIds.includes(link.slide)) return null;
             const [x, y, width, height] = item.rect;
             const lines = wrapCategory(link?.label ?? "");
             const fontSize = (link?.label.length ?? 0) > 18 ? 31 : 39;
@@ -177,8 +183,8 @@ export function AnimatedSlide({
             return (
               <g
                 key={link?.label ?? index}
-                className="category-card-enter"
-                style={{ animationDuration: `${item.durationMs ?? 800}ms`, animationDelay: `${delay}ms`, cursor: link ? "pointer" : "default" }}
+                className={skipEntryAnimation ? undefined : "category-card-enter"}
+                style={{ ...(skipEntryAnimation ? {} : { animationDuration: `${item.durationMs ?? 800}ms`, animationDelay: `${delay}ms` }), cursor: link ? "pointer" : "default" }}
                 role={link ? "button" : undefined}
                 tabIndex={link ? 0 : -1}
                 aria-label={link?.label}
