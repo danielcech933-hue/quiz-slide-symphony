@@ -6,7 +6,7 @@ import { slides } from '@/data/deck';
 import { SlideImage } from '@/components/SlideImage';
 import { AnimatedSlide } from '@/components/AnimatedSlide';
 import { animationManifest } from '@/data/animationManifest';
-import { applyAutoRevealStep, clampSlide, isDisplayMessage, restartAudio, resolveSessionId, startAutoReveal, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
+import { applyAutoRevealStep, clampSlide, isDisplayMessage, isSameAudioSource, restartAudio, resolveSessionId, startAutoReveal, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
 
 export const Route = createFileRoute('/')({
   validateSearch: z.object({
@@ -179,7 +179,7 @@ function Presentation() {
     setNotice('');
     try {
       const currentSource = player.currentSrc || player.src;
-      if (currentSource !== clip.url) {
+      if (!isSameAudioSource(currentSource, clip.url, window.location.href)) {
         await restartAudio(player, clip.url);
       } else {
         await toggleAudioPlayback(player);
