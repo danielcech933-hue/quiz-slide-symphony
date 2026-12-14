@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import registry from '@/data/deck.json';
 import { slides } from '@/data/deck';
 import { animationManifest } from '@/data/animationManifest';
-import { wrapCategory } from '@/components/AnimatedSlide';
+import { wrapCategory } from '@/lib/category-text';
 
 describe('Original quiz deck integrity', () => {
   it('wraps multi-word category labels on real whitespace', () => {
