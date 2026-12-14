@@ -209,7 +209,7 @@ function Presentation() {
     if (display) return;
     const answerCount = animationManifest[index]?.items?.length ?? 4;
     // Timed from the moment this window shows the slide; enteredAt restarts it on re-entry.
-    return startAutoReveal(index, answerCount, 0, step => {
+    return startAutoReveal(index, answerCount, Math.max(0, Date.now() - enteredAt), step => {
       setAnimationStep(value => applyAutoRevealStep(value, step));
     });
   }, [index, display, enteredAt]);
