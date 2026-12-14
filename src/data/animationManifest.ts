@@ -69,10 +69,10 @@ export const COUNTDOWN_24_MASK_RADIUS_Y = 86;
 export const COUNTDOWN_FRAME_SLIDE_IDS = [32, 33, 34, 35, 36] as const;
 export const COUNTDOWN_PANEL_COLOR = "#08213d";
 export const COUNTDOWN_FRAME_STROKE = "#e3b52c";
-export const COUNTDOWN_FRAME_MASK_RECT: AnimationRect = [170, 820, 1260, 300];
+export const COUNTDOWN_FRAME_MASK_RECT: AnimationRect = [170, 790, 1260, 330];
 export const COUNTDOWN_FRAME_CLIP_RECT: AnimationRect = [179, 209, 1242, 872];
 export const COUNTDOWN_FRAME_BOTTOM_PATH =
-  "M180 830 C180 924 256 1000 330 1000 H1270 C1344 1000 1420 924 1420 830";
+  "M180 800 C180 910 255 1000 330 1000 H1270 C1345 1000 1420 910 1420 800";
 
 export type CountdownMaskGeometry = {
   cx: number;
