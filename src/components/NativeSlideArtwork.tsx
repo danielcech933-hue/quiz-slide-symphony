@@ -228,11 +228,11 @@ const countryRounds: Record<number, { heading: string; subject: string; flagCode
 };
 
 const cityRecap = [
-  ["🇪🇸", "ŠPANĚLSKO", "MADRID"],
-  ["🇱🇻", "LOTYŠSKO", "RIGA"],
-  ["🇨🇦", "KANADA", "OTTAWA"],
-  ["🇹🇭", "THAJSKO", "BANGKOK"],
-  ["🇻🇳", "VIETNAM", "HANOJ"],
+  ["/madrid.jpg", "ŠPANĚLSKO", "MADRID"],
+  ["/riga.jpg", "LOTYŠSKO", "RIGA"],
+  ["/ottawa.jpg", "KANADA", "OTTAWA"],
+  ["/bangkok.jpg", "THAJSKO", "BANGKOK"],
+  ["/hanoj-hlavni-mesto-vietnamu-00.jpg", "VIETNAM", "HANOJ"],
 ];
 const outlineRecap = [
   ["NORSKO", "ŠVÉDSKO · FINSKO · RUSKO"],
@@ -475,7 +475,9 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
       {nav}
       <Header eyebrow="REKAPITULACE" title="Správná hlavní města" subtitle="Pět států a jejich hlavní města." />
       <div className="native-recap-grid">{items.map((item, i) => <article key={item[1]} className="native-recap-card">
-        <FlagArtwork code={({ "🇪🇸": "ES", "🇱🇻": "LV", "🇨🇦": "CA", "🇹🇭": "TH", "🇻🇳": "VN" } as Record<string, string>)[item[0]] ?? "ES"} className="native-recap-flag" title={item[1]} />
+        {id === 38
+          ? <img src={item[0]} className="native-recap-photo" alt={item[2]} loading="eager" />
+          : <FlagArtwork code={({ "🇫🇮": "FI", "🇸🇮": "SI", "🇰🇿": "KZ", "🇰🇷": "KR", "🇩🇪": "DE" } as Record<string, string>)[item[0]] ?? "FI"} className="native-recap-flag" title={item[1]} />}
         <strong>{item[1]}</strong><span>{item[2]}</span>
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />

@@ -616,7 +616,7 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .native-recap-grid { position: relative; z-index: 2; display: grid; width: 100%; flex: 1; min-height: 0; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(8px,1vw,16px); }
 .native-recap-card { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 12px 8px; border: 1px solid rgba(247,217,149,.5); border-radius: 18px; background: linear-gradient(180deg, rgba(17,44,74,.9), rgba(4,18,39,.96)); box-shadow: 0 12px 26px rgba(0,0,0,.25); }
 .native-recap-flag { font-size: clamp(35px,4.3vw,68px); }
-.native-recap-photo { position: relative !important; left: auto !important; top: auto !important; width: 90% !important; height: 40% !important; border-radius: 12px; background-repeat: no-repeat; }
+.native-recap-photo { position: relative !important; display: block; flex: 0 0 40%; left: auto !important; top: auto !important; width: 90% !important; height: 40% !important; min-height: 0; border: 1px solid rgba(247,217,149,.4); border-radius: 12px; object-fit: cover; object-position: center; background: rgba(3,14,30,.7); }
 .native-recap-card strong { color: #f5d88f; font-size: clamp(10px,1.05vw,17px); font-weight: 900; }
 .native-recap-card > span:last-child { color: #fff; font-size: clamp(15px,1.5vw,24px); font-weight: 850; }
 .native-outline-recap { justify-content: flex-start; padding-top: 3%; }

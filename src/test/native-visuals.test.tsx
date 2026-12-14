@@ -16,6 +16,28 @@ describe('Native visual system coverage', () => {
     }
   });
 
+  it('uses the five uploaded city photos on slide 38 without changing slide 84 flags', () => {
+    const slide38 = slides.find(slide => slide.id === 38)!;
+    const slide84 = slides.find(slide => slide.id === 84)!;
+    const slide38Markup = renderToStaticMarkup(<NativeSlideArtwork slide={slide38} step={0} />);
+    const slide84Markup = renderToStaticMarkup(<NativeSlideArtwork slide={slide84} step={0} />);
+
+    for (const [path, city] of [
+      ['/madrid.jpg', 'MADRID'],
+      ['/riga.jpg', 'RIGA'],
+      ['/ottawa.jpg', 'OTTAWA'],
+      ['/bangkok.jpg', 'BANGKOK'],
+      ['/hanoj-hlavni-mesto-vietnamu-00.jpg', 'HANOJ'],
+    ]) {
+      expect(slide38Markup).toContain(`src="${path}"`);
+      expect(slide38Markup).toContain(`alt="${city}"`);
+    }
+    expect(slide38Markup.match(/native-recap-photo/g)).toHaveLength(5);
+    expect(slide38Markup).not.toContain('native-recap-flag');
+    expect(slide84Markup).toContain('native-recap-flag');
+    expect(slide84Markup).not.toContain('/madrid.jpg');
+  });
+
   it('reveals partner logos in music order and resolves to the VÍM finale', () => {
     const intro = slides[0];
     const opening = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={0} />);
