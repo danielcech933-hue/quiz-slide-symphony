@@ -55,12 +55,24 @@ export const COUNTDOWN_COMPACT_FONT_SIZE = 92;
 export const COUNTDOWN_COMPACT_OFFSET_Y = 10;
 export const COUNTDOWN_STANDARD_OFFSET_Y = -16;
 export const COUNTDOWN_TEXT_BASELINE_RATIO = 0.3;
-export const COUNTDOWN_MASK_COLOR = "#020f1f";
+// Color sampled from the clean navy area beneath the countdowns.
+export const COUNTDOWN_MASK_COLOR = "#000e1e";
 export const COUNTDOWN_TEXT_COLOR = "#f3d54b";
 export const COUNTDOWN_COMPACT_RADIUS_X = 92;
 export const COUNTDOWN_COMPACT_RADIUS_Y = 42;
 export const COUNTDOWN_STANDARD_RADIUS_X = 118;
 export const COUNTDOWN_STANDARD_RADIUS_Y = 58;
+// Slides 24–28 have a legacy underline beneath the baked-in numeral; extend
+// only their mask downward so it disappears without enlarging other counters.
+export const COUNTDOWN_24_MASK_RADIUS_X = 132;
+export const COUNTDOWN_24_MASK_RADIUS_Y = 86;
+export const COUNTDOWN_FRAME_SLIDE_IDS = [32, 33, 34, 35, 36] as const;
+export const COUNTDOWN_PANEL_COLOR = "#08213d";
+export const COUNTDOWN_FRAME_STROKE = "#e3b52c";
+export const COUNTDOWN_FRAME_MASK_RECT: AnimationRect = [170, 820, 1260, 300];
+export const COUNTDOWN_FRAME_CLIP_RECT: AnimationRect = [179, 209, 1242, 872];
+export const COUNTDOWN_FRAME_BOTTOM_PATH =
+  "M180 830 C180 924 256 1000 330 1000 H1270 C1344 1000 1420 924 1420 830";
 
 export type CountdownMaskGeometry = {
   cx: number;
@@ -71,18 +83,19 @@ export type CountdownMaskGeometry = {
 };
 
 /**
- * Places the small flag countdown just above the previous position and
- * keeps its oval fully inside the 1200px slide canvas. Larger countdowns
- * are nudged slightly upward as well.
+ * Uses a slightly taller mask for slides 24–28 to hide the remnant of
+ * the original PowerPoint underline. Other countdown groups keep their
+ * own established geometry.
  */
-export function getCountdownMaskGeometry(rect: AnimationRect): CountdownMaskGeometry {
+export function getCountdownMaskGeometry(rect: AnimationRect, slideId?: number): CountdownMaskGeometry {
   const compact = rect[2] < 100;
+  const earlyRound = slideId !== undefined && slideId >= 24 && slideId <= 28;
   const centerY = rect[1] + rect[3] / 2;
   return {
     cx: rect[0] + rect[2] / 2,
     cy: centerY + (compact ? COUNTDOWN_COMPACT_OFFSET_Y : COUNTDOWN_STANDARD_OFFSET_Y),
-    rx: compact ? COUNTDOWN_COMPACT_RADIUS_X : COUNTDOWN_STANDARD_RADIUS_X,
-    ry: compact ? COUNTDOWN_COMPACT_RADIUS_Y : COUNTDOWN_STANDARD_RADIUS_Y,
+    rx: earlyRound ? COUNTDOWN_24_MASK_RADIUS_X : compact ? COUNTDOWN_COMPACT_RADIUS_X : COUNTDOWN_STANDARD_RADIUS_X,
+    ry: earlyRound ? COUNTDOWN_24_MASK_RADIUS_Y : compact ? COUNTDOWN_COMPACT_RADIUS_Y : COUNTDOWN_STANDARD_RADIUS_Y,
     fontSize: compact ? COUNTDOWN_COMPACT_FONT_SIZE : COUNTDOWN_FONT_SIZE,
   };
 }
