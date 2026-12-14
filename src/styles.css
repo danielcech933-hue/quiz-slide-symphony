@@ -335,6 +335,31 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 @media(prefers-reduced-motion:reduce) { button { transition: none; } }
 
 
+/* Native, editable category board — intentionally independent of the baked-in PowerPoint slide image. */
+.category-board-slide { isolation: isolate; background: #061326; color: #fff; }
+.category-board-backdrop { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(135deg, rgba(2, 13, 30, .30), rgba(2, 13, 30, .62)), url("/animations/christmas-background.webp"); background-size: cover; background-position: center; }
+.category-board-vignette { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(2, 9, 22, .58) 100%), linear-gradient(180deg, rgba(3, 13, 28, .12), rgba(3, 13, 28, .42)); pointer-events: none; }
+.category-board-content { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; padding: 3.4% 4.2% 2.4%; }
+.category-board-heading { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 24px; padding: 0 1.2% 2.3%; }
+.category-board-kicker { display: block; margin-bottom: 9px; color: #f5d47a; font-size: clamp(10px, 1.05vw, 17px); font-weight: 800; letter-spacing: .24em; }
+.category-board-heading h1 { margin: 0; color: #fff; font-size: clamp(30px, 3.4vw, 58px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; text-shadow: 0 3px 20px rgba(0,0,0,.4); }
+.category-board-heading p { margin: 10px 0 0; color: rgba(235,243,255,.78); font-size: clamp(12px, 1.15vw, 19px); letter-spacing: .02em; }
+.category-board-count { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; min-width: clamp(76px, 8vw, 128px); min-height: clamp(76px, 8vw, 128px); border: 1px solid rgba(246,211,124,.48); border-radius: 50%; background: rgba(4,17,37,.58); box-shadow: inset 0 0 28px rgba(244,190,75,.09), 0 8px 26px rgba(0,0,0,.18); }
+.category-board-count > span { color: #f7d77f; font-size: clamp(25px, 2.8vw, 46px); font-weight: 800; line-height: 1; }
+.category-board-count small { margin-top: 5px; color: rgba(255,255,255,.72); font-size: clamp(8px, .75vw, 12px); letter-spacing: .08em; text-transform: uppercase; }
+.category-board-grid { display: grid; flex: 1 1 auto; min-height: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.35vw, 22px); }
+.category-board-card { position: relative; display: flex; min-width: 0; min-height: 0; align-items: center; justify-content: center; overflow: hidden; padding: 12px 14px; border: 1px solid rgba(255,226,157,.78); border-radius: clamp(14px, 1.7vw, 28px); background: linear-gradient(145deg, rgba(255,220,112,.98), rgba(224,157,20,.98) 52%, rgba(164,103,7,.98)); box-shadow: 0 7px 0 rgba(85,52,4,.48), 0 12px 28px rgba(0,0,0,.26), 0 0 22px rgba(26,169,223,.22); color: #18243a; cursor: pointer; transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease; }
+.category-board-card::before { position: absolute; inset: 1px; border: 1px solid rgba(255,255,255,.28); border-radius: inherit; content: ""; pointer-events: none; }
+.category-board-card::after { position: absolute; top: -55%; left: -38%; width: 65%; height: 210%; transform: rotate(28deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.17), transparent); content: ""; pointer-events: none; }
+.category-board-card:hover { transform: translateY(-4px); filter: brightness(1.08); box-shadow: 0 10px 0 rgba(85,52,4,.42), 0 18px 34px rgba(0,0,0,.3), 0 0 28px rgba(26,169,223,.34); }
+.category-board-card:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.category-board-card-index { position: absolute; top: 10%; left: 8%; color: rgba(71,49,10,.56); font-size: clamp(10px, .9vw, 15px); font-weight: 900; letter-spacing: .08em; }
+.category-board-card-label { max-width: 94%; color: #17243b; font-size: clamp(14px, 1.55vw, 25px); font-weight: 850; line-height: 1.14; letter-spacing: .015em; text-align: center; text-wrap: balance; text-shadow: 0 1px 0 rgba(255,255,255,.24); }
+.category-board-card-arrow { position: absolute; right: 8%; bottom: 8%; color: rgba(71,49,10,.62); font-size: clamp(15px, 1.25vw, 21px); font-weight: 700; }
+.category-board-footer { display: flex; flex: 0 0 auto; justify-content: space-between; gap: 12px; padding: 2.1% 1.2% 0; color: rgba(245,224,177,.82); font-size: clamp(8px, .72vw, 12px); font-weight: 800; letter-spacing: .17em; }
+@media (max-width: 720px) { .category-board-content { padding: 4% 3% 3%; } .category-board-heading { padding-bottom: 3%; } .category-board-heading p { margin-top: 5px; } .category-board-count { min-width: 62px; min-height: 62px; } .category-board-grid { gap: 7px; } .category-board-card { padding: 8px 5px; border-radius: 11px; } .category-board-card-label { font-size: clamp(10px, 2.1vw, 16px); } .category-board-card-index { top: 6%; left: 7%; font-size: 8px; } .category-board-card-arrow { right: 6%; bottom: 4%; font-size: 12px; } .category-board-footer { padding-top: 2.5%; letter-spacing: .08em; } }
+@media (prefers-reduced-motion: reduce) { .category-board-card { transition: none; } }
+
 /* Recreated PowerPoint transitions and click/timed animation overlays */
 .animated-slide { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--canvas); }
 .animated-slide > .slide-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
