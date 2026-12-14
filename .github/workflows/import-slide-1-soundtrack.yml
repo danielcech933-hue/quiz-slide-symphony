@@ -1,0 +1,56 @@
+name: Import original slide 1 soundtrack
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/import-slide-1-soundtrack.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-soundtrack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Download and validate the original Mixkit MP3
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          mkdir -p public/audio
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 \
+            -H "User-Agent: Mozilla/5.0" \
+            -H "Referer: https://mixkit.co/free-stock-music/world/" \
+            "https://assets.mixkit.co/music/preview/mixkit-percussions-04-736.mp3" \
+            --output public/audio/slide-001.mp3
+
+          test -s public/audio/slide-001.mp3
+          test "$(file --brief --mime-type public/audio/slide-001.mp3)" = "audio/mpeg"
+          test "$(stat -c%s public/audio/slide-001.mp3)" -gt 1000000
+
+          duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 public/audio/slide-001.mp3)"
+          python3 -c 'import sys; d=float(sys.argv[1]); assert 100 <= d <= 110, f"Unexpected MP3 duration: {d}"' "$duration"
+          echo "Verified original MP3: ${duration}s"
+
+      - name: Commit the local audio asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/slide-001.mp3
+          if git diff --cached --quiet; then
+            echo "The local audio asset is already up to date."
+            exit 0
+          fi
+          git commit -m "Add local soundtrack for slide 1"
+          git push origin HEAD:main
