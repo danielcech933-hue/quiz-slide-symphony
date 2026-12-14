@@ -6,12 +6,10 @@ import { QuestionArtwork } from "@/components/QuestionArtwork";
 import { NativeSlideArtwork } from "@/components/NativeSlideArtwork";
 import { FilmRecapOverlay } from "@/components/FilmRecapOverlay";
 import { FILM_RECAP_SLIDE_ID } from "@/data/filmRecap";
-import { animationManifest, COUNTDOWN_FRAME_BOTTOM_PATH, COUNTDOWN_FRAME_CLIP_RECT, COUNTDOWN_FRAME_MASK_RECT, COUNTDOWN_FRAME_SLIDE_IDS, COUNTDOWN_FRAME_STROKE, COUNTDOWN_MASK_COLOR, COUNTDOWN_PANEL_COLOR, COUNTDOWN_TEXT_COLOR, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
+import { animationManifest, COUNTDOWN_MASK_COLOR, COUNTDOWN_TEXT_COLOR, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
 
 const BACKGROUND_IMAGE = "/animations/christmas-background.webp";
 const numberAttrs = (rect: AnimationRect) => ({ x: rect[0], y: rect[1], width: rect[2], height: rect[3] });
-const hasShortenedCountdownFrame = (slideId: number) => COUNTDOWN_FRAME_SLIDE_IDS.includes(slideId as (typeof COUNTDOWN_FRAME_SLIDE_IDS)[number]);
-
 type AnimatedSlideProps = {
   slide: Slide;
   step: number;
@@ -204,11 +202,6 @@ export function AnimatedSlide({
               <stop offset="94%" stopColor={COUNTDOWN_MASK_COLOR} stopOpacity=".55" />
               <stop offset="100%" stopColor={COUNTDOWN_MASK_COLOR} stopOpacity="0" />
             </radialGradient>
-            {hasShortenedCountdownFrame(slide.id) && (
-              <clipPath id={`countdown-panel-lower-clip-${slide.id}`} clipPathUnits="userSpaceOnUse">
-                <rect {...numberAttrs(COUNTDOWN_FRAME_CLIP_RECT)} rx="151" />
-              </clipPath>
-            )}
           </defs>
 
           {maskRects.length > 0 && (
@@ -308,29 +301,10 @@ export function AnimatedSlide({
 
           {config.kind === "countdown" && config.countdown && (() => {
             const value = config.countdown.from - Math.floor(elapsedOnSlide / 1000);
-            const geometry = getCountdownMaskGeometry(config.countdown.rect, slide.id);
+            const geometry = getCountdownMaskGeometry(config.countdown.rect);
             const baselineY = Math.min(1190, geometry.cy + geometry.fontSize * COUNTDOWN_TEXT_BASELINE_RATIO);
             return (
               <g>
-                {hasShortenedCountdownFrame(slide.id) && (
-                  <g className="countdown-frame-shortened">
-                    {/* Repaint only the blank lower part of the existing panel, clipped to its rounded shape. */}
-                    <rect
-                      {...numberAttrs(COUNTDOWN_FRAME_MASK_RECT)}
-                      fill={COUNTDOWN_PANEL_COLOR}
-                      clipPath={`url(#countdown-panel-lower-clip-${slide.id})`}
-                    />
-                    {/* Draw a new, shorter rounded bottom edge well above the countdown numeral. */}
-                    <path
-                      d={COUNTDOWN_FRAME_BOTTOM_PATH}
-                      fill="none"
-                      stroke={COUNTDOWN_FRAME_STROKE}
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </g>
-                )}
                 {/* Feathered oval blends into the sampled navy background and hides legacy timer pixels. */}
                 <ellipse
                   cx={geometry.cx}

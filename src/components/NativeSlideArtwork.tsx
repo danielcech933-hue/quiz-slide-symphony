@@ -1,7 +1,6 @@
-import type { CSSProperties } from "react";
 import type { Slide } from "@/data/deck";
+import { CountryOutline, FlagArtwork, type OutlineCountryCode } from "@/components/FlagArtwork";
 
-type Rect = { x: number; y: number; w: number; h: number };
 type NativeSlideArtworkProps = {
   slide: Slide;
   step?: number;
@@ -10,90 +9,6 @@ type NativeSlideArtworkProps = {
 };
 
 const BACKGROUND = "/animations/christmas-background.webp";
-
-const cropMap: Record<number, Rect[]> = {
-  1: [
-    { x: 188.8, y: 731.2, w: 240.1, h: 220.8 },
-    { x: 603.2, y: 780.8, w: 393.6, h: 121.5 },
-    { x: 1100.8, y: 764.4, w: 380.8, h: 154.5 },
-  ],
-  9: [{ x: 309.8, y: 159, w: 960, h: 960 }],
-  10: [{ x: 296, y: 184.2, w: 945, h: 945 }],
-  22: [
-    { x: 83.2, y: 664, w: 248, h: 208 },
-    { x: 378.7, y: 664, w: 248, h: 208 },
-    { x: 674.2, y: 664, w: 248, h: 208 },
-    { x: 969.6, y: 664, w: 248, h: 208 },
-    { x: 1265.1, y: 664, w: 248, h: 208 },
-  ],
-  24: [{ x: 357.5, y: 298.4, w: 885, h: 563.2 }],
-  27: [{ x: 309.7, y: 298.4, w: 980.7, h: 563.2 }],
-  28: [{ x: 377.6, y: 298.4, w: 844.8, h: 563.2 }],
-  30: [
-    { x: 328, y: 216, w: 169.6, h: 83.2 },
-    { x: 340.4, y: 648, w: 144.9, h: 83.2 },
-    { x: 328, y: 792, w: 169.6, h: 83.2 },
-  ],
-  38: [{ x: 102.4, y: 268.8, w: 406.4, h: 236.8 }],
-  54: [
-    { x: 112, y: 320, w: 390.4, h: 168 },
-    { x: 604.8, y: 320, w: 390.4, h: 168 },
-    { x: 1097.6, y: 320, w: 390.4, h: 168 },
-    { x: 356.8, y: 731.2, w: 390.4, h: 168 },
-    { x: 868.8, y: 731.2, w: 390.4, h: 168 },
-  ],
-  56: [
-    { x: 131.2, y: 640, w: 380.8, h: 304.6 },
-    { x: 609.6, y: 640, w: 380.8, h: 304.6 },
-    { x: 1088, y: 640, w: 380.8, h: 304.6 },
-  ],
-  57: [
-    { x: 131.2, y: 640, w: 380.8, h: 304.6 },
-    { x: 609.6, y: 640, w: 380.8, h: 304.6 },
-    { x: 1088, y: 640, w: 380.8, h: 304.6 },
-  ],
-  59: [
-    { x: 83.2, y: 664, w: 248, h: 208 },
-    { x: 378.7, y: 664, w: 248, h: 208 },
-    { x: 674.2, y: 664, w: 248, h: 208 },
-    { x: 969.6, y: 664, w: 248, h: 208 },
-    { x: 1265.1, y: 664, w: 248, h: 208 },
-  ],
-  62: [{ x: 378, y: 299.2, w: 844, h: 563.2 }],
-  63: [{ x: 332.5, y: 299.2, w: 934.9, h: 563.2 }],
-  64: [{ x: 378, y: 299.2, w: 844, h: 563.2 }],
-  65: [{ x: 332.5, y: 299.2, w: 934.9, h: 563.2 }],
-  66: [{ x: 332.5, y: 299.2, w: 934.9, h: 563.2 }],
-  68: [
-    { x: 350.5, y: 216, w: 124.7, h: 83.2 },
-    { x: 343.7, y: 360, w: 138.1, h: 83.2 },
-    { x: 350.5, y: 504, w: 124.7, h: 83.2 },
-    { x: 343.7, y: 648, w: 138.1, h: 83.2 },
-    { x: 343.7, y: 792, w: 138.1, h: 83.2 },
-  ],
-  76: [
-    { x: 115.2, y: 313.6, w: 361.6, h: 132.8 },
-    { x: 619.2, y: 313.6, w: 361.6, h: 132.8 },
-  ],
-  89: [
-    { x: 62.1, y: 70.8, w: 237.6, h: 118.8 },
-    { x: 421.2, y: 80.5, w: 237.6, h: 118.8 },
-    { x: 775.6, y: 38.8, w: 277.2, h: 185 },
-    { x: 1207.3, y: 70.8, w: 317.9, h: 212.1 },
-    { x: 26.4, y: 366.7, w: 277.1, h: 138.6 },
-    { x: 421.2, y: 374.3, w: 237.6, h: 133.3 },
-    { x: 737, y: 330.2, w: 332.1, h: 221.6 },
-    { x: 1248.1, y: 400, w: 310, h: 155 },
-    { x: 44.9, y: 620.1, w: 268.3, h: 161 },
-    { x: 416, y: 630.6, w: 321, h: 214.2 },
-    { x: 833.4, y: 660.7, w: 310, h: 206.8 },
-    { x: 1244.8, y: 684.1, w: 240, h: 160 },
-    { x: 43.3, y: 852.2, w: 260.2, h: 260.2 },
-    { x: 447.2, y: 919.5, w: 289.8, h: 217.3 },
-    { x: 838.3, y: 930.2, w: 312.2, h: 208.3 },
-    { x: 1265, y: 932.1, w: 260.2, h: 173.6 },
-  ],
-};
 
 const introData: Record<number, { title: string; subtitle: string; detail: string; action: string }> = {
   22: { title: "UHÁDNI SOUNDTRACK", subtitle: "PĚT HUDEBNÍCH UKÁZEK", detail: "Poznáte film nebo seriál podle hudby?", action: "PŘEHRÁT UKÁZKY" },
@@ -108,17 +23,17 @@ const introData: Record<number, { title: string; subtitle: string; detail: strin
   77: { title: "UHÁDNI 5 HLAVNÍCH MĚST", subtitle: "PĚT STÁTŮ · PĚT SEKUND", detail: "U každé země uveď její hlavní město.", action: "SPUSTIT VÝZVU" },
 };
 
-const countryRounds: Record<number, { heading: string; subject: string; flag?: string; symbol?: string; count: string }> = {
-  24: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 1", flag: "🇪🇪", count: "01 / 05" },
-  25: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 2", flag: "🇲🇹", count: "02 / 05" },
-  26: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 3", flag: "🇪🇸", count: "03 / 05" },
-  27: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 4", flag: "🇮🇷", count: "04 / 05" },
-  28: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 5", flag: "🇷🇴", count: "05 / 05" },
-  32: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "ŠPANĚLSKO", flag: "🇪🇸", count: "01 / 05" },
-  33: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "LOTYŠSKO", flag: "🇱🇻", count: "02 / 05" },
-  34: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KANADA", flag: "🇨🇦", count: "03 / 05" },
-  35: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "THAJSKO", flag: "🇹🇭", count: "04 / 05" },
-  36: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "VIETNAM", flag: "🇻🇳", count: "05 / 05" },
+const countryRounds: Record<number, { heading: string; subject: string; flagCode?: string; symbol?: string; count: string }> = {
+  24: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 1", flagCode: "EE", count: "01 / 05" },
+  25: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 2", flagCode: "MT", count: "02 / 05" },
+  26: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 3", flagCode: "ES", count: "03 / 05" },
+  27: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 4", flagCode: "IR", count: "04 / 05" },
+  28: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 5", flagCode: "RO", count: "05 / 05" },
+  32: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "ŠPANĚLSKO", flagCode: "ES", count: "01 / 05" },
+  33: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "LOTYŠSKO", flagCode: "LV", count: "02 / 05" },
+  34: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KANADA", flagCode: "CA", count: "03 / 05" },
+  35: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "THAJSKO", flagCode: "TH", count: "04 / 05" },
+  36: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "VIETNAM", flagCode: "VN", count: "05 / 05" },
   40: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 01", count: "01 / 05" },
   41: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 02", count: "02 / 05" },
   42: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 03", count: "03 / 05" },
@@ -129,21 +44,21 @@ const countryRounds: Record<number, { heading: string; subject: string; flag?: s
   50: { heading: "UHÁDNI 5 TICKERŮ", subject: "ZW", symbol: "ZW", count: "03 / 05" },
   51: { heading: "UHÁDNI 5 TICKERŮ", subject: "MDLZ", symbol: "MDLZ", count: "04 / 05" },
   52: { heading: "UHÁDNI 5 TICKERŮ", subject: "PRASÁTKO", symbol: "PRASÁTKO", count: "05 / 05" },
-  62: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 01", flag: "🇮🇹", count: "01 / 05" },
-  63: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 02", flag: "🇱🇮", count: "02 / 05" },
-  64: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 03", flag: "🇩🇿", count: "03 / 05" },
-  65: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 04", flag: "🇧🇬", count: "04 / 05" },
-  66: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 05", flag: "🇮🇪", count: "05 / 05" },
+  62: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 01", flagCode: "IT", count: "01 / 05" },
+  63: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 02", flagCode: "LI", count: "02 / 05" },
+  64: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 03", flagCode: "DZ", count: "03 / 05" },
+  65: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 04", flagCode: "BG", count: "04 / 05" },
+  66: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 05", flagCode: "IE", count: "05 / 05" },
   70: { heading: "UHÁDNI 5 TICKERŮ", subject: "KO", symbol: "KO", count: "01 / 05" },
   71: { heading: "UHÁDNI 5 TICKERŮ", subject: "AXP", symbol: "AXP", count: "02 / 05" },
   72: { heading: "UHÁDNI 5 TICKERŮ", subject: "DIS", symbol: "DIS", count: "03 / 05" },
   73: { heading: "UHÁDNI 5 TICKERŮ", subject: "NKE", symbol: "NKE", count: "04 / 05" },
   74: { heading: "UHÁDNI 5 TICKERŮ", subject: "PEP", symbol: "PEP", count: "05 / 05" },
-  78: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "FINSKO", flag: "🇫🇮", count: "01 / 05" },
-  79: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "SLOVINSKO", flag: "🇸🇮", count: "02 / 05" },
-  80: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KAZACHSTÁN", flag: "🇰🇿", count: "03 / 05" },
-  81: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "JIŽNÍ KOREA", flag: "🇰🇷", count: "04 / 05" },
-  82: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "NĚMECKO", flag: "🇩🇪", count: "05 / 05" },
+  78: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "FINSKO", flagCode: "FI", count: "01 / 05" },
+  79: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "SLOVINSKO", flagCode: "SI", count: "02 / 05" },
+  80: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KAZACHSTÁN", flagCode: "KZ", count: "03 / 05" },
+  81: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "JIŽNÍ KOREA", flagCode: "KR", count: "04 / 05" },
+  82: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "NĚMECKO", flagCode: "DE", count: "05 / 05" },
 };
 
 const cityRecap = [
@@ -182,24 +97,11 @@ const cityRecap84 = [
   ["🇩🇪", "NĚMECKO", "BERLÍN"],
 ];
 const countryGrid89 = [
-  ["KANADA", 0], ["V. BRITÁNIE", 1], ["LIBANON", 2], ["ANGOLA", 3],
-  ["MONGOLSKO", 4], ["IZRAEL", 5], ["KAMERUN", 6], ["SÚDÁN", 7],
-  ["KOSTARIKA", 8], ["JIŽNÍ KOREA", 9], ["PORTUGALSKO", 10], ["VIETNAM", 11],
-  ["VATIKÁN", 12], ["SAN MARINO", 13], ["URUGUAY", 14], ["ČESKO", 15],
+  ["KANADA", "CA"], ["V. BRITÁNIE", "GB"], ["LIBANON", "LB"], ["ANGOLA", "AO"],
+  ["MONGOLSKO", "MN"], ["IZRAEL", "IL"], ["KAMERUN", "CM"], ["SÚDÁN", "SD"],
+  ["KOSTARIKA", "CR"], ["JIŽNÍ KOREA", "KR"], ["PORTUGALSKO", "PT"], ["VIETNAM", "VN"],
+  ["VATIKÁN", "VA"], ["SAN MARINO", "SM"], ["URUGUAY", "UY"], ["ČESKO", "CZ"],
 ];
-
-function Crop({ slide, rect, className = "" }: { slide: Slide; rect: Rect; className?: string }) {
-  const style: CSSProperties = {
-    left: (rect.x / 1600 * 100) + "%",
-    top: (rect.y / 1200 * 100) + "%",
-    width: (rect.w / 1600 * 100) + "%",
-    height: (rect.h / 1200 * 100) + "%",
-    backgroundImage: "url(" + slide.image + ")",
-    backgroundSize: (1600 / rect.w * 100) + "% " + (1200 / rect.h * 100) + "%",
-    backgroundPosition: (rect.x / (1600 - rect.w) * 100) + "% " + (rect.y / (1200 - rect.h) * 100) + "%",
-  };
-  return <div className={"native-slide-crop " + className} style={style} aria-hidden="true" />;
-}
 
 function NavChip({ label, target, onNavigate }: { label: string; target: number; onNavigate?: (slideId: number) => void }) {
   return <button type="button" className="native-nav-chip" onClick={event => { event.stopPropagation(); onNavigate?.(target); }}>{label}</button>;
@@ -224,11 +126,11 @@ function Header({ eyebrow, title, subtitle }: { eyebrow: string; title: string; 
 }
 
 function AudioTiles({ slide, onAudioPlay, startIndex = 0 }: { slide: Slide; onAudioPlay?: (track: number) => void; startIndex?: number }) {
-  const rects = cropMap[slide.id] ?? [];
   return <div className={"native-audio-tiles count-" + slide.audio.length}>
     {slide.audio.map((clip, index) => (
       <button key={clip.file} type="button" className="native-audio-tile" onClick={event => { event.stopPropagation(); onAudioPlay?.(startIndex + index); }}>
-        {rects[index] ? <Crop slide={slide} rect={rects[index]} /> : <span className="native-audio-icon">▶</span>}
+        <span className="native-audio-wave" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+        <span className="native-audio-icon">▶</span>
         <span className="native-audio-label">{clip.label || "UKÁZKA " + (index + 1)}</span>
       </button>
     ))}
@@ -250,7 +152,9 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
       <div className="native-cover-glow" />
       <span className="native-eyebrow">DĚKUJEME NAŠIM PARTNERŮM</span>
       <h1>PROJEKT PODPOŘILI</h1>
-      <div className="native-sponsor-row">{(cropMap[1] ?? []).map((rect, i) => <Crop key={i} slide={slide} rect={rect} className="native-sponsor-logo" />)}</div>
+      <div className="native-sponsor-row native-sponsor-wordmarks">
+        <span>RENKEI</span><span>BRANDLIFT</span><span>SIRIS BROKER</span>
+      </div>
     </div>;
   }
 
@@ -315,9 +219,9 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
 
   if (countryRounds[id]) {
     const item = countryRounds[id];
-    const crop = cropMap[id]?.[0];
     const isOutline = id >= 40 && id <= 44;
     const isTicker = Boolean(item.symbol);
+    const outlineCode = ({ 40: "NO", 41: "CY", 42: "HU", 43: "FR", 44: "AR" } as Record<number, OutlineCountryCode>)[id];
     return <div className="native-slide native-timed-round">
       {nav}
       <div className="native-timed-heading">
@@ -326,10 +230,10 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
       </div>
       <div className="native-timed-card">
         <span className="native-timed-label">{isOutline ? "POZNEJ PODLE OBRYSU" : isTicker ? "BURZOVNÍ SYMBOL" : "POZNEJ PODLE VLAJKY"}</span>
-        {crop ? <Crop slide={slide} rect={crop} className="native-timed-crop" /> :
+        {isOutline && outlineCode ? <CountryOutline code={outlineCode} /> :
           isTicker ? <div className="native-ticker-symbol">{item.symbol}</div> :
-          isOutline ? <svg className="native-outline-art" viewBox="0 0 400 300" aria-hidden="true"><path d="M183 25 L229 46 250 78 232 103 263 125 243 154 270 186 235 207 224 246 189 260 160 238 133 246 118 216 87 198 102 168 79 142 106 116 97 82 133 68 146 40Z" /></svg> :
-          <div className="native-flag-hero">{item.flag ?? "🏳️"}</div>}
+          item.flagCode ? <FlagArtwork code={item.flagCode} className="native-flag-hero" /> :
+          <div className="native-flag-hero" role="img" aria-label="Vlajka není dostupná">?</div>}
         <div className="native-timed-subject">{item.subject}</div>
       </div>
       <div className="native-timed-footer"><span>POZOR – UKÁZKA SE ZA CHVÍLI VYMĚNÍ</span><span>{id >= 40 && id <= 44 ? "7 SEKUND" : "5 SEKUND"}</span></div>
@@ -368,7 +272,7 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
       {nav}
       <Header eyebrow="REKAPITULACE" title="Správná hlavní města" subtitle="Pět států a jejich hlavní města." />
       <div className="native-recap-grid">{items.map((item, i) => <article key={item[1]} className="native-recap-card">
-        {id === 38 && i === 0 && cropMap[38]?.[0] ? <Crop slide={slide} rect={cropMap[38][0]} className="native-recap-photo" /> : <span className="native-recap-flag">{item[0]}</span>}
+        <FlagArtwork code={({ "🇪🇸": "ES", "🇱🇻": "LV", "🇨🇦": "CA", "🇹🇭": "TH", "🇻🇳": "VN" } as Record<string, string>)[item[0]] ?? "ES"} className="native-recap-flag" title={item[1]} />
         <strong>{item[1]}</strong><span>{item[2]}</span>
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
@@ -392,7 +296,7 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
       {nav}
       <Header eyebrow="REKAPITULACE" title="Burzovní symboly" subtitle="Co jednotlivé značky představují." />
       <div className="native-ticker-grid">{items.map((item, i) => <article key={item[0]} className="native-ticker-card">
-        {cropMap[id]?.[i] && <Crop slide={slide} rect={cropMap[id][i]} className="native-ticker-logo" />}
+        <span className="native-ticker-logo">{item[0].slice(0, 4)}</span>
         <b>{item[0]}</b><strong>{item[1]}</strong><span>{item[2]}</span>
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
@@ -413,7 +317,13 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
     return <div className="native-slide native-film-recap">
       {nav}
       <Header eyebrow="REKAPITULACE" title="Filmové hlášky" subtitle="Přehled pěti ukázek." />
-      <div className="native-film-list">{[1, 2, 3, 4, 5].map(n => <div key={n}><span>{String(n).padStart(2, "0")}</span><strong>HLÁŠKA {n}</strong><small>NÁZEV FILMU DOPLNIT</small></div>)}</div>
+      <div className="native-film-list">{[
+        "Císařův pekař – Pekařův císař",
+        "Forrest Gump",
+        "Kurva, hoši, guten tag!",
+        "Marečku, podejte mi pero!",
+        "Sněženky a machři",
+      ].map((film, index) => <div key={film}><span>{String(index + 1).padStart(2, "0")}</span><strong>HLÁŠKA {index + 1}</strong><small>{film}</small></div>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;
   }
@@ -430,13 +340,12 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
   if (id === 89) {
     return <div className="native-slide native-country-grid-slide">
       <Header eyebrow="TŘETÍ KOLO · POZNEJ VLAJKU" title="Poznej stát podle vlajky" subtitle="Přiřaďte správný název ke každé vlajce." />
-      <div className="native-country-grid">{countryGrid89.map(([name, cropIndex], index) => {
-        const rect = cropMap[89]?.[Number(cropIndex)];
-        return <article key={name} className="native-country-card">
-          {rect && <Crop slide={slide} rect={rect} className="native-country-flag-crop" />}
+      <div className="native-country-grid">{countryGrid89.map(([name, code], index) => (
+        <article key={name} className="native-country-card">
+          <FlagArtwork code={code} className="native-country-flag" title={name} />
           {index < step && <strong>{name}</strong>}
-        </article>;
-      })}</div>
+        </article>
+      ))}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA PŘEKVAPENÍ" />
     </div>;
   }
