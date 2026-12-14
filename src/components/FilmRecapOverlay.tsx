@@ -1,32 +1,16 @@
 import { FILM_RECAP_TITLES } from "@/data/filmRecap";
 
-function wrapTitle(text: string, maxLength: number): string[] {
-  const words = text.split(/\s+/);
-  const lines: string[] = [];
-  let line = "";
+const PANEL_X = [51.2, 374.4, 697.6, 1020.8, 1344];
+const PANEL_WIDTH = 268.8;
+const MASK_Y = 674;
+const MASK_HEIGHT = 110;
+const PANEL_FILL = "#071A31";
 
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
-    if (line && next.length > maxLength) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = next;
-    }
-  }
-
-  if (line) lines.push(line);
-  return lines;
-}
-
-/** Visible recap titles for the five movie-quote clips, left to right. */
+/**
+ * Replaces only the unfinished film-name text in the five original panels.
+ * The panel borders, "HLÁŠKA 1–5" headings and festive background stay untouched.
+ */
 export function FilmRecapOverlay() {
-  const cardWidth = 276;
-  const cardGap = 18;
-  const cardX = (index: number) => 69 + index * (cardWidth + cardGap);
-  const cardY = 842;
-  const cardHeight = 282;
-
   return (
     <svg
       className="animated-slide-overlay"
@@ -36,55 +20,39 @@ export function FilmRecapOverlay() {
       aria-label={`Filmové hlášky: ${FILM_RECAP_TITLES.map((film) => film.title).join(", ")}`}
       style={{ pointerEvents: "none", zIndex: 3 }}
     >
-      <defs>
-        <linearGradient id="film-recap-card" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#102d4a" />
-          <stop offset="100%" stopColor="#071729" />
-        </linearGradient>
-      </defs>
       {FILM_RECAP_TITLES.map((film, index) => {
-        const x = cardX(index);
-        const lines = wrapTitle(film.title, 18);
-        const lineHeight = 34;
-        const firstLineY = cardY + 171 - ((lines.length - 1) * lineHeight) / 2;
+        const x = PANEL_X[index] ?? 0;
+        const centerX = x + PANEL_WIDTH / 2;
+        const lineHeight = 32;
+        const fontSize = film.lines.length === 3 ? 24 : film.lines.length === 2 ? 27 : 30;
+        const centerY = 731;
+        const firstBaseline = centerY - ((film.lines.length - 1) * lineHeight) / 2;
 
         return (
           <g key={film.number}>
+            {/* Exact fill color of the original dark-blue text panels; hides the old placeholder. */}
             <rect
-              x={x}
-              y={cardY}
-              width={cardWidth}
-              height={cardHeight}
-              rx="22"
-              fill="url(#film-recap-card)"
-              stroke="#d7b34b"
-              strokeWidth="3"
+              x={x + 10}
+              y={MASK_Y}
+              width={PANEL_WIDTH - 20}
+              height={MASK_HEIGHT}
+              rx="3"
+              fill={PANEL_FILL}
             />
-            <circle cx={x + cardWidth / 2} cy={cardY + 54} r="23" fill="#d7b34b" />
             <text
-              x={x + cardWidth / 2}
-              y={cardY + 62}
+              x={centerX}
+              y={firstBaseline}
               textAnchor="middle"
-              fill="#142238"
-              fontFamily="Arial, sans-serif"
-              fontSize="23"
+              fill="#FFFFFF"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize={fontSize}
               fontWeight="700"
+              letterSpacing="0.15"
             >
-              {film.number}
-            </text>
-            <text
-              x={x + cardWidth / 2}
-              y={firstLineY}
-              textAnchor="middle"
-              fill="#fff"
-              fontFamily="Arial, sans-serif"
-              fontSize="25"
-              fontWeight="700"
-            >
-              {lines.map((line, lineIndex) => (
+              {film.lines.map((line, lineIndex) => (
                 <tspan
                   key={lineIndex}
-                  x={x + cardWidth / 2}
+                  x={centerX}
                   dy={lineIndex === 0 ? 0 : lineHeight}
                 >
                   {line}
