@@ -301,7 +301,7 @@ export function AnimatedSlide({
 
           {config.kind === "countdown" && config.countdown && (() => {
             const value = config.countdown.from - Math.floor(elapsedOnSlide / 1000);
-            const geometry = getCountdownMaskGeometry(config.countdown.rect, slide.id);
+            const geometry = getCountdownMaskGeometry(config.countdown.rect);
             const baselineY = Math.min(1190, geometry.cy + geometry.fontSize * COUNTDOWN_TEXT_BASELINE_RATIO);
             return (
               <g>
