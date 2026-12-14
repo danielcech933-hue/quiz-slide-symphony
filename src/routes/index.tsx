@@ -119,6 +119,8 @@ function Presentation() {
       if (!isDisplayMessage(event.data)) return;
       const message = event.data;
       if (display && message.type === 'state') {
+        lastSeen.current = Date.now();
+        setConnected(true);
         go(message.slide);
         setBlack(message.black);
         setAnimationStep(message.step ?? 0);
@@ -134,8 +136,10 @@ function Presentation() {
     };
     if (display) bc.postMessage({ type: 'hello' } satisfies DisplayMessage);
     const interval = window.setInterval(() => {
-      if (display) bc.postMessage({ type: 'ping' } satisfies DisplayMessage);
-      else if (Date.now() - lastSeen.current > 5000) setConnected(false);
+      if (display) {
+        bc.postMessage({ type: 'ping' } satisfies DisplayMessage);
+        if (Date.now() - lastSeen.current > 5000) setConnected(false);
+      } else if (Date.now() - lastSeen.current > 5000) setConnected(false);
     }, 1500);
     return () => { if (display) bc.postMessage({ type: 'bye' } satisfies DisplayMessage); window.clearInterval(interval); bc.close(); channel.current = null; };
   }, [session, display, go]);
@@ -308,6 +312,7 @@ function Presentation() {
 
   if (display) return <main className="audience">
     {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} priority />}
+    {started && !connected && <div className="audience-connection-warning" role="status"><Monitor size={22}/><strong>Promítací okno ztratilo spojení</strong><span>Zkontrolujte, že moderátorský panel stále běží.</span></div>}
     {!started && <div className="audience-setup"><div><Monitor size={32}/><h1>Obrazovka pro diváky</h1><p>Přetáhněte toto okno na projektor nebo druhou obrazovku.<br/>Potom spusťte promítání. Ovládání zůstává na notebooku.</p><button className="primary-button" onClick={() => { setStarted(true); void fullscreen(); }}><Maximize size={18}/> Spustit promítání</button><p className="small-note">Zvuk přehrává moderátorský notebook. Připojte jeho zvuk k reproduktorům.</p></div></div>}
   </main>;
 
