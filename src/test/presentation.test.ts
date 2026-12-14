@@ -1,6 +1,24 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { getQuestionPrompt } from '@/components/QuestionArtwork';
 import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, COUNTDOWN_STANDARD_OFFSET_Y, COUNTDOWN_TEXT_BASELINE_RATIO, COUNTDOWN_24_MASK_RADIUS_Y, COUNTDOWN_FRAME_BOTTOM_PATH, COUNTDOWN_FRAME_CLIP_RECT, COUNTDOWN_FRAME_MASK_RECT, COUNTDOWN_FRAME_SLIDE_IDS, getCountdownMaskGeometry } from '@/data/animationManifest';
 import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
+describe('Question prompt separation', () => {
+  it('removes all answer choices from question titles without changing the prompt', () => {
+    expect(getQuestionPrompt('V jakém státě bylo založeno divadlo MCHAT? A) Bělorusko B) Ukrajina C) Rusko D) Lotyšsko'))
+      .toBe('V jakém státě bylo založeno divadlo MCHAT?');
+    expect(getQuestionPrompt('Jaký je úřední jazyk Guatemaly? A) Gruzínsky B) Estonsky C) Katalánsky D) Španělsky'))
+      .toBe('Jaký je úřední jazyk Guatemaly?');
+    expect(getQuestionPrompt('V jaké kapele hrál zpěvák Robie Williams? A) Take That B) Backstreet Boys C) U2 D) Nickelback'))
+      .toBe('V jaké kapele hrál zpěvák Robie Williams?');
+    expect(getQuestionPrompt('Jakým znakem musí v Excelu začínat běžný vzorec? B) Znakem procenta A) Mřížkou C) Hvězdičkou D) Rovná se'))
+      .toBe('Jakým znakem musí v Excelu začínat běžný vzorec?');
+  });
+
+  it('leaves a plain question unchanged when there are no inline answer choices', () => {
+    expect(getQuestionPrompt('Kolik je 2 + 2?')).toBe('Kolik je 2 + 2?');
+  });
+});
+
 describe('Presentation rules', () => {
   it('does not navigate before the first slide', () => { expect(clampSlide(0,92)).toBe(1); });
   it('does not navigate beyond the 92 original slides', () => { expect(clampSlide(93,92)).toBe(92); });
