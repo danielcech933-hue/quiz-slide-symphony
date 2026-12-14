@@ -4,8 +4,6 @@ import type { Slide } from "@/data/deck";
 import { wrapCategory } from "@/lib/category-text";
 import { QuestionArtwork } from "@/components/QuestionArtwork";
 import { NativeSlideArtwork } from "@/components/NativeSlideArtwork";
-import { FilmRecapOverlay } from "@/components/FilmRecapOverlay";
-import { FILM_RECAP_SLIDE_ID } from "@/data/filmRecap";
 import { animationManifest, COUNTDOWN_MASK_COLOR, COUNTDOWN_TEXT_COLOR, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
 
 const BACKGROUND_IMAGE = "/animations/christmas-background.webp";
@@ -170,7 +168,6 @@ export function AnimatedSlide({
     >
       <NativeSlideArtwork slide={slide} step={step} onNavigate={onNavigate} onAudioPlay={onAudioPlay} />
       <QuestionArtwork slide={slide} showAnswers={false} />
-      {slide.id === FILM_RECAP_SLIDE_ID && <FilmRecapOverlay />}
 
       {config?.kind && (
         <svg
