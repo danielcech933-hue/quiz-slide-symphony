@@ -4,6 +4,7 @@ import type { Slide } from "@/data/deck";
 type Rect = { x: number; y: number; w: number; h: number };
 type NativeSlideArtworkProps = {
   slide: Slide;
+  step?: number;
   onNavigate?: (slideId: number) => void;
   onAudioPlay?: (track: number) => void;
 };
@@ -79,23 +80,23 @@ const cropMap: Record<number, Rect[]> = {
     { x: 421.2, y: 80.5, w: 237.6, h: 118.8 },
     { x: 775.6, y: 38.8, w: 277.2, h: 185 },
     { x: 1207.3, y: 70.8, w: 317.9, h: 212.1 },
-    { x: 43.3, y: 852.2, w: 260.2, h: 260.2 },
-    { x: 1244.8, y: 684.1, w: 240, h: 160 },
+    { x: 26.4, y: 366.7, w: 277.1, h: 138.6 },
+    { x: 421.2, y: 374.3, w: 237.6, h: 133.3 },
     { x: 737, y: 330.2, w: 332.1, h: 221.6 },
     { x: 1248.1, y: 400, w: 310, h: 155 },
     { x: 44.9, y: 620.1, w: 268.3, h: 161 },
-    { x: 447.2, y: 919.5, w: 289.8, h: 217.3 },
-    { x: 833.4, y: 660.7, w: 310, h: 206.8 },
-    { x: 838.3, y: 930.2, w: 312.2, h: 208.3 },
-    { x: 26.4, y: 366.7, w: 277.1, h: 138.6 },
     { x: 416, y: 630.6, w: 321, h: 214.2 },
+    { x: 833.4, y: 660.7, w: 310, h: 206.8 },
     { x: 1244.8, y: 684.1, w: 240, h: 160 },
+    { x: 43.3, y: 852.2, w: 260.2, h: 260.2 },
+    { x: 447.2, y: 919.5, w: 289.8, h: 217.3 },
+    { x: 838.3, y: 930.2, w: 312.2, h: 208.3 },
     { x: 1265, y: 932.1, w: 260.2, h: 173.6 },
   ],
 };
 
 const flags: Record<string, string> = {
-  "ŠPANĚLSKO": "🇪🇸", "ŠPANĚLSKO": "🇪🇸", "LOTYŠSKO": "🇱🇻", "KANADA": "🇨🇦",
+  "ŠPANĚLSKO": "🇪🇸", "LOTYŠSKO": "🇱🇻", "KANADA": "🇨🇦",
   "THAJSKO": "🇹🇭", "VIETNAM": "🇻🇳", "FINSKO": "🇫🇮", "SLOVINSKO": "🇸🇮",
   "KAZACHSTÁN": "🇰🇿", "JIŽNÍ KOREA": "🇰🇷", "NĚMECKO": "🇩🇪",
   "ESTONSKO": "🇪🇪", "MALTA": "🇲🇹", "ÍRÁN": "🇮🇷", "RUMUNSKO": "🇷🇴",
@@ -244,7 +245,7 @@ function AudioTiles({ slide, onAudioPlay, startIndex = 0 }: { slide: Slide; onAu
   </div>;
 }
 
-export function NativeSlideArtwork({ slide, onNavigate, onAudioPlay }: NativeSlideArtworkProps) {
+export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }: NativeSlideArtworkProps) {
   const id = slide.id;
   const navTo = (pattern: RegExp) => slide.links.find(link => pattern.test(link.label))?.slide;
   const ftd = navTo(/FTD/i);
@@ -439,11 +440,11 @@ export function NativeSlideArtwork({ slide, onNavigate, onAudioPlay }: NativeSli
   if (id === 89) {
     return <div className="native-slide native-country-grid-slide">
       <Header eyebrow="TŘETÍ KOLO · POZNEJ VLAJKU" title="Poznej stát podle vlajky" subtitle="Přiřaďte správný název ke každé vlajce." />
-      <div className="native-country-grid">{countryGrid89.map(([name, cropIndex]) => {
+      <div className="native-country-grid">{countryGrid89.map(([name, cropIndex], index) => {
         const rect = cropMap[89]?.[Number(cropIndex)];
         return <article key={name} className="native-country-card">
           {rect && <Crop slide={slide} rect={rect} className="native-country-flag-crop" />}
-          <strong>{name}</strong>
+          {index < step && <strong>{name}</strong>}
         </article>;
       })}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA PŘEKVAPENÍ" />
@@ -453,16 +454,14 @@ export function NativeSlideArtwork({ slide, onNavigate, onAudioPlay }: NativeSli
   if (id === 90) {
     return <div className="native-slide native-soundtrack">
       <div className="native-soundtrack-disc">♫</div>
-      <Header eyebrow="TŘETÍ KOLO · HUDEBNÍ VÝZVA" title="Soundtrack" subtitle="Poznejte film nebo seriál podle hudby." />
+      <Header eyebrow="TŘETÍ KOLO · HUDEBNÍ VÝZVA" title="HUDEBNÍ VÝZVA" subtitle="Poznejte film nebo seriál podle hudby." />
       <div className="native-soundtrack-actions">{slide.links.map(link => <NavChip key={link.slide} label={link.label.replace(/→/g, "").trim()} target={link.slide} onNavigate={onNavigate} />)}</div>
     </div>;
   }
 
   if (id === 91) {
     return <div className="native-slide native-word-timer">
-      <Header eyebrow="TŘETÍ KOLO · SLOVNÍ VÝZVA" title="Slovo" subtitle="Vyberte časový limit a začněte." />
-      <div className="native-word-instructions">60 s <span>30 s</span><span>15 s</span><span>5 s</span><span>3 s</span><span>2 s</span><span>1 s</span></div>
-      <div className="native-word-center">SLOVO</div>
+      <Header eyebrow="TŘETÍ KOLO · SLOVNÍ VÝZVA" title="Připravte se" subtitle="Spusťte odpočet a udržte tempo." />
     </div>;
   }
 
