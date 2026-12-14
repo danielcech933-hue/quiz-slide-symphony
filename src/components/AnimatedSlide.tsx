@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { MouseEvent, KeyboardEvent } from "react";
 import type { Slide } from "@/data/deck";
+import { QuestionArtwork } from "@/components/QuestionArtwork";
 import { animationManifest, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
 
 const BACKGROUND_IMAGE = "/animations/christmas-background.webp";
@@ -30,6 +31,21 @@ function wrapCategory(text: string): string[] {
   for (const word of words) {
     const next = line ? `${line} ${word}` : word;
     if (next.length > 16 && line) {
+      lines.push(line);
+      line = word;
+    } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function wrapAnswer(text: string, maxLength: number): string[] {
+  const words = text.split(/\s+/);
+  const lines: string[] = [];
+  let line = "";
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && next.length > maxLength) {
       lines.push(line);
       line = word;
     } else line = next;
@@ -109,6 +125,7 @@ export function AnimatedSlide({
         fetchPriority={priority ? "high" : "auto"}
         draggable={false}
       />
+      <QuestionArtwork slide={slide} showAnswers={false} />
 
       {config?.kind && (
         <svg
@@ -192,6 +209,11 @@ export function AnimatedSlide({
             const [x, y, width, height] = item.rect;
             const letterPart = `${letter})`;
             const rest = label.trimStart().slice(letterPart.length).trim();
+            const fontSize = slide.id === 14 ? 22 : slide.id === 19 ? 23 : 30;
+            const maxLength = slide.id === 14 ? 96 : slide.id === 19 ? 78 : 88;
+            const lines = wrapAnswer(rest, maxLength);
+            const lineHeight = fontSize * 1.17;
+            const firstLineY = y + height / 2 - ((lines.length - 1) * lineHeight) / 2 + fontSize * 0.34;
             return (
               <g
                 key={letter}
@@ -214,9 +236,12 @@ export function AnimatedSlide({
               >
                 <rect x={x} y={y + 3} width={width} height={height} rx="12" fill="#182b51" opacity=".35" />
                 <rect x={x} y={y} width={width} height={height} rx="12" fill={`url(#answer-${slide.id})`} stroke="#f4f6ff" strokeWidth="2" />
-                <text x={x + 20} y={y + height / 2 + 11} fill="#090909" fontFamily="Arial, sans-serif" fontSize="33">
+                <text x={x + 20} y={firstLineY} fill="#090909" fontFamily="Arial, sans-serif" fontSize={fontSize}>
                   <tspan fontWeight="700">{letterPart}</tspan>
-                  <tspan dx="8" fontWeight="400">{rest}</tspan>
+                  <tspan dx="8" fontWeight="400">{lines[0] ?? ""}</tspan>
+                  {lines.slice(1).map((line, lineIndex) => (
+                    <tspan key={lineIndex} x={x + 20} dy={lineHeight} fontWeight="400">{line}</tspan>
+                  ))}
                 </text>
               </g>
             );

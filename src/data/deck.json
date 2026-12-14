@@ -197,7 +197,7 @@
   },
   {
     "id": 8,
-    "title": "Název fotbalového klubu Arsenal: A) City   B) Albion C) FC  D) United",
+    "title": "Která země vyhrála první mistrovství světa ve fotbale v roce 1930?",
     "audio": [
       {
         "file": "media4.wav",
@@ -206,19 +206,19 @@
     ],
     "links": [
       {
-        "label": "A) City",
+        "label": "A) Argentina",
         "slide": 10
       },
       {
-        "label": "B) Albion",
+        "label": "B) Brazílie",
         "slide": 10
       },
       {
-        "label": "C) FC",
+        "label": "C) Uruguay",
         "slide": 9
       },
       {
-        "label": "D) United",
+        "label": "D) Itálie",
         "slide": 10
       }
     ],
@@ -271,7 +271,7 @@
   },
   {
     "id": 11,
-    "title": "Isaac Newton trpěl velmi zvláštní fobií, co to bylo? A)  Karnofobie  – z masa   B)  Makrofobie  – z dlouhého čekání  C) ",
+    "title": "Proč se kovová lžíce zdá chladnější než dřevěná, když mají obě stejnou teplotu?",
     "audio": [
       {
         "file": "media4.wav",
@@ -280,20 +280,20 @@
     ],
     "links": [
       {
-        "label": "A)  Karnofobie  – z masa",
+        "label": "A) Kov má nižší teplotu.",
         "slide": 10
       },
       {
-        "label": "B)  Makrofobie  – z dlouhého čekání",
-        "slide": 10
-      },
-      {
-        "label": "C)   Peladofobie  – od plešatých lidí",
-        "slide": 10
-      },
-      {
-        "label": "D)  Helifobie  – ze slunečního světla",
+        "label": "B) Kov odvádí teplo z ruky rychleji.",
         "slide": 9
+      },
+      {
+        "label": "C) Dřevo vytváří teplo.",
+        "slide": 10
+      },
+      {
+        "label": "D) Kov je těžší.",
+        "slide": 10
       }
     ],
     "notes": "",
@@ -364,7 +364,7 @@
   },
   {
     "id": 14,
-    "title": "Co znamená zkratka IPO na akciovém trhu? B)  Převod peněz mezi účty A)  Průměrná cena obchodovaného titulu C)  První veř",
+    "title": "Co na burze přesně označuje pojem „Short Squeeze“?",
     "audio": [
       {
         "file": "media4.wav",
@@ -373,19 +373,19 @@
     ],
     "links": [
       {
-        "label": "B)  Převod peněz mezi účty",
+        "label": "A) Prudký propad ceny akcie způsobený tím, že spekulanti na pokles hromadně otevírají nové krátké pozice pod psychologickou hranicí podpory.",
         "slide": 10
       },
       {
-        "label": "A)  Průměrná cena obchodovaného titulu",
-        "slide": 10
-      },
-      {
-        "label": "C)  První veřejná nabídka akcií",
+        "label": "B) Rychlý růst ceny akcie, který donutí investory spekulující na pokles (shortaře) uzavírat své ztrátové pozice zpětným nákupem akcií, což cenu žene ještě strměji nahoru.",
         "slide": 9
       },
       {
-        "label": "D)  Povinný investiční účet",
+        "label": "C) Nucený odkup akcií minoritních akcionářů většinovým vlastníkem (tzv. vytěsnění) za cenu výrazně nižší, než je aktuální tržní kurz na burze.",
+        "slide": 10
+      },
+      {
+        "label": "D) Zákaz otevírání krátkých pozic vyhlášený burzovním regulátorem v době extrémní paniky a vysoké volatility na trhu.",
         "slide": 10
       }
     ],
@@ -394,7 +394,7 @@
   },
   {
     "id": 15,
-    "title": "Která instituce v Česku vydává české bankovky a mince? B)  Česká národní banka A)  Ministerstvo financí ČR C)  Česká spo",
+    "title": "Která banka působící na českém trhu je nejstarší a její kořeny sahají až do roku 1825?",
     "audio": [
       {
         "file": "media4.wav",
@@ -403,19 +403,19 @@
     ],
     "links": [
       {
-        "label": "B)  Česká národní banka",
+        "label": "A) Komerční banka",
+        "slide": 10
+      },
+      {
+        "label": "B) ČSOB",
+        "slide": 10
+      },
+      {
+        "label": "C) Česká spořitelna",
         "slide": 9
       },
       {
-        "label": "A)  Ministerstvo financí ČR",
-        "slide": 10
-      },
-      {
-        "label": "C)  Česká spořitelna",
-        "slide": 10
-      },
-      {
-        "label": "D)  Finanční úřad",
+        "label": "D) UniCredit Bank",
         "slide": 10
       }
     ],
@@ -454,7 +454,7 @@
   },
   {
     "id": 17,
-    "title": "Který dokument zakládá pracovní poměr (běžně označovaný jako HPP)? B)  Faktura A)  Pracovní smlouva C)  Dohoda o provede",
+    "title": "Které 3 údaje jsou podle zákoníku práce povinnými náležitostmi pracovní smlouvy, bez kterých smlouva nevznikne?",
     "audio": [
       {
         "file": "media4.wav",
@@ -463,19 +463,19 @@
     ],
     "links": [
       {
-        "label": "B)  Faktura",
+        "label": "A) Druh práce, výše mzdy a pracovní doba",
         "slide": 10
       },
       {
-        "label": "A)  Pracovní smlouva",
+        "label": "B) Druh práce, místo výkonu práce a den nástupu do práce",
         "slide": 9
       },
       {
-        "label": "C)  Dohoda o provedení práce",
+        "label": "C) Název pozice, délka zkušební doby a výše mzdy",
         "slide": 10
       },
       {
-        "label": "D)  Objednávka služeb",
+        "label": "D) Popis pracovní náplně, místo výkonu práce a délka dovolené",
         "slide": 10
       }
     ],
@@ -484,7 +484,7 @@
   },
   {
     "id": 18,
-    "title": "Která příloha se tradičně podává ke svíčkové na smetaně? B)  Houskový knedlík A)  Bramborové placky C)  Těstoviny D)  Rý",
+    "title": "Co přesně je „cmunda po kaplicku“?",
     "audio": [
       {
         "file": "media4.wav",
@@ -493,19 +493,19 @@
     ],
     "links": [
       {
-        "label": "B)  Houskový knedlík",
+        "label": "A) Kynutý koláč s povidly a mákem",
+        "slide": 10
+      },
+      {
+        "label": "B) Bramborák plněný uzeným masem a kysaným zelím",
         "slide": 9
       },
       {
-        "label": "A)  Bramborové placky",
+        "label": "C) Sladká kaše z krupice a perník",
         "slide": 10
       },
       {
-        "label": "C)  Těstoviny",
-        "slide": 10
-      },
-      {
-        "label": "D)  Rýže",
+        "label": "D) Pečená kachna s červeným zelím",
         "slide": 10
       }
     ],
@@ -514,7 +514,7 @@
   },
   {
     "id": 19,
-    "title": "Z jakého ovoce se tradičně vyrábí pravá slivovice? B)  Z hrušek A)  Z jablek C)  Ze švestek D)  Z meruněk",
+    "title": "Co v pivovarnictví přesně vyjadřuje označení „12° pivo“ (dvanáctka)?",
     "audio": [
       {
         "file": "media4.wav",
@@ -523,19 +523,19 @@
     ],
     "links": [
       {
-        "label": "B)  Z hrušek",
+        "label": "A) Procento alkoholu v pivu (12 % alkoholu)",
         "slide": 10
       },
       {
-        "label": "A)  Z jablek",
+        "label": "B) Teplotu, při které se pivo musí čepovat (12 °C)",
         "slide": 10
       },
       {
-        "label": "C)  Ze švestek",
+        "label": "C) Stupňovitost – tedy 12 % zkvasitelných extraktů (cukrů) v mladině před zahájením kvašení",
         "slide": 9
       },
       {
-        "label": "D)  Z meruněk",
+        "label": "D) Délku zrání piva v ležáckém tanku v týdnech",
         "slide": 10
       }
     ],
