@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, COUNTDOWN_STANDARD_OFFSET_Y, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry } from '@/data/animationManifest';
+import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, COUNTDOWN_STANDARD_OFFSET_Y, COUNTDOWN_TEXT_BASELINE_RATIO, COUNTDOWN_24_MASK_RADIUS_Y, COUNTDOWN_FRAME_BOTTOM_PATH, COUNTDOWN_FRAME_CLIP_RECT, COUNTDOWN_FRAME_MASK_RECT, COUNTDOWN_FRAME_SLIDE_IDS, getCountdownMaskGeometry } from '@/data/animationManifest';
 import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
 describe('Presentation rules', () => {
   it('does not navigate before the first slide', () => { expect(clampSlide(0,92)).toBe(1); });
@@ -160,5 +160,22 @@ describe('Readable countdown overlays', () => {
     expect(geometry.cy).toBeLessThan(source[1] + source[3] / 2);
     expect(geometry.cy + geometry.ry).toBeLessThan(1200);
     expect(geometry.fontSize).toBeGreaterThanOrEqual(100);
+  });
+  
+  it('extends only the 24–28 cleanup mask to cover the old underline under the number', () => {
+    const source: [number, number, number, number] = [560, 920, 480, 144];
+    const normal = getCountdownMaskGeometry(source, 23);
+    const early = getCountdownMaskGeometry(source, 24);
+    expect(early.ry).toBe(COUNTDOWN_24_MASK_RADIUS_Y);
+    expect(early.ry).toBeGreaterThan(normal.ry);
+    expect(early.cx).toBeCloseTo(normal.cx);
+    expect(early.cy).toBeCloseTo(normal.cy);
+  });
+
+  it('shortens the gold panel only on slides 32–36 and puts its new lower edge above the number', () => {
+    expect([...COUNTDOWN_FRAME_SLIDE_IDS]).toEqual([32, 33, 34, 35, 36]);
+    expect(COUNTDOWN_FRAME_CLIP_RECT[1] + COUNTDOWN_FRAME_MASK_RECT[3]).toBeGreaterThan(1080);
+    expect(COUNTDOWN_FRAME_BOTTOM_PATH).toContain('1000');
+    expect(COUNTDOWN_FRAME_BOTTOM_PATH).toContain('830');
   });
 });
