@@ -1,7 +1,7 @@
 import { FILM_RECAP_TITLES } from "@/data/filmRecap";
 
 function wrapTitle(text: string, maxLength: number): string[] {
-  const words = text.split(/\\s+/);
+  const words = text.split(/\s+/);
   const lines: string[] = [];
   let line = "";
 
