@@ -51,21 +51,37 @@ const categories: AnimationRect[] = [
   [1201.6, 804.8, 358.4, 307.2],
 ];
 export const COUNTDOWN_FONT_SIZE = 104;
+export const COUNTDOWN_COMPACT_FONT_SIZE = 92;
+export const COUNTDOWN_COMPACT_OFFSET_Y = 40;
 export const COUNTDOWN_MASK_COLOR = "#020f1f";
 export const COUNTDOWN_TEXT_COLOR = "#f3d54b";
-export const COUNTDOWN_MASK_WIDTH = 220;
-export const COUNTDOWN_MASK_HEIGHT = 130;
+export const COUNTDOWN_COMPACT_RADIUS_X = 92;
+export const COUNTDOWN_COMPACT_RADIUS_Y = 50;
+export const COUNTDOWN_STANDARD_RADIUS_X = 118;
+export const COUNTDOWN_STANDARD_RADIUS_Y = 72;
 
-/** Centers a generously sized clean patch over the old embedded PowerPoint countdown. */
-export function getCountdownMaskRect(rect: AnimationRect): AnimationRect {
-  const centerX = rect[0] + rect[2] / 2;
-  const centerY = rect[1] + rect[3] / 2;
-  return [
-    centerX - COUNTDOWN_MASK_WIDTH / 2,
-    centerY - COUNTDOWN_MASK_HEIGHT / 2,
-    COUNTDOWN_MASK_WIDTH,
-    COUNTDOWN_MASK_HEIGHT,
-  ];
+export type CountdownMaskGeometry = {
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+  fontSize: number;
+};
+
+/**
+ * Positions a soft oval mask over the baked-in PowerPoint digit.
+ * Compact flag slides get a downward offset so neither the mask nor the
+ * custom numeral cuts across the gold frame beneath the flag.
+ */
+export function getCountdownMaskGeometry(rect: AnimationRect): CountdownMaskGeometry {
+  const compact = rect[2] < 100;
+  return {
+    cx: rect[0] + rect[2] / 2,
+    cy: rect[1] + rect[3] / 2 + (compact ? COUNTDOWN_COMPACT_OFFSET_Y : 0),
+    rx: compact ? COUNTDOWN_COMPACT_RADIUS_X : COUNTDOWN_STANDARD_RADIUS_X,
+    ry: compact ? COUNTDOWN_COMPACT_RADIUS_Y : COUNTDOWN_STANDARD_RADIUS_Y,
+    fontSize: compact ? COUNTDOWN_COMPACT_FONT_SIZE : COUNTDOWN_FONT_SIZE,
+  };
 }
 
 const countdown5A: AnimationRect = [560, 920, 480, 144];
