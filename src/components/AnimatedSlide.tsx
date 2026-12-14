@@ -26,7 +26,7 @@ function answerLink(slide: Slide, letter: string) {
 
 function wrapCategory(text: string): string[] {
   if (text.length <= 16) return [text];
-  const words = text.split(/\\s+/);
+  const words = text.split(/\s+/);
   const lines: string[] = [];
   let line = "";
   for (const word of words) {
