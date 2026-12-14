@@ -12,8 +12,22 @@ export function parseUsedCategories(value: string | undefined): number[] {
   return [...new Set(value.split(',').map(part => Number(part.trim())).filter(id => Number.isSafeInteger(id) && id > 0))];
 }
 
+export const WHEEL_SEGMENT_VALUES = [10, 15, 20, 10, 15, 20] as const;
+const WHEEL_SEGMENT_CENTERS_DEG = [-60, 0, 60, 120, 180, 240] as const;
+
+export function createWheelSpin(currentRotation: number, random: () => number = Math.random): { rotation: number; result: (typeof WHEEL_SEGMENT_VALUES)[number] } {
+  const safeRandom = (value: number) => Number.isFinite(value) ? Math.min(0.999999999, Math.max(0, value)) : 0;
+  const segmentIndex = Math.floor(safeRandom(random()) * WHEEL_SEGMENT_VALUES.length);
+  const targetAngle = ((270 - WHEEL_SEGMENT_CENTERS_DEG[segmentIndex]) % 360 + 360) % 360;
+  const safeRotation = Number.isFinite(currentRotation) ? Math.max(0, currentRotation) : 0;
+  const currentAngle = ((safeRotation % 360) + 360) % 360;
+  const alignment = (targetAngle - currentAngle + 360) % 360;
+  const extraTurns = 5 + Math.floor(safeRandom(random()) * 3);
+  return { rotation: safeRotation + alignment + extraTurns * 360, result: WHEEL_SEGMENT_VALUES[segmentIndex] };
+}
+
 export type DisplayMessage =
-  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null; usedCategories?: number[] }
+  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null; usedCategories?: number[]; wheelRotation?: number; wheelResult?: number; wheelSpinStartedAt?: number }
   | { type: 'hello' }
   | { type: 'ping' }
   | { type: 'bye' };
@@ -26,6 +40,9 @@ export function isDisplayMessage(value: unknown): value is DisplayMessage {
   if ('revealStartedAt' in value && value.revealStartedAt !== undefined && value.revealStartedAt !== null && (typeof value.revealStartedAt !== 'number' || !Number.isFinite(value.revealStartedAt) || value.revealStartedAt < 0)) return false;
   if ('timerStartedAt' in value && value.timerStartedAt !== undefined && value.timerStartedAt !== null && (typeof value.timerStartedAt !== 'number' || !Number.isFinite(value.timerStartedAt) || value.timerStartedAt < 0)) return false;
   if ('usedCategories' in value && value.usedCategories !== undefined && (!Array.isArray(value.usedCategories) || value.usedCategories.some(id => typeof id !== 'number' || !Number.isSafeInteger(id) || id < 1))) return false;
+  if ('wheelRotation' in value && value.wheelRotation !== undefined && (typeof value.wheelRotation !== 'number' || !Number.isFinite(value.wheelRotation) || value.wheelRotation < 0)) return false;
+  if ('wheelResult' in value && value.wheelResult !== undefined && ![0, 10, 15, 20].includes(value.wheelResult as number)) return false;
+  if ('wheelSpinStartedAt' in value && value.wheelSpinStartedAt !== undefined && (typeof value.wheelSpinStartedAt !== 'number' || !Number.isFinite(value.wheelSpinStartedAt) || value.wheelSpinStartedAt < 0)) return false;
   return true;
 }
 

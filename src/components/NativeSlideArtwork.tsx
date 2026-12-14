@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { Slide } from "@/data/deck";
 import { CountryOutline, FlagArtwork, type OutlineCountryCode } from "@/components/FlagArtwork";
 
@@ -8,6 +9,10 @@ type NativeSlideArtworkProps = {
   onNavigate?: (slideId: number) => void;
   onResetCategories?: () => void;
   onAudioPlay?: (track: number) => void;
+  wheelRotation?: number;
+  wheelResult?: number;
+  wheelSpinStartedAt?: number;
+  onWheelSpin?: () => void;
 };
 
 const BACKGROUND = "/animations/christmas-background.webp";
@@ -24,6 +29,83 @@ const introData: Record<number, { title: string; subtitle: string; detail: strin
   69: { title: "UHÁDNI 5 TICKERŮ", subtitle: "BURZOVNÍ KOLO", detail: "Poznej pět burzovních symbolů.", action: "SPUSTIT VÝZVU" },
   77: { title: "UHÁDNI 5 HLAVNÍCH MĚST", subtitle: "PĚT STÁTŮ · PĚT SEKUND", detail: "U každé země uveď její hlavní město.", action: "SPUSTIT VÝZVU" },
 };
+
+const WHEEL_SEGMENTS = [10, 15, 20, 10, 15, 20] as const;
+const WHEEL_SEGMENT_CENTERS = [-60, 0, 60, 120, 180, 240] as const;
+const WHEEL_SPIN_DURATION_MS = 5400;
+
+function WheelOfFortune({
+  rotation,
+  result,
+  spinStartedAt,
+  onSpin,
+  onBack,
+}: {
+  rotation: number;
+  result: number;
+  spinStartedAt: number;
+  onSpin?: () => void;
+  onBack?: () => void;
+}) {
+  const [clock, setClock] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (!spinStartedAt) return;
+    const remaining = Math.max(0, spinStartedAt + WHEEL_SPIN_DURATION_MS - Date.now());
+    const timeout = window.setTimeout(() => setClock(Date.now()), remaining);
+    return () => window.clearTimeout(timeout);
+  }, [spinStartedAt]);
+
+  const spinning = spinStartedAt > 0 && clock < spinStartedAt + WHEEL_SPIN_DURATION_MS;
+  const point = (angle: number, radius: number) => {
+    const radians = (angle * Math.PI) / 180;
+    return { x: 300 + Math.cos(radians) * radius, y: 300 + Math.sin(radians) * radius };
+  };
+
+  return <div className="native-wheel-layout">
+    <div className="native-wheel-stage">
+      <div className="native-wheel-pointer" aria-hidden="true" />
+      <div className="native-wheel-rotor" style={{ transform: `rotate(${rotation}deg)` }}>
+        <svg className="native-wheel-svg" viewBox="0 0 600 600" role="img" aria-label="Kolo štěstí se šesti výsečemi: 10, 15 a 20 sekund, každá hodnota dvakrát.">
+          {WHEEL_SEGMENTS.map((seconds, index) => {
+            const start = -90 + index * 60;
+            const end = start + 60;
+            const startPoint = point(start, 278);
+            const endPoint = point(end, 278);
+            const center = WHEEL_SEGMENT_CENTERS[index];
+            const labelPoint = point(center, 184);
+            let labelRotation = center + 90;
+            if (labelRotation > 90 && labelRotation < 270) labelRotation -= 180;
+            return <g key={index}>
+              <path d={`M 300 300 L ${startPoint.x} ${startPoint.y} A 278 278 0 0 1 ${endPoint.x} ${endPoint.y} Z`} fill={index % 2 === 0 ? "#f5b915" : "#fff0b0"} stroke="#f6c844" strokeWidth="3" />
+              <g transform={`translate(${labelPoint.x} ${labelPoint.y}) rotate(${labelRotation})`}>
+                <rect x="-65" y="-35" width="130" height="70" rx="15" fill="#071b33" stroke={index % 2 === 0 ? "#f9cf57" : "#f9e9ad"} strokeWidth="3.5" />
+                <text x="0" y="2" textAnchor="middle" dominantBaseline="middle" fill="#fffdf5" fontSize="48" fontWeight="800" letterSpacing="1">{seconds} s</text>
+              </g>
+            </g>;
+          })}
+          <circle cx="300" cy="300" r="278" fill="none" stroke="#f6bd27" strokeWidth="10" />
+          <circle cx="300" cy="300" r="43" fill="#071b33" stroke="#f6bd27" strokeWidth="9" />
+          <circle cx="300" cy="300" r="9" fill="#f6bd27" opacity=".8" />
+        </svg>
+      </div>
+    </div>
+    <div className="native-wheel-panel">
+      <span className="native-eyebrow">VYLOSOVANÝ ČAS</span>
+      <div className={`native-wheel-result ${spinning ? "is-spinning" : ""}`} aria-live="polite">
+        {spinning ? <span>TOČÍ SE…</span> : result > 0 ? <><strong>{result}</strong><span>SEKUND</span></> : <strong>?</strong>}
+      </div>
+      <p className="native-wheel-copy">
+        {spinning ? "Kolo právě rozhoduje o vašem čase." : result > 0 ? `Máte ${result} sekund na svoji výzvu.` : "Zatočte kolem a zjistěte, kolik času získáte."}
+      </p>
+      <div className="native-wheel-range">10 · 15 · 20 SEKUND</div>
+      <button type="button" className="native-action-button native-wheel-spin" disabled={spinning} onClick={event => { event.stopPropagation(); onSpin?.(); }}>
+        {spinning ? "KOLO SE TOČÍ" : result > 0 ? "ZATOČIT ZNOVU" : "ZATOČIT KOLEM"} <span aria-hidden="true">↻</span>
+      </button>
+      {onBack && <button type="button" className="native-wheel-back" onClick={event => { event.stopPropagation(); onBack(); }}>← ZPĚT NA VÝBĚR</button>}
+    </div>
+  </div>;
+}
 
 const countryRounds: Record<number, { heading: string; subject: string; flagCode?: string; symbol?: string; count: string }> = {
   24: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 1", flagCode: "EE", count: "01 / 05" },
@@ -98,12 +180,7 @@ const cityRecap84 = [
   ["🇰🇷", "JIŽNÍ KOREA", "SOUL"],
   ["🇩🇪", "NĚMECKO", "BERLÍN"],
 ];
-const countryGrid89 = [
-  ["KANADA", "CA"], ["V. BRITÁNIE", "GB"], ["LIBANON", "LB"], ["ANGOLA", "AO"],
-  ["MONGOLSKO", "MN"], ["IZRAEL", "IL"], ["KAMERUN", "CM"], ["SÚDÁN", "SD"],
-  ["KOSTARIKA", "CR"], ["JIŽNÍ KOREA", "KR"], ["PORTUGALSKO", "PT"], ["VIETNAM", "VN"],
-  ["VATIKÁN", "VA"], ["SAN MARINO", "SM"], ["URUGUAY", "UY"], ["ČESKO", "CZ"],
-];
+
 
 function NavChip({ label, target, onNavigate }: { label: string; target: number; onNavigate?: (slideId: number) => void }) {
   return <button type="button" className="native-nav-chip" onClick={event => { event.stopPropagation(); onNavigate?.(target); }}>{label}</button>;
@@ -139,7 +216,7 @@ function AudioTiles({ slide, onAudioPlay, startIndex = 0 }: { slide: Slide; onAu
   </div>;
 }
 
-export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [], onNavigate, onResetCategories, onAudioPlay }: NativeSlideArtworkProps) {
+export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [], onNavigate, onResetCategories, onAudioPlay, wheelRotation = 0, wheelResult = 0, wheelSpinStartedAt = 0, onWheelSpin }: NativeSlideArtworkProps) {
   const id = slide.id;
   const navTo = (pattern: RegExp) => slide.links.find(link => pattern.test(link.label))?.slide;
   const ftd = navTo(/FTD/i);
@@ -361,7 +438,7 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
     return <div className="native-slide native-category-picker">
       <Header eyebrow="TŘETÍ KOLO" title="Vyberte soutěžní disciplínu" subtitle="Vyberte jednu kategorii a pokračujte do hry." />
       <div className="native-category-grid four">
-        {slide.links.map((link, index) => <button key={link.slide} type="button" className="native-category-tile" onClick={event => { event.stopPropagation(); onNavigate?.(link.slide); }}>
+        {slide.links.map((link, index) => <button key={link.label} type="button" className="native-category-tile" onClick={event => { event.stopPropagation(); onNavigate?.(link.slide); }}>
           <span>{String(index + 1).padStart(2, "0")}</span><strong>{link.label}</strong><i>↗</i>
         </button>)}
       </div>
@@ -369,15 +446,15 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
   }
 
   if (id === 89) {
-    return <div className="native-slide native-country-grid-slide">
-      <Header eyebrow="TŘETÍ KOLO · POZNEJ VLAJKU" title="Poznej stát podle vlajky" subtitle="Přiřaďte správný název ke každé vlajce." />
-      <div className="native-country-grid">{countryGrid89.map(([name, code], index) => (
-        <article key={name} className="native-country-card">
-          <FlagArtwork code={code} className="native-country-flag" title={name} />
-          {index < step && <strong>{name}</strong>}
-        </article>
-      ))}</div>
-      <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA PŘEKVAPENÍ" />
+    return <div className="native-slide native-wheel-slide">
+      <Header eyebrow="TŘETÍ KOLO · NÁHODNÁ VÝZVA" title="KOLO ŠTĚSTÍ" subtitle="Zatočte kolem a nechte si vylosovat čas na odpověď." />
+      <WheelOfFortune
+        rotation={wheelRotation}
+        result={wheelResult}
+        spinStartedAt={wheelSpinStartedAt}
+        onSpin={onWheelSpin}
+        onBack={() => onNavigate?.(slide.links.find(link => /ZPĚT/i.test(link.label))?.slide ?? 88)}
+      />
     </div>;
   }
 

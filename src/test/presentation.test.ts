@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getQuestionPrompt } from '@/components/QuestionArtwork';
 import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, getCountdownMaskGeometry } from '@/data/animationManifest';
-import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, shouldAutoPlaySlideAudio, toggleAudioPlayback } from '@/lib/presentation';
+import { createWheelSpin, AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, shouldAutoPlaySlideAudio, toggleAudioPlayback } from '@/lib/presentation';
 describe('Question prompt separation', () => {
   it('removes all answer choices from question titles without changing the prompt', () => {
     expect(getQuestionPrompt('V jakém státě bylo založeno divadlo MCHAT? A) Bělorusko B) Ukrajina C) Rusko D) Lotyšsko'))
@@ -31,6 +31,27 @@ describe('Slide audio autoplay', () => {
   it('does not autoplay slides with dedicated audio buttons', () => {
     expect(shouldAutoPlaySlideAudio(59, true, true)).toBe(false);
     expect(shouldAutoPlaySlideAudio(59, false, false)).toBe(false);
+  });
+});
+
+describe('Wheel of fortune', () => {
+  it('chooses among six sectors containing 10, 15 and 20 seconds twice each', () => {
+    const expected = [10, 15, 20, 10, 15, 20];
+    const centers = [-60, 0, 60, 120, 180, 240];
+    expected.forEach((value, index) => {
+      const samples = [(index + 0.25) / 6, 0.5];
+      const spin = createWheelSpin(720, () => samples.shift() ?? 0);
+      expect(spin.result).toBe(value);
+      expect(spin.rotation).toBeGreaterThan(720 + 5 * 360);
+      const pointerAngle = ((centers[index] + spin.rotation) % 360 + 360) % 360;
+      expect(pointerAngle).toBeCloseTo(270, 6);
+    });
+  });
+
+  it('continues from the previous rotation and adds several full turns', () => {
+    const spin = createWheelSpin(2310, () => 0);
+    expect(spin.result).toBe(10);
+    expect(spin.rotation).toBeGreaterThan(2310 + 5 * 360);
   });
 });
 
@@ -88,7 +109,8 @@ describe('Presentation rules', () => {
     expect(parseUsedCategories('')).toEqual([]);
   });
   it('accepts valid projector state and rejects invalid slide or animation values', () => {
-    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, step: 2, enteredAt: 1000, revealStartedAt: null, timerStartedAt: 2000, usedCategories: [5, 8] })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, step: 2, enteredAt: 1000, revealStartedAt: null, timerStartedAt: 2000, usedCategories: [5, 8], wheelRotation: 2400, wheelResult: 15, wheelSpinStartedAt: 3000 })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: 89, black: false, wheelResult: 12 })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 22, black: false, usedCategories: [5, 0] })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 0, black: false })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 1.5, black: false })).toBe(false);

@@ -53,12 +53,15 @@ describe('Original quiz deck integrity', () => {
     expect(menu.title).toBe("TŘETÍ KOLO – VÝBĚR DISCIPLÍNY");
     expect(menu.links).toEqual([
       { label: "Filmy", slide: 89 },
-      { label: "Povolání", slide: 90 },
-      { label: "České nářečí", slide: 91 },
-      { label: "Osobnosti", slide: 92 },
+      { label: "Povolání", slide: 89 },
+      { label: "České nářečí", slide: 89 },
+      { label: "Osobnosti", slide: 89 },
     ]);
+    expect(registry.find(slide => slide.id === 89)?.title).toBe("KOLO ŠTĚSTÍ");
     expect(registry).toHaveLength(92);
     expect(animationManifest[88]?.transition).toEqual({ effect: "switch", durationMs: 2000 });
+    expect(animationManifest[89]?.transition?.effect).toBe("warp");
+    expect(animationManifest[89]?.kind).toBeUndefined();
   });
 
   it('resolves every slide image and audio file through its asset pointer', () => {
@@ -99,7 +102,7 @@ describe('Original quiz deck integrity', () => {
     expect(animationManifest[24]?.transition?.autoAdvanceMs).toBe(5000);
     expect(animationManifest[40]?.transition?.autoAdvanceMs).toBe(7000);
     expect(animationManifest[59]?.items).toHaveLength(5);
-    expect(animationManifest[89]?.items).toHaveLength(16);
+    expect(animationManifest[89]?.kind).toBeUndefined();
     expect(animationManifest[90]?.kind).toBe("soundtrack-title");
     expect(animationManifest[91]?.timerDelaysMs).toEqual([0, 30000, 45000, 50000, 53000, 55000, 56000]);
   });

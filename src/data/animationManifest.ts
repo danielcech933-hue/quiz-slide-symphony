@@ -92,24 +92,7 @@ const countdown7: AnimationRect = countdownCorner;
 const countdown5C: AnimationRect = countdownCorner;
 const countdown5D: AnimationRect = countdownCorner;
 const smallFlags: AnimationRect = countdownCorner;
-const countryLabels = [
-  ["KANADA", [62.06, 189.63, 241.43, 64.63]],
-  ["V. BRITÁNIE", [421.21, 191.4, 237.64, 64.63]],
-  ["LIBANON", [775.62, 223.72, 277.2, 64.63]],
-  ["ANGOLA", [1207.31, 282.95, 317.94, 64.63]],
-  ["MONGOLSKO", [26.35, 496.02, 277.14, 64.63]],
-  ["IZRAEL", [421.21, 496.02, 237.64, 64.63]],
-  ["KAMERUN", [737, 551.77, 332.14, 64.63]],
-  ["SÚDÁN", [1248.07, 551.77, 309.96, 64.63]],
-  ["KOSTARIKA", [44.92, 764.08, 268.28, 64.63]],
-  ["JIŽNÍ KOREA", [415.96, 844.08, 321.04, 64.63]],
-  ["PORTUGALSKO", [833.38, 867.48, 309.96, 64.59]],
-  ["VIETNAM", [1244.84, 844.08, 240, 64.63]],
-  ["VATIKÁN", [43.29, 1105.69, 260.2, 64.63]],
-  ["SAN MARINO", [447.2, 1120, 289.8, 64.63]],
-  ["URUGUAY", [838.34, 1120, 312.17, 64.63]],
-  ["ČESKO", [1265.04, 1104.55, 260.2, 64.63]],
-] as const;
+
 
 const transitions: Record<number, SlideAnimation["transition"]> = {
   2: { effect: "vortex", durationMs: 1400 },
@@ -209,7 +192,6 @@ export const animationManifest: Record<number, SlideAnimation> = {
   },
   ...Object.fromEntries([62, 63, 64, 65, 66].map(id => [id, { transition: transitions[id], kind: "countdown", countdown: { from: 5, rect: countdown5D, values: ["5", "4", "3", "2", "1"] } }])),
   ...Object.fromEntries([70, 71, 72, 73, 74, 78, 79, 80, 81, 82].map(id => [id, { transition: transitions[id], kind: "countdown", countdown: { from: 5, rect: smallFlags, values: ["5", "4", "3", "2", "1"] } }])),
-  89: { transition: transitions[89], kind: "country-labels", items: countryLabels.map(([text, rect]) => ({ text, rect: rect as AnimationRect, durationMs: 1000, effect: "fade" })) },
   90: { transition: transitions[90], kind: "soundtrack-title", items: [{ text: "Soundtrack", rect: [69.21, 246.51, 1461.58, 629.99], durationMs: 500, effect: "fade" }] },
   91: {
     transition: transitions[91],

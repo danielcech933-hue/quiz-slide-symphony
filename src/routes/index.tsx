@@ -6,7 +6,7 @@ import { slides } from '@/data/deck';
 import { SlideImage } from '@/components/SlideImage';
 import { AnimatedSlide } from '@/components/AnimatedSlide';
 import { animationManifest } from '@/data/animationManifest';
-import { applyAutoRevealStep, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, shouldAutoPlaySlideAudio, startAutoReveal, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
+import { applyAutoRevealStep, createWheelSpin, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, shouldAutoPlaySlideAudio, startAutoReveal, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
 
 export const Route = createFileRoute('/')({
   validateSearch: z.object({
@@ -18,6 +18,9 @@ export const Route = createFileRoute('/')({
     revealStartedAt: z.number().default(0).catch(0),
     timerStartedAt: z.number().default(0).catch(0),
     usedCategories: z.string().default('').catch(''),
+    wheelRotation: z.number().default(0).catch(0),
+    wheelResult: z.number().default(0).catch(0),
+    wheelSpinStartedAt: z.number().default(0).catch(0),
   }),
   head: () => ({ meta: [{ title: 'VÍM — Moderátorský pult' }, { name: 'description', content: 'Původní kvízová prezentace. Moderátorský pult, zvukové ukázky a čisté promítání na druhou obrazovku.' }, { property: 'og:title', content: 'VÍM — Kvíz pod vaší kontrolou' }, { property: 'og:description', content: '92 původních snímků, zvukové ukázky a oddělené promítací okno.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
   component: Presentation,
@@ -39,6 +42,9 @@ function Presentation() {
   const [revealStartedAt, setRevealStartedAt] = useState<number | null>(search.revealStartedAt || null);
   const [timerStartedAt, setTimerStartedAt] = useState<number | null>(search.timerStartedAt || null);
   const [usedCategories, setUsedCategories] = useState<number[]>(() => parseUsedCategories(search.usedCategories));
+  const [wheelRotation, setWheelRotation] = useState(search.wheelRotation);
+  const [wheelResult, setWheelResult] = useState(search.wheelResult);
+  const [wheelSpinStartedAt, setWheelSpinStartedAt] = useState(search.wheelSpinStartedAt);
   const [connected, setConnected] = useState(false);
   const [black, setBlack] = useState(false);
   const [started, setStarted] = useState(false);
@@ -59,10 +65,10 @@ function Presentation() {
   const output = useRef<Window | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const prestartedSlide = useRef<number | null>(null);
-  const state = useRef({ slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories });
+  const state = useRef({ slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories, wheelRotation, wheelResult, wheelSpinStartedAt });
   const lastSeen = useRef(0);
   const touchX = useRef<number | null>(null);
-  const currentState = { slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories };
+  const currentState = { slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories, wheelRotation, wheelResult, wheelSpinStartedAt };
   useEffect(() => { state.current = currentState; });
   const resetCategories = useCallback(() => {
     const currentMenuIds = state.current.slide === 21 ? secondRoundCategorySlideIds : categorySlideIds;
@@ -88,11 +94,17 @@ function Presentation() {
       : state.current.usedCategories;
 
     if (selectedCategory) setUsedCategories(nextUsedCategories);
+    const resetWheel = changedSlide && targetId === 89;
     if (changedSlide) {
       setAnimationStep(targetId === 4 && nextUsedCategories.some(id => categorySlideIds.has(id)) ? 1 : 0);
       setEnteredAt(timestamp);
       setRevealStartedAt(null);
       setTimerStartedAt(null);
+    }
+    if (resetWheel) {
+      setWheelRotation(0);
+      setWheelResult(0);
+      setWheelSpinStartedAt(0);
     }
 
     // Start audio in the same user interaction as navigation. This preserves the
@@ -115,8 +127,31 @@ function Presentation() {
       }
     }
 
-    void navigate({ to: '.', search: prev => ({ ...prev, slide: targetId, ...(display ? {} : { usedCategories: nextUsedCategories.join(',') }) }), replace: true });
+    void navigate({
+      to: '.',
+      search: prev => ({
+        ...prev,
+        slide: targetId,
+        ...(display ? {} : { usedCategories: nextUsedCategories.join(',') }),
+        ...(resetWheel ? { wheelRotation: 0, wheelResult: 0, wheelSpinStartedAt: 0 } : {}),
+      }),
+      replace: true,
+    });
   }, [navigate, display]);
+
+  const spinWheel = useCallback(() => {
+    if (display || state.current.slide !== 89) return;
+    const nextSpin = createWheelSpin(state.current.wheelRotation);
+    const startedAt = Date.now();
+    setWheelRotation(nextSpin.rotation);
+    setWheelResult(nextSpin.result);
+    setWheelSpinStartedAt(startedAt);
+    void navigate({
+      to: '.',
+      search: previous => ({ ...previous, wheelRotation: nextSpin.rotation, wheelResult: nextSpin.result, wheelSpinStartedAt: startedAt }),
+      replace: true,
+    });
+  }, [display, navigate]);
 
   useEffect(() => {
     setReady(true);
@@ -152,7 +187,20 @@ function Presentation() {
         setTimerStartedAt(message.timerStartedAt ?? null);
         const receivedUsedCategories = message.usedCategories ?? [];
         setUsedCategories(receivedUsedCategories);
-        void navigate({ to: '.', search: previous => ({ ...previous, usedCategories: receivedUsedCategories.join(',') }), replace: true });
+        setWheelRotation(message.wheelRotation ?? 0);
+        setWheelResult(message.wheelResult ?? 0);
+        setWheelSpinStartedAt(message.wheelSpinStartedAt ?? 0);
+        void navigate({
+          to: '.',
+          search: previous => ({
+            ...previous,
+            usedCategories: receivedUsedCategories.join(','),
+            wheelRotation: message.wheelRotation ?? 0,
+            wheelResult: message.wheelResult ?? 0,
+            wheelSpinStartedAt: message.wheelSpinStartedAt ?? 0,
+          }),
+          replace: true,
+        });
       }
       if (!display && (message.type === 'hello' || message.type === 'ping')) {
         lastSeen.current = Date.now(); setConnected(true);
@@ -179,8 +227,11 @@ function Presentation() {
       revealStartedAt,
       timerStartedAt,
       usedCategories,
+      wheelRotation,
+      wheelResult,
+      wheelSpinStartedAt,
     } satisfies DisplayMessage);
-  }, [index, black, display, session, animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories]);
+  }, [index, black, display, session, animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories, wheelRotation, wheelResult, wheelSpinStartedAt]);
   useEffect(() => {
     if (!timerRunning) return;
     const interval = window.setInterval(() => setSeconds(v => v + 1), 1000);
@@ -331,6 +382,9 @@ function Presentation() {
     url.searchParams.set('revealStartedAt', String(revealStartedAt ?? 0));
     url.searchParams.set('timerStartedAt', String(timerStartedAt ?? 0));
     url.searchParams.set('usedCategories', usedCategories.join(','));
+    url.searchParams.set('wheelRotation', String(wheelRotation));
+    url.searchParams.set('wheelResult', String(wheelResult));
+    url.searchParams.set('wheelSpinStartedAt', String(wheelSpinStartedAt));
     if (output.current && !output.current.closed) { output.current.focus(); return; }
     output.current = window.open(url, `vim-${session}`, 'popup,width=1100,height=800');
     if (!output.current) setNotice('Prohlížeč zablokoval nové okno. Povolte vyskakovací okna pro tuto stránku a zkuste to znovu.');
@@ -339,7 +393,7 @@ function Presentation() {
   const filtered = slides.filter(s => `${s.id} ${s.title}`.toLowerCase().includes(filter.toLowerCase()));
 
   if (display) return <main className="audience">
-    {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []} skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))} priority />}
+    {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []} skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))} wheelRotation={wheelRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} priority />}
     {started && !connected && <div className="audience-connection-warning" role="status"><Monitor size={22}/><strong>Promítací okno ztratilo spojení</strong><span>Zkontrolujte, že moderátorský panel stále běží.</span></div>}
     {!started && <div className="audience-setup"><div><Monitor size={32}/><h1>Obrazovka pro diváky</h1><p>Přetáhněte toto okno na projektor nebo druhou obrazovku.<br/>Potom spusťte promítání. Ovládání zůstává na notebooku.</p><button className="primary-button" onClick={() => { setStarted(true); void fullscreen(); }}><Maximize size={18}/> Spustit promítání</button><p className="small-note">Zvuk přehrává moderátorský notebook. Připojte jeho zvuk k reproduktorům.</p></div></div>}
   </main>;
@@ -365,6 +419,10 @@ function Presentation() {
             if (n === track) void toggleTrackPlayback();
             else void playTrack(n);
           }}
+          wheelRotation={wheelRotation}
+          wheelResult={wheelResult}
+          wheelSpinStartedAt={wheelSpinStartedAt}
+          onWheelSpin={spinWheel}
           priority
         />
         {black && <div className="black-indicator"><Monitor size={24}/><span>Diváci nyní vidí černou obrazovku</span></div>}
