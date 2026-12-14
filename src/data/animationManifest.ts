@@ -50,6 +50,24 @@ const categories: AnimationRect[] = [
   [814.4, 804.8, 358.4, 307.2],
   [1201.6, 804.8, 358.4, 307.2],
 ];
+export const COUNTDOWN_FONT_SIZE = 104;
+export const COUNTDOWN_MASK_COLOR = "#020f1f";
+export const COUNTDOWN_TEXT_COLOR = "#f3d54b";
+export const COUNTDOWN_MASK_WIDTH = 220;
+export const COUNTDOWN_MASK_HEIGHT = 130;
+
+/** Centers a generously sized clean patch over the old embedded PowerPoint countdown. */
+export function getCountdownMaskRect(rect: AnimationRect): AnimationRect {
+  const centerX = rect[0] + rect[2] / 2;
+  const centerY = rect[1] + rect[3] / 2;
+  return [
+    centerX - COUNTDOWN_MASK_WIDTH / 2,
+    centerY - COUNTDOWN_MASK_HEIGHT / 2,
+    COUNTDOWN_MASK_WIDTH,
+    COUNTDOWN_MASK_HEIGHT,
+  ];
+}
+
 const countdown5A: AnimationRect = [560, 920, 480, 144];
 const countdown5B: AnimationRect = [560, 1059.2, 480, 96];
 const countdown7: AnimationRect = [766.31, 1093.42, 67.37, 91.55];

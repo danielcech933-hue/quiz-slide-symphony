@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { MouseEvent, KeyboardEvent } from "react";
 import type { Slide } from "@/data/deck";
 import { QuestionArtwork } from "@/components/QuestionArtwork";
-import { animationManifest, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
+import { animationManifest, COUNTDOWN_FONT_SIZE, COUNTDOWN_MASK_COLOR, COUNTDOWN_TEXT_COLOR, getCountdownMaskRect, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
 
 const BACKGROUND_IMAGE = "/animations/christmas-background.webp";
 const numberAttrs = (rect: AnimationRect) => ({ x: rect[0], y: rect[1], width: rect[2], height: rect[3] });
@@ -59,7 +59,7 @@ function backgroundMasks(config: SlideAnimation | undefined): AnimationRect[] {
   if (config.kind === "categories" || config.kind === "answers" || config.kind === "country-labels") {
     return (config.items ?? []).map(item => item.rect);
   }
-  if (config.kind === "countdown" && config.countdown) return [config.countdown.rect];
+  // Countdown slides use a dedicated solid mask so legacy PowerPoint numbers cannot show through.
   if (config.kind === "soundtrack-title") return (config.items ?? []).map(item => item.rect);
   if (config.kind === "word-timer") {
     return [
@@ -249,14 +249,31 @@ export function AnimatedSlide({
 
           {config.kind === "countdown" && config.countdown && (() => {
             const value = config.countdown.from - Math.floor(elapsedOnSlide / 1000);
-            if (value < 1) return null;
             const [x, y, width, height] = config.countdown.rect;
-            const fontSize = width > 200 ? 76 : 48;
+            const [maskX, maskY, maskWidth, maskHeight] = getCountdownMaskRect(config.countdown.rect);
             return (
-              <g className="countdown-number-enter">
-                <text x={x + width / 2} y={y + height / 2 + fontSize * .34} textAnchor="middle" fill="#f3d54b" fontFamily="Arial, sans-serif" fontWeight="700" fontSize={fontSize}>
-                  {value}
-                </text>
+              <g>
+                {/* Opaque clean patch permanently covers the baked-in PowerPoint counter. */}
+                <rect x={maskX} y={maskY} width={maskWidth} height={maskHeight} fill={COUNTDOWN_MASK_COLOR} />
+                {value >= 1 && (
+                  <g className="countdown-number-enter" aria-label={`${value} sekund`}>
+                    <text
+                      x={x + width / 2}
+                      y={y + height / 2 + COUNTDOWN_FONT_SIZE * .34}
+                      textAnchor="middle"
+                      fill={COUNTDOWN_TEXT_COLOR}
+                      stroke="#0b1728"
+                      strokeWidth="10"
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
+                      fontFamily="Arial, sans-serif"
+                      fontWeight="700"
+                      fontSize={COUNTDOWN_FONT_SIZE}
+                    >
+                      {value}
+                    </text>
+                  </g>
+                )}
               </g>
             );
           })()}
