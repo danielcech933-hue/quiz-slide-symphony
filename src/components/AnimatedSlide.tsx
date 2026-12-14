@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { MouseEvent, KeyboardEvent } from "react";
 import type { Slide } from "@/data/deck";
+import { QuestionArtwork } from "@/components/QuestionArtwork";
 import { animationManifest, type AnimationRect, type SlideAnimation } from "@/data/animationManifest";
 
 const BACKGROUND_IMAGE = "/animations/christmas-background.webp";
@@ -124,6 +125,7 @@ export function AnimatedSlide({
         fetchPriority={priority ? "high" : "auto"}
         draggable={false}
       />
+      <QuestionArtwork slide={slide} showAnswers={false} />
 
       {config?.kind && (
         <svg

@@ -14,11 +14,7 @@ describe('Original quiz deck integrity', () => {
   it('resolves every slide image and audio file through its asset pointer', () => {
     expect(slides).toHaveLength(registry.length);
     for (const slide of slides) {
-      if ([8, 11, 14, 15, 17, 18, 19].includes(slide.id)) {
-        expect(slide.image).toBe(`/slides/slide-${String(slide.id).padStart(3, '0')}.svg`);
-      } else {
-        expect(slide.image.startsWith('/__l5e/assets-v1/')).toBe(true);
-      }
+      expect(slide.image.startsWith('/__l5e/assets-v1/')).toBe(true);
       for (const clip of slide.audio) {
         expect(clip.url.startsWith('/__l5e/assets-v1/')).toBe(true);
         expect(clip.file).toBeTruthy();
