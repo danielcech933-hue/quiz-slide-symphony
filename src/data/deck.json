@@ -1304,7 +1304,7 @@
   },
   {
     "id": 60,
-    "title": "UKONČIT 2. KOLO  → REKAPITULACE – HLÁŠKY Z FILMŮ ← ZPĚT NA VÝBĚR HLÁŠKA 1 NÁZEV FILMU DOPLNIT HLÁŠKA 2 NÁZEV FILMU DOPLN",
+    "title": "REKAPITULACE – HLÁŠKY Z FILMŮ",
     "audio": [],
     "links": [
       {
@@ -1316,7 +1316,7 @@
         "slide": 21
       }
     ],
-    "notes": "",
+    "notes": "Pořadí filmů zleva doprava:\n1. Císařův pekař – Pekařův císař\n2. Forrest Gump\n3. Kurva, hoši, guten tag!\n4. Marečku, podejte mi pero!\n5. Sněženky a machři",
     "image": "slide-060.webp"
   },
   {
