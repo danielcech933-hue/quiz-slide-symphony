@@ -37,7 +37,7 @@ const introData: Record<number, { title: string; subtitle: string; detail: strin
 
 const WHEEL_SEGMENTS = [10, 15, 20, 10, 15, 20] as const;
 const WHEEL_SEGMENT_CENTERS = [-60, 0, 60, 120, 180, 240] as const;
-remove local wheel timing constantfunction CountdownChallenge({
+function CountdownChallenge({
   duration,
   startedAt,
   onStart,
