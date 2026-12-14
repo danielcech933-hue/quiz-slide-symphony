@@ -88,3 +88,13 @@ export function startAutoReveal(
   );
   return () => timers.forEach(timer => clearTimeout(timer));
 }
+
+
+/** Compare audio URLs after resolving relative paths against the current page. */
+export function isSameAudioSource(currentSrc: string, requestedSrc: string, baseUrl: string): boolean {
+  try {
+    return new URL(currentSrc, baseUrl).href === new URL(requestedSrc, baseUrl).href;
+  } catch {
+    return currentSrc === requestedSrc;
+  }
+}
