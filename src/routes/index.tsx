@@ -6,7 +6,7 @@ import { slides } from '@/data/deck';
 import { SlideImage } from '@/components/SlideImage';
 import { AnimatedSlide } from '@/components/AnimatedSlide';
 import { animationManifest } from '@/data/animationManifest';
-import { applyAutoRevealStep, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, startAutoReveal, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
+import { applyAutoRevealStep, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, shouldAutoPlaySlideAudio, startAutoReveal, toggleAudioPlayback, type DisplayMessage } from '@/lib/presentation';
 
 export const Route = createFileRoute('/')({
   validateSearch: z.object({
@@ -103,7 +103,7 @@ function Presentation() {
       setDuration(0);
       setNotice('');
 
-      if (targetSlide?.audio[0] && animationManifest[targetId]?.kind !== "audio-buttons" && audio.current) {
+      if (shouldAutoPlaySlideAudio(targetId, Boolean(targetSlide?.audio[0]), animationManifest[targetId]?.kind === "audio-buttons") && audio.current) {
         prestartedSlide.current = targetId;
         void restartAudio(audio.current, targetSlide.audio[0].url).catch(() => {
           setNotice('Automatické přehrání prohlížeč zablokoval. Klikněte na Přehrát.');
@@ -225,7 +225,7 @@ function Presentation() {
     setAudioTime(0);
     setDuration(0);
     setNotice('');
-    if (slide.audio.length && !startedDuringNavigation && animationManifest[slide.id]?.kind !== "audio-buttons") void playTrack(0);
+    if (!startedDuringNavigation && shouldAutoPlaySlideAudio(slide.id, slide.audio.length > 0, animationManifest[slide.id]?.kind === "audio-buttons")) void playTrack(0);
   }, [slide, display, playTrack]);
   useEffect(() => {
     const autoAdvanceMs = animationManifest[index]?.transition?.autoAdvanceMs;

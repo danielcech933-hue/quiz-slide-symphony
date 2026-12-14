@@ -104,3 +104,9 @@ export function isSameAudioSource(currentSrc: string, requestedSrc: string, base
     return currentSrc === requestedSrc;
   }
 }
+
+
+/** Slide 22 has five soundtrack samples that the moderator starts manually. */
+export function shouldAutoPlaySlideAudio(slideId: number, hasAudio: boolean, hasManualAudioButtons: boolean): boolean {
+  return hasAudio && slideId !== 22 && !hasManualAudioButtons;
+}

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getQuestionPrompt } from '@/components/QuestionArtwork';
 import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, getCountdownMaskGeometry } from '@/data/animationManifest';
-import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
+import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, shouldAutoPlaySlideAudio, toggleAudioPlayback } from '@/lib/presentation';
 describe('Question prompt separation', () => {
   it('removes all answer choices from question titles without changing the prompt', () => {
     expect(getQuestionPrompt('V jakém státě bylo založeno divadlo MCHAT? A) Bělorusko B) Ukrajina C) Rusko D) Lotyšsko'))
@@ -16,6 +16,21 @@ describe('Question prompt separation', () => {
 
   it('leaves a plain question unchanged when there are no inline answer choices', () => {
     expect(getQuestionPrompt('Kolik je 2 + 2?')).toBe('Kolik je 2 + 2?');
+  });
+});
+
+describe('Slide audio autoplay', () => {
+  it('keeps the five soundtrack samples on slide 22 manual-only', () => {
+    expect(shouldAutoPlaySlideAudio(22, true, false)).toBe(false);
+  });
+
+  it('continues autoplaying ordinary slide audio', () => {
+    expect(shouldAutoPlaySlideAudio(20, true, false)).toBe(true);
+  });
+
+  it('does not autoplay slides with dedicated audio buttons', () => {
+    expect(shouldAutoPlaySlideAudio(59, true, true)).toBe(false);
+    expect(shouldAutoPlaySlideAudio(59, false, false)).toBe(false);
   });
 });
 
