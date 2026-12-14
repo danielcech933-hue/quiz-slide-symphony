@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, COUNTDOWN_STANDARD_OFFSET_Y, COUNTDOWN_TEXT_BASELINE_RATIO, COUNTDOWN_24_MASK_RADIUS_Y, COUNTDOWN_FRAME_BOTTOM_PATH, COUNTDOWN_FRAME_CLIP_RECT, COUNTDOWN_FRAME_MASK_RECT, COUNTDOWN_FRAME_SLIDE_IDS, getCountdownMaskGeometry } from '@/data/animationManifest';
-import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
+import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
 describe('Presentation rules', () => {
   it('does not navigate before the first slide', () => { expect(clampSlide(0,92)).toBe(1); });
   it('does not navigate beyond the 92 original slides', () => { expect(clampSlide(93,92)).toBe(92); });
@@ -49,8 +49,14 @@ describe('Presentation rules', () => {
     expect(audio.currentTime).toBe(0);
     expect(audio.play).toHaveBeenCalledOnce();
   });
+  it('parses unique positive category slide IDs from the URL', () => {
+    expect(parseUsedCategories('5,8,5,14')).toEqual([5, 8, 14]);
+    expect(parseUsedCategories('5,not-a-number,0,-2,8')).toEqual([5, 8]);
+    expect(parseUsedCategories('')).toEqual([]);
+  });
   it('accepts valid projector state and rejects invalid slide or animation values', () => {
-    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, step: 2, enteredAt: 1000, revealStartedAt: null, timerStartedAt: 2000 })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, step: 2, enteredAt: 1000, revealStartedAt: null, timerStartedAt: 2000, usedCategories: [5, 8] })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, usedCategories: [5, 0] })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 0, black: false })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 1.5, black: false })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 2, black: false, step: -1 })).toBe(false);
