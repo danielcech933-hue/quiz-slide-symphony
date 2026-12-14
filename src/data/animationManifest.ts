@@ -192,7 +192,6 @@ export const animationManifest: Record<number, SlideAnimation> = {
   },
   ...Object.fromEntries([62, 63, 64, 65, 66].map(id => [id, { transition: transitions[id], kind: "countdown", countdown: { from: 5, rect: countdown5D, values: ["5", "4", "3", "2", "1"] } }])),
   ...Object.fromEntries([70, 71, 72, 73, 74, 78, 79, 80, 81, 82].map(id => [id, { transition: transitions[id], kind: "countdown", countdown: { from: 5, rect: smallFlags, values: ["5", "4", "3", "2", "1"] } }])),
-  90: { transition: transitions[90], kind: "soundtrack-title", items: [{ text: "Soundtrack", rect: [69.21, 246.51, 1461.58, 629.99], durationMs: 500, effect: "fade" }] },
   91: {
     transition: transitions[91],
     kind: "word-timer",

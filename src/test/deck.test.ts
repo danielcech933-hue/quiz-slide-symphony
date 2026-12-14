@@ -58,6 +58,8 @@ describe('Original quiz deck integrity', () => {
       { label: "Osobnosti", slide: 89 },
     ]);
     expect(registry.find(slide => slide.id === 89)?.title).toBe("KOLO ŠTĚSTÍ");
+    expect(registry.find(slide => slide.id === 90)?.title).toBe("ODPOČET TŘETÍHO KOLA");
+    expect(registry.find(slide => slide.id === 90)?.links).toEqual([]);
     expect(registry).toHaveLength(92);
     expect(animationManifest[88]?.transition).toEqual({ effect: "switch", durationMs: 2000 });
     expect(animationManifest[89]?.transition?.effect).toBe("warp");

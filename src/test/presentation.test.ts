@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getQuestionPrompt } from '@/components/QuestionArtwork';
 import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, getCountdownMaskGeometry } from '@/data/animationManifest';
-import { createWheelSpin, AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, shouldAutoPlaySlideAudio, toggleAudioPlayback } from '@/lib/presentation';
+import { createWheelSpin, getRemainingCountdownSeconds, WHEEL_SPIN_DURATION_MS, WHEEL_TO_COUNTDOWN_DELAY_MS, AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, shouldAutoPlaySlideAudio, toggleAudioPlayback } from '@/lib/presentation';
 describe('Question prompt separation', () => {
   it('removes all answer choices from question titles without changing the prompt', () => {
     expect(getQuestionPrompt('V jakém státě bylo založeno divadlo MCHAT? A) Bělorusko B) Ukrajina C) Rusko D) Lotyšsko'))
@@ -52,6 +52,21 @@ describe('Wheel of fortune', () => {
     const spin = createWheelSpin(2310, () => 0);
     expect(spin.result).toBe(10);
     expect(spin.rotation).toBeGreaterThan(2310 + 5 * 360);
+  });
+});
+
+describe('Third-round countdown', () => {
+  it('uses the time drawn by the wheel and does not start before the moderator starts it', () => {
+    expect(getRemainingCountdownSeconds(15, 0, 100000)).toBe(15);
+    expect(getRemainingCountdownSeconds(10, 5000, 5000)).toBe(10);
+    expect(getRemainingCountdownSeconds(20, 5000, 12500)).toBe(13);
+    expect(getRemainingCountdownSeconds(10, 5000, 15000)).toBe(0);
+  });
+
+  it('waits for the wheel to finish and shows its result for two seconds before slide 90', () => {
+    expect(WHEEL_SPIN_DURATION_MS).toBe(5400);
+    expect(WHEEL_TO_COUNTDOWN_DELAY_MS).toBe(2000);
+    expect(WHEEL_SPIN_DURATION_MS + WHEEL_TO_COUNTDOWN_DELAY_MS).toBe(7400);
   });
 });
 
@@ -109,8 +124,9 @@ describe('Presentation rules', () => {
     expect(parseUsedCategories('')).toEqual([]);
   });
   it('accepts valid projector state and rejects invalid slide or animation values', () => {
-    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, step: 2, enteredAt: 1000, revealStartedAt: null, timerStartedAt: 2000, usedCategories: [5, 8], wheelRotation: 2400, wheelFromRotation: 300, wheelResult: 15, wheelSpinStartedAt: 3000 })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: 22, black: false, step: 2, enteredAt: 1000, revealStartedAt: null, timerStartedAt: 2000, usedCategories: [5, 8], wheelRotation: 2400, wheelFromRotation: 300, wheelResult: 15, wheelSpinStartedAt: 3000, countdownStartedAt: 4000 })).toBe(true);
     expect(isDisplayMessage({ type: 'state', slide: 89, black: false, wheelResult: 12 })).toBe(false);
+    expect(isDisplayMessage({ type: 'state', slide: 90, black: false, countdownStartedAt: -1 })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 22, black: false, usedCategories: [5, 0] })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 0, black: false })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 1.5, black: false })).toBe(false);

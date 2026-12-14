@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Slide } from "@/data/deck";
 import { CountryOutline, FlagArtwork, type OutlineCountryCode } from "@/components/FlagArtwork";
+import { getRemainingCountdownSeconds, WHEEL_SPIN_DURATION_MS } from "@/lib/presentation";
 
 type NativeSlideArtworkProps = {
   slide: Slide;
@@ -14,6 +15,9 @@ type NativeSlideArtworkProps = {
   wheelResult?: number;
   wheelSpinStartedAt?: number;
   onWheelSpin?: () => void;
+  countdownStartedAt?: number;
+  onCountdownStart?: () => void;
+  onCountdownReturn?: () => void;
 };
 
 const BACKGROUND = "/animations/christmas-background.webp";
@@ -33,7 +37,42 @@ const introData: Record<number, { title: string; subtitle: string; detail: strin
 
 const WHEEL_SEGMENTS = [10, 15, 20, 10, 15, 20] as const;
 const WHEEL_SEGMENT_CENTERS = [-60, 0, 60, 120, 180, 240] as const;
-const WHEEL_SPIN_DURATION_MS = 5400;
+remove local wheel timing constantfunction CountdownChallenge({
+  duration,
+  startedAt,
+  onStart,
+  onReturn,
+}: {
+  duration: number;
+  startedAt: number;
+  onStart?: () => void;
+  onReturn?: () => void;
+}) {
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (!startedAt) return;
+    const interval = window.setInterval(() => setNow(Date.now()), 50);
+    return () => window.clearInterval(interval);
+  }, [startedAt]);
+
+  const remaining = getRemainingCountdownSeconds(duration, startedAt, now);
+  const expired = startedAt > 0 && remaining === 0;
+  const active = startedAt > 0 && !expired;
+  const shownSeconds = startedAt > 0 ? remaining : duration;
+
+  return <div className={`native-countdown-panel ${expired ? "is-expired" : active ? "is-running" : "is-ready"}`}>
+    <span className="native-eyebrow">VYLOSOVANÝ ČAS</span>
+    <div className="native-countdown-display" aria-live="assertive">
+      {expired ? <strong className="native-countdown-expired">ČAS VYPRŠEL</strong> : <><strong>{String(shownSeconds).padStart(2,"0")}</strong><span>SEKUND</span></>}
+    </div>
+    <p className="native-countdown-copy">
+      {expired ? "Čas na odpověď právě vypršel." : active ? "Rozhodněte se rychle. Čas běží!" : "Všichni připraveni? Moderátor spustí odpočet."}
+    </p>
+    {!startedAt && onStart && <button type="button" className="native-action-button native-countdown-start" disabled={duration <= 0} onClick={event => { event.stopPropagation(); onStart(); }}>SPUSTIT ODPOČET <span aria-hidden="true">▶</span></button>}
+    {expired && onReturn && <button type="button" className="native-action-button native-countdown-return" onClick={event => { event.stopPropagation(); onReturn(); }}>ZPĚT NA VÝBĚR TÉMAT <span aria-hidden="true">↶</span></button>}
+  </div>;
+}
 
 function WheelOfFortune({
   rotation,
@@ -245,7 +284,7 @@ function AudioTiles({ slide, onAudioPlay, startIndex = 0 }: { slide: Slide; onAu
   </div>;
 }
 
-export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [], onNavigate, onResetCategories, onAudioPlay, wheelRotation = 0, wheelFromRotation = 0, wheelResult = 0, wheelSpinStartedAt = 0, onWheelSpin }: NativeSlideArtworkProps) {
+export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [], onNavigate, onResetCategories, onAudioPlay, wheelRotation = 0, wheelFromRotation = 0, wheelResult = 0, wheelSpinStartedAt = 0, onWheelSpin, countdownStartedAt = 0, onCountdownStart, onCountdownReturn }: NativeSlideArtworkProps) {
   const id = slide.id;
   const navTo = (pattern: RegExp) => slide.links.find(link => pattern.test(link.label))?.slide;
   const ftd = navTo(/FTD/i);
@@ -489,10 +528,14 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
   }
 
   if (id === 90) {
-    return <div className="native-slide native-soundtrack">
-      <div className="native-soundtrack-disc">♫</div>
-      <Header eyebrow="TŘETÍ KOLO · HUDEBNÍ VÝZVA" title="HUDEBNÍ VÝZVA" subtitle="Poznejte film nebo seriál podle hudby." />
-      <div className="native-soundtrack-actions">{slide.links.map(link => <NavChip key={link.slide} label={link.label.replace(/→/g, "").trim()} target={link.slide} onNavigate={onNavigate} />)}</div>
+    return <div className="native-slide native-countdown-slide">
+      <Header eyebrow="TŘETÍ KOLO · ČASOVÁ VÝZVA" title="ODPOČET" subtitle="Čas vám vylosovalo kolo štěstí." />
+      <CountdownChallenge
+        duration={wheelResult}
+        startedAt={countdownStartedAt}
+        onStart={onCountdownStart}
+        onReturn={onCountdownReturn}
+      />
     </div>;
   }
 

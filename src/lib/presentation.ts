@@ -12,6 +12,15 @@ export function parseUsedCategories(value: string | undefined): number[] {
   return [...new Set(value.split(',').map(part => Number(part.trim())).filter(id => Number.isSafeInteger(id) && id > 0))];
 }
 
+export const WHEEL_SPIN_DURATION_MS = 5400;
+export const WHEEL_TO_COUNTDOWN_DELAY_MS = 2000;
+
+export function getRemainingCountdownSeconds(durationSeconds: number, startedAt: number, now = Date.now()): number {
+  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) return 0;
+  if (!Number.isFinite(startedAt) || startedAt <= 0) return Math.ceil(durationSeconds);
+  return Math.max(0, Math.ceil((durationSeconds * 1000 - (now - startedAt)) / 1000));
+}
+
 export const WHEEL_SEGMENT_VALUES = [10, 15, 20, 10, 15, 20] as const;
 const WHEEL_SEGMENT_CENTERS_DEG = [-60, 0, 60, 120, 180, 240] as const;
 
@@ -27,7 +36,7 @@ export function createWheelSpin(currentRotation: number, random: () => number = 
 }
 
 export type DisplayMessage =
-  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null; usedCategories?: number[]; wheelRotation?: number; wheelFromRotation?: number; wheelResult?: number; wheelSpinStartedAt?: number }
+  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null; usedCategories?: number[]; wheelRotation?: number; wheelFromRotation?: number; wheelResult?: number; wheelSpinStartedAt?: number; countdownStartedAt?: number }
   | { type: 'hello' }
   | { type: 'ping' }
   | { type: 'bye' };
@@ -44,6 +53,7 @@ export function isDisplayMessage(value: unknown): value is DisplayMessage {
   if ('wheelFromRotation' in value && value.wheelFromRotation !== undefined && (typeof value.wheelFromRotation !== 'number' || !Number.isFinite(value.wheelFromRotation) || value.wheelFromRotation < 0)) return false;
   if ('wheelResult' in value && value.wheelResult !== undefined && ![0, 10, 15, 20].includes(value.wheelResult as number)) return false;
   if ('wheelSpinStartedAt' in value && value.wheelSpinStartedAt !== undefined && (typeof value.wheelSpinStartedAt !== 'number' || !Number.isFinite(value.wheelSpinStartedAt) || value.wheelSpinStartedAt < 0)) return false;
+  if ('countdownStartedAt' in value && value.countdownStartedAt !== undefined && (typeof value.countdownStartedAt !== 'number' || !Number.isFinite(value.countdownStartedAt) || value.countdownStartedAt < 0)) return false;
   return true;
 }
 

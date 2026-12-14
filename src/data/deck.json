@@ -1796,18 +1796,9 @@
   },
   {
     "id": 90,
-    "title": "Soundtrack ← ZPĚT NA PŘEKVAPENÍ POKRAČOVAT  →",
+    "title": "ODPOČET TŘETÍHO KOLA",
     "audio": [],
-    "links": [
-      {
-        "label": "← ZPĚT NA PŘEKVAPENÍ",
-        "slide": 88
-      },
-      {
-        "label": "POKRAČOVAT  →",
-        "slide": 91
-      }
-    ],
+    "links": [],
     "notes": "",
     "image": "slide-090.webp"
   },

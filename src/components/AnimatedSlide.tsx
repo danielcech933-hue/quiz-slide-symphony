@@ -25,6 +25,9 @@ type AnimatedSlideProps = {
   wheelResult?: number;
   wheelSpinStartedAt?: number;
   onWheelSpin?: () => void;
+  countdownStartedAt?: number;
+  onCountdownStart?: () => void;
+  onCountdownReturn?: () => void;
   priority?: boolean;
 };
 
@@ -80,6 +83,9 @@ export function AnimatedSlide({
   wheelResult = 0,
   wheelSpinStartedAt = 0,
   onWheelSpin,
+  countdownStartedAt = 0,
+  onCountdownStart,
+  onCountdownReturn,
   priority = false,
 }: AnimatedSlideProps) {
   const config = animationManifest[slide.id];
@@ -176,7 +182,7 @@ export function AnimatedSlide({
       data-slide={slide.id}
       data-animation-kind={config?.kind ?? "none"}
     >
-      <NativeSlideArtwork slide={slide} step={step} hiddenCategorySlideIds={hiddenCategorySlideIds} onNavigate={onNavigate} onResetCategories={onResetCategories} onAudioPlay={onAudioPlay} wheelRotation={wheelRotation} wheelFromRotation={wheelFromRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} onWheelSpin={onWheelSpin} />
+      <NativeSlideArtwork slide={slide} step={step} hiddenCategorySlideIds={hiddenCategorySlideIds} onNavigate={onNavigate} onResetCategories={onResetCategories} onAudioPlay={onAudioPlay} wheelRotation={wheelRotation} wheelFromRotation={wheelFromRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} onWheelSpin={onWheelSpin} countdownStartedAt={countdownStartedAt} onCountdownStart={onCountdownStart} onCountdownReturn={onCountdownReturn} />
       <QuestionArtwork slide={slide} showAnswers={false} />
 
       {config?.kind && (
