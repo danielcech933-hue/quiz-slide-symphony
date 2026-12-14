@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getQuestionPrompt } from '@/components/QuestionArtwork';
-import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, COUNTDOWN_STANDARD_OFFSET_Y, COUNTDOWN_TEXT_BASELINE_RATIO, COUNTDOWN_24_MASK_RADIUS_Y, COUNTDOWN_FRAME_BOTTOM_PATH, COUNTDOWN_FRAME_CLIP_RECT, COUNTDOWN_FRAME_MASK_RECT, COUNTDOWN_FRAME_SLIDE_IDS, getCountdownMaskGeometry } from '@/data/animationManifest';
+import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, COUNTDOWN_STANDARD_OFFSET_Y, COUNTDOWN_TEXT_BASELINE_RATIO, getCountdownMaskGeometry } from '@/data/animationManifest';
 import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
 describe('Question prompt separation', () => {
   it('removes all answer choices from question titles without changing the prompt', () => {
@@ -194,43 +194,18 @@ describe('Readable countdown overlays', () => {
     expect(COUNTDOWN_MASK_COLOR).toBe('#000e1e');
   });
 
-  it('keeps the compact flag countdown higher and fully inside the 1200px slide canvas', () => {
-    const source: [number, number, number, number] = [766.31, 1093.42, 67.37, 91.55];
-    const geometry = getCountdownMaskGeometry(source);
-    expect(geometry.rx).toBe(COUNTDOWN_COMPACT_RADIUS_X);
-    expect(geometry.ry).toBe(COUNTDOWN_COMPACT_RADIUS_Y);
-    expect(geometry.cy).toBeCloseTo(source[1] + source[3] / 2 + COUNTDOWN_COMPACT_OFFSET_Y);
+  it('keeps every countdown in the top-left safe area, away from the flag, ticker and answer content', () => {
+    const countdownSlides = Object.values(animationManifest).filter(config => config.kind === 'countdown' && config.countdown);
+    expect(countdownSlides).toHaveLength(35);
+    for (const config of countdownSlides) {
+      const source = config.countdown!.rect;
+      const geometry = getCountdownMaskGeometry(source);
+      expect(source[0]).toBeLessThan(250);
+      expect(source[1]).toBeLessThan(250);
+      expect(geometry.cy + geometry.ry).toBeLessThan(300);
+      expect(geometry.cx + geometry.rx).toBeLessThan(350);
+      expect(geometry.fontSize).toBe(COUNTDOWN_COMPACT_FONT_SIZE);
+    }
     expect(COUNTDOWN_COMPACT_OFFSET_Y).toBe(10);
-    expect(geometry.fontSize).toBe(COUNTDOWN_COMPACT_FONT_SIZE);
-    expect(geometry.cy + geometry.ry).toBeLessThan(1200);
-    expect(geometry.cy + geometry.fontSize * COUNTDOWN_TEXT_BASELINE_RATIO).toBeLessThan(1200);
-  });
-
-  it('nudges larger countdown overlays slightly upward without leaving the slide canvas', () => {
-    const source: [number, number, number, number] = [560, 1059.2, 480, 96];
-    const geometry = getCountdownMaskGeometry(source);
-    expect(geometry.cx).toBeCloseTo(source[0] + source[2] / 2);
-    expect(geometry.cy).toBeCloseTo(source[1] + source[3] / 2 + COUNTDOWN_STANDARD_OFFSET_Y);
-    expect(geometry.cy).toBeLessThan(source[1] + source[3] / 2);
-    expect(geometry.cy + geometry.ry).toBeLessThan(1200);
-    expect(geometry.fontSize).toBeGreaterThanOrEqual(100);
-  });
-  
-  it('extends only the 24–28 cleanup mask to cover the old underline under the number', () => {
-    const source: [number, number, number, number] = [560, 920, 480, 144];
-    const normal = getCountdownMaskGeometry(source, 23);
-    const early = getCountdownMaskGeometry(source, 24);
-    expect(early.ry).toBe(COUNTDOWN_24_MASK_RADIUS_Y);
-    expect(early.ry).toBeGreaterThan(normal.ry);
-    expect(early.cx).toBeCloseTo(normal.cx);
-    expect(early.cy).toBeCloseTo(normal.cy);
-  });
-
-  it('shortens the gold panel only on slides 32–36 and puts its new lower edge above the number', () => {
-    expect([...COUNTDOWN_FRAME_SLIDE_IDS]).toEqual([32, 33, 34, 35, 36]);
-    expect(COUNTDOWN_FRAME_MASK_RECT[1] + COUNTDOWN_FRAME_MASK_RECT[3]).toBeGreaterThan(1080);
-    expect(COUNTDOWN_FRAME_CLIP_RECT[1] + COUNTDOWN_FRAME_CLIP_RECT[3]).toBeGreaterThan(1080);
-    expect(COUNTDOWN_FRAME_BOTTOM_PATH).toContain('1000');
-    expect(COUNTDOWN_FRAME_BOTTOM_PATH).toContain('800');
   });
 });
