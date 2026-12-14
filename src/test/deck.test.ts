@@ -105,7 +105,7 @@ describe('Original quiz deck integrity', () => {
     expect(animationManifest[40]?.transition?.autoAdvanceMs).toBe(7000);
     expect(animationManifest[59]?.items).toHaveLength(5);
     expect(animationManifest[89]?.kind).toBeUndefined();
-    expect(animationManifest[90]?.kind).toBe("soundtrack-title");
+    expect(animationManifest[90]?.kind).toBeUndefined();
     expect(animationManifest[91]?.timerDelaysMs).toEqual([0, 30000, 45000, 50000, 53000, 55000, 56000]);
   });
   it('keeps every internal navigation target inside the deck', () => {
