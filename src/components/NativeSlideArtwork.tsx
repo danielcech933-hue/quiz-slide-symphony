@@ -206,7 +206,9 @@ function NavChip({ label, target, onNavigate }: { label: string; target: number;
 }
 
 function ActionButton({ slide, onNavigate, label }: { slide: Slide; onNavigate?: (slideId: number) => void; label?: string }) {
-  const link = slide.links.find(item => /SPUSTIT|ZAČÍT|POKRAČOVAT|REKAP|ZPĚT|KONEC/i.test(item.label)) ?? slide.links[0];
+  const link = (slide.id === 85 || slide.id === 86)
+    ? slide.links.find(item => /UKONČIT 2\. KOLO/i.test(item.label))
+    : slide.links.find(item => /SPUSTIT|ZAČÍT|POKRAČOVAT|REKAP|ZPĚT|KONEC/i.test(item.label)) ?? slide.links[0];
   if (!link) return null;
   return <button type="button" className="native-action-button" onClick={event => { event.stopPropagation(); onNavigate?.(link.slide); }}>
     {label ?? link.label.replace(/→/g, "").trim()} <span aria-hidden="true">↗</span>
@@ -307,7 +309,7 @@ export function NativeSlideArtwork({ slide, step = 0, onNavigate, onAudioPlay }:
       <Header eyebrow="VÍM · SOUTĚŽNÍ DISCIPLÍNA" title={item.title} subtitle={item.subtitle} />
       <p className="native-intro-detail">{item.detail}</p>
       {id === 22 && <AudioTiles slide={slide} onAudioPlay={onAudioPlay} />}
-      <ActionButton slide={slide} onNavigate={onNavigate} label={item.action} />
+      {id !== 22 && <ActionButton slide={slide} onNavigate={onNavigate} label={item.action} />}
     </div>;
   }
 
