@@ -18,7 +18,7 @@ const TITLE_RECTS: Record<number, [number, number, number, number]> = {
 };
 
 export function getQuestionPrompt(title: string): string {
-  const firstAnswer = title.search(/\\s+[A-D]\\)\\s*/i);
+  const firstAnswer = title.search(/\s+[A-D]\)\s*/i);
   return (firstAnswer >= 0 ? title.slice(0, firstAnswer) : title).trim();
 }
 
