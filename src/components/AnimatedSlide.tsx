@@ -21,6 +21,7 @@ type AnimatedSlideProps = {
   skipEntryAnimation?: boolean;
   onAdvance?: () => void;
   onNavigate?: (slideId: number) => void;
+  onResetCategories?: () => void;
   onAudioPlay?: (track: number) => void;
   priority?: boolean;
 };
@@ -70,6 +71,7 @@ export function AnimatedSlide({
   hiddenCategorySlideIds = [],
   skipEntryAnimation = false,
   onNavigate,
+  onResetCategories,
   onAudioPlay,
   priority = false,
 }: AnimatedSlideProps) {
@@ -102,6 +104,7 @@ export function AnimatedSlide({
   }
 
   if (slide.id === 4) {
+    const availableCategories = slide.links.filter(link => !hiddenCategorySlideIds.includes(link.slide));
     return (
       <div
         key={slide.id}
@@ -122,11 +125,15 @@ export function AnimatedSlide({
             <div className="category-board-count">
               <span>{slide.links.length - hiddenCategorySlideIds.length}</span>
               <small>témat zbývá</small>
+              {hiddenCategorySlideIds.length > 0 && onResetCategories && (
+                <button type="button" className="category-board-reset" onClick={event => { event.stopPropagation(); onResetCategories(); }}>
+                  Obnovit všechna
+                </button>
+              )}
             </div>
           </header>
           <div className="category-board-grid">
-            {(slide.links ?? []).map((link, index) => {
-              if (hiddenCategorySlideIds.includes(link.slide) || index >= categoryCount) return null;
+            {availableCategories.slice(0, categoryCount).map((link, index) => {
               return (
                 <button
                   key={link.slide}
@@ -147,7 +154,7 @@ export function AnimatedSlide({
           </div>
           <footer className="category-board-footer">
             <span>VYBERTE KATEGORII A ZAČNĚTE HRÁT</span>
-            <span>{hiddenCategorySlideIds.length ? `ODEHRÁNO ${hiddenCategorySlideIds.length} / ${slide.links.length}` : "12 KATEGORIÍ"}</span>
+            <span>{hiddenCategorySlideIds.length ? `ODEHRÁNO ${hiddenCategorySlideIds.length} / ${slide.links.length}` : `${slide.links.length} KATEGORIÍ`}</span>
           </footer>
         </div>
       </div>
