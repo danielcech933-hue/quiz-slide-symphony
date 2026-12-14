@@ -83,7 +83,6 @@ describe('Original quiz deck integrity', () => {
     expect(slides.find(slide => slide.id === 1)?.audio).toEqual([
       expect.objectContaining({ file: '/Moja_skladba_3_oriznuto.m4a', label: 'Úvodní hudba', url: '/Moja_skladba_3_oriznuto.m4a' }),
     ]);
-    }
   });
 
   it('uses the seven supplied questions and routes only each correct answer to the solution slide', () => {
