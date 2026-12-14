@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { animationManifest } from '@/data/animationManifest';
+import { animationManifest, COUNTDOWN_FONT_SIZE, COUNTDOWN_MASK_COLOR, COUNTDOWN_MASK_HEIGHT, COUNTDOWN_MASK_WIDTH, getCountdownMaskRect } from '@/data/animationManifest';
 import { AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, restartAudio, resolveSessionId, toggleAudioPlayback } from '@/lib/presentation';
 describe('Presentation rules', () => {
   it('does not navigate before the first slide', () => { expect(clampSlide(0,92)).toBe(1); });
@@ -112,5 +112,42 @@ describe('Automatic answer reveal', () => {
     expect(applyAutoRevealStep(2, 1)).toBe(2);
     expect(applyAutoRevealStep(2, 2)).toBe(2);
     expect(applyAutoRevealStep(4, 3)).toBe(4);
+  });
+});
+
+
+describe('Readable countdown overlays', () => {
+  const idsFor = (from: number) => Object.entries(animationManifest)
+    .filter(([, config]) => config.kind === 'countdown' && config.countdown?.from === from)
+    .map(([id]) => Number(id))
+    .sort((a, b) => a - b);
+
+  it('covers every 5-second and 7-second countdown slide', () => {
+    expect(idsFor(5)).toEqual([
+      24, 25, 26, 27, 28,
+      32, 33, 34, 35, 36,
+      48, 49, 50, 51, 52,
+      62, 63, 64, 65, 66,
+      70, 71, 72, 73, 74,
+      78, 79, 80, 81, 82,
+    ]);
+    expect(idsFor(7)).toEqual([40, 41, 42, 43, 44]);
+    expect([...idsFor(5), ...idsFor(7)]).toHaveLength(35);
+  });
+
+  it('uses a large, high-contrast numeral and an opaque clean mask', () => {
+    expect(COUNTDOWN_FONT_SIZE).toBeGreaterThanOrEqual(100);
+    expect(COUNTDOWN_MASK_WIDTH).toBeGreaterThanOrEqual(200);
+    expect(COUNTDOWN_MASK_HEIGHT).toBeGreaterThanOrEqual(120);
+    expect(COUNTDOWN_MASK_COLOR).toBe('#020f1f');
+  });
+
+  it('centers the expanded mask over the old small PowerPoint countdown position', () => {
+    const source: [number, number, number, number] = [766.31, 1093.42, 67.37, 91.55];
+    const mask = getCountdownMaskRect(source);
+    expect(mask[2]).toBe(220);
+    expect(mask[3]).toBe(130);
+    expect(mask[0] + mask[2] / 2).toBeCloseTo(source[0] + source[2] / 2);
+    expect(mask[1] + mask[3] / 2).toBeCloseTo(source[1] + source[3] / 2);
   });
 });
