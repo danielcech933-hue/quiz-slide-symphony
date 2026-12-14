@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Slide } from "@/data/deck";
 import { CountryOutline, FlagArtwork, type OutlineCountryCode } from "@/components/FlagArtwork";
 
@@ -10,6 +10,7 @@ type NativeSlideArtworkProps = {
   onResetCategories?: () => void;
   onAudioPlay?: (track: number) => void;
   wheelRotation?: number;
+  wheelFromRotation?: number;
   wheelResult?: number;
   wheelSpinStartedAt?: number;
   onWheelSpin?: () => void;
@@ -36,27 +37,55 @@ const WHEEL_SPIN_DURATION_MS = 5400;
 
 function WheelOfFortune({
   rotation,
+  fromRotation,
   result,
   spinStartedAt,
   onSpin,
   onBack,
 }: {
   rotation: number;
+  fromRotation: number;
   result: number;
   spinStartedAt: number;
   onSpin?: () => void;
   onBack?: () => void;
 }) {
-  const [clock, setClock] = useState(() => Date.now());
+  const rotorRef = useRef<HTMLDivElement>(null);
+  const [spinning, setSpinning] = useState(false);
 
   useEffect(() => {
-    if (!spinStartedAt) return;
-    const remaining = Math.max(0, spinStartedAt + WHEEL_SPIN_DURATION_MS - Date.now());
-    const timeout = window.setTimeout(() => setClock(Date.now()), remaining);
-    return () => window.clearTimeout(timeout);
-  }, [spinStartedAt]);
+    const rotor = rotorRef.current;
+    if (!spinStartedAt || !rotor) {
+      setSpinning(false);
+      if (rotor) rotor.style.transform = `rotate(${rotation}deg)`;
+      return;
+    }
 
-  const spinning = spinStartedAt > 0 && clock < spinStartedAt + WHEEL_SPIN_DURATION_MS;
+    if (Date.now() - spinStartedAt >= WHEEL_SPIN_DURATION_MS) {
+      setSpinning(false);
+      rotor.style.transform = `rotate(${rotation}deg)`;
+      return;
+    }
+
+    setSpinning(true);
+    let frame = 0;
+    const animate = () => {
+      const progress = Math.min(1, Math.max(0, (Date.now() - spinStartedAt) / WHEEL_SPIN_DURATION_MS));
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const currentRotation = fromRotation + (rotation - fromRotation) * eased;
+      if (rotorRef.current) rotorRef.current.style.transform = `rotate(${currentRotation}deg)`;
+
+      if (progress < 1) {
+        frame = window.requestAnimationFrame(animate);
+      } else {
+        if (rotorRef.current) rotorRef.current.style.transform = `rotate(${rotation}deg)`;
+        setSpinning(false);
+      }
+    };
+
+    frame = window.requestAnimationFrame(animate);
+    return () => window.cancelAnimationFrame(frame);
+  }, [fromRotation, rotation, spinStartedAt]);
   const point = (angle: number, radius: number) => {
     const radians = (angle * Math.PI) / 180;
     return { x: 300 + Math.cos(radians) * radius, y: 300 + Math.sin(radians) * radius };
@@ -65,7 +94,7 @@ function WheelOfFortune({
   return <div className="native-wheel-layout">
     <div className="native-wheel-stage">
       <div className="native-wheel-pointer" aria-hidden="true" />
-      <div className="native-wheel-rotor" style={{ transform: `rotate(${rotation}deg)` }}>
+      <div ref={rotorRef} className={`native-wheel-rotor ${spinning ? "is-spinning" : ""}`} style={{ transform: `rotate(${fromRotation}deg)` }}>
         <svg className="native-wheel-svg" viewBox="0 0 600 600" role="img" aria-label="Kolo štěstí se šesti výsečemi: 10, 15 a 20 sekund, každá hodnota dvakrát.">
           {WHEEL_SEGMENTS.map((seconds, index) => {
             const start = -90 + index * 60;
@@ -216,7 +245,7 @@ function AudioTiles({ slide, onAudioPlay, startIndex = 0 }: { slide: Slide; onAu
   </div>;
 }
 
-export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [], onNavigate, onResetCategories, onAudioPlay, wheelRotation = 0, wheelResult = 0, wheelSpinStartedAt = 0, onWheelSpin }: NativeSlideArtworkProps) {
+export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [], onNavigate, onResetCategories, onAudioPlay, wheelRotation = 0, wheelFromRotation = 0, wheelResult = 0, wheelSpinStartedAt = 0, onWheelSpin }: NativeSlideArtworkProps) {
   const id = slide.id;
   const navTo = (pattern: RegExp) => slide.links.find(link => pattern.test(link.label))?.slide;
   const ftd = navTo(/FTD/i);
@@ -450,6 +479,7 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
       <Header eyebrow="TŘETÍ KOLO · NÁHODNÁ VÝZVA" title="KOLO ŠTĚSTÍ" subtitle="Zatočte kolem a nechte si vylosovat čas na odpověď." />
       <WheelOfFortune
         rotation={wheelRotation}
+        fromRotation={wheelFromRotation}
         result={wheelResult}
         spinStartedAt={wheelSpinStartedAt}
         onSpin={onWheelSpin}

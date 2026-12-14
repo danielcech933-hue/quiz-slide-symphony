@@ -19,6 +19,7 @@ export const Route = createFileRoute('/')({
     timerStartedAt: z.number().default(0).catch(0),
     usedCategories: z.string().default('').catch(''),
     wheelRotation: z.number().default(0).catch(0),
+    wheelFromRotation: z.number().default(0).catch(0),
     wheelResult: z.number().default(0).catch(0),
     wheelSpinStartedAt: z.number().default(0).catch(0),
   }),
@@ -43,6 +44,7 @@ function Presentation() {
   const [timerStartedAt, setTimerStartedAt] = useState<number | null>(search.timerStartedAt || null);
   const [usedCategories, setUsedCategories] = useState<number[]>(() => parseUsedCategories(search.usedCategories));
   const [wheelRotation, setWheelRotation] = useState(search.wheelRotation);
+  const [wheelFromRotation, setWheelFromRotation] = useState(search.wheelFromRotation);
   const [wheelResult, setWheelResult] = useState(search.wheelResult);
   const [wheelSpinStartedAt, setWheelSpinStartedAt] = useState(search.wheelSpinStartedAt);
   const [connected, setConnected] = useState(false);
@@ -68,7 +70,7 @@ function Presentation() {
   const state = useRef({ slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories, wheelRotation, wheelResult, wheelSpinStartedAt });
   const lastSeen = useRef(0);
   const touchX = useRef<number | null>(null);
-  const currentState = { slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories, wheelRotation, wheelResult, wheelSpinStartedAt };
+  const currentState = { slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories, wheelRotation, wheelFromRotation, wheelResult, wheelSpinStartedAt };
   useEffect(() => { state.current = currentState; });
   const resetCategories = useCallback(() => {
     const currentMenuIds = state.current.slide === 21 ? secondRoundCategorySlideIds : categorySlideIds;
@@ -103,6 +105,7 @@ function Presentation() {
     }
     if (resetWheel) {
       setWheelRotation(0);
+      setWheelFromRotation(0);
       setWheelResult(0);
       setWheelSpinStartedAt(0);
     }
@@ -133,7 +136,7 @@ function Presentation() {
         ...prev,
         slide: targetId,
         ...(display ? {} : { usedCategories: nextUsedCategories.join(',') }),
-        ...(resetWheel ? { wheelRotation: 0, wheelResult: 0, wheelSpinStartedAt: 0 } : {}),
+        ...(resetWheel ? { wheelRotation: 0, wheelFromRotation: 0, wheelResult: 0, wheelSpinStartedAt: 0 } : {}),
       }),
       replace: true,
     });
@@ -141,14 +144,16 @@ function Presentation() {
 
   const spinWheel = useCallback(() => {
     if (display || state.current.slide !== 89) return;
-    const nextSpin = createWheelSpin(state.current.wheelRotation);
+    const fromRotation = state.current.wheelRotation;
+    const nextSpin = createWheelSpin(fromRotation);
     const startedAt = Date.now();
+    setWheelFromRotation(fromRotation);
     setWheelRotation(nextSpin.rotation);
     setWheelResult(nextSpin.result);
     setWheelSpinStartedAt(startedAt);
     void navigate({
       to: '.',
-      search: previous => ({ ...previous, wheelRotation: nextSpin.rotation, wheelResult: nextSpin.result, wheelSpinStartedAt: startedAt }),
+      search: previous => ({ ...previous, wheelRotation: nextSpin.rotation, wheelFromRotation: fromRotation, wheelResult: nextSpin.result, wheelSpinStartedAt: startedAt }),
       replace: true,
     });
   }, [display, navigate]);
@@ -188,6 +193,7 @@ function Presentation() {
         const receivedUsedCategories = message.usedCategories ?? [];
         setUsedCategories(receivedUsedCategories);
         setWheelRotation(message.wheelRotation ?? 0);
+        setWheelFromRotation(message.wheelFromRotation ?? 0);
         setWheelResult(message.wheelResult ?? 0);
         setWheelSpinStartedAt(message.wheelSpinStartedAt ?? 0);
         void navigate({
@@ -196,6 +202,7 @@ function Presentation() {
             ...previous,
             usedCategories: receivedUsedCategories.join(','),
             wheelRotation: message.wheelRotation ?? 0,
+            wheelFromRotation: message.wheelFromRotation ?? 0,
             wheelResult: message.wheelResult ?? 0,
             wheelSpinStartedAt: message.wheelSpinStartedAt ?? 0,
           }),
@@ -228,10 +235,11 @@ function Presentation() {
       timerStartedAt,
       usedCategories,
       wheelRotation,
+      wheelFromRotation,
       wheelResult,
       wheelSpinStartedAt,
     } satisfies DisplayMessage);
-  }, [index, black, display, session, animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories, wheelRotation, wheelResult, wheelSpinStartedAt]);
+  }, [index, black, display, session, animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories, wheelRotation, wheelFromRotation, wheelResult, wheelSpinStartedAt]);
   useEffect(() => {
     if (!timerRunning) return;
     const interval = window.setInterval(() => setSeconds(v => v + 1), 1000);
@@ -383,6 +391,7 @@ function Presentation() {
     url.searchParams.set('timerStartedAt', String(timerStartedAt ?? 0));
     url.searchParams.set('usedCategories', usedCategories.join(','));
     url.searchParams.set('wheelRotation', String(wheelRotation));
+    url.searchParams.set('wheelFromRotation', String(wheelFromRotation));
     url.searchParams.set('wheelResult', String(wheelResult));
     url.searchParams.set('wheelSpinStartedAt', String(wheelSpinStartedAt));
     if (output.current && !output.current.closed) { output.current.focus(); return; }
@@ -393,7 +402,7 @@ function Presentation() {
   const filtered = slides.filter(s => `${s.id} ${s.title}`.toLowerCase().includes(filter.toLowerCase()));
 
   if (display) return <main className="audience">
-    {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []} skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))} wheelRotation={wheelRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} priority />}
+    {!black && <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []} skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))} wheelRotation={wheelRotation} wheelFromRotation={wheelFromRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} priority />}
     {started && !connected && <div className="audience-connection-warning" role="status"><Monitor size={22}/><strong>Promítací okno ztratilo spojení</strong><span>Zkontrolujte, že moderátorský panel stále běží.</span></div>}
     {!started && <div className="audience-setup"><div><Monitor size={32}/><h1>Obrazovka pro diváky</h1><p>Přetáhněte toto okno na projektor nebo druhou obrazovku.<br/>Potom spusťte promítání. Ovládání zůstává na notebooku.</p><button className="primary-button" onClick={() => { setStarted(true); void fullscreen(); }}><Maximize size={18}/> Spustit promítání</button><p className="small-note">Zvuk přehrává moderátorský notebook. Připojte jeho zvuk k reproduktorům.</p></div></div>}
   </main>;
@@ -420,7 +429,7 @@ function Presentation() {
             else void playTrack(n);
           }}
           wheelRotation={wheelRotation}
-          wheelResult={wheelResult}
+          wheelFromRotation={wheelFromRotation} wheelResult={wheelResult}
           wheelSpinStartedAt={wheelSpinStartedAt}
           onWheelSpin={spinWheel}
           priority

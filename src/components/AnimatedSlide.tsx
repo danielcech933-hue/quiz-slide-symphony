@@ -21,6 +21,7 @@ type AnimatedSlideProps = {
   onResetCategories?: () => void;
   onAudioPlay?: (track: number) => void;
   wheelRotation?: number;
+  wheelFromRotation?: number;
   wheelResult?: number;
   wheelSpinStartedAt?: number;
   onWheelSpin?: () => void;
@@ -75,6 +76,7 @@ export function AnimatedSlide({
   onResetCategories,
   onAudioPlay,
   wheelRotation = 0,
+  wheelFromRotation = 0,
   wheelResult = 0,
   wheelSpinStartedAt = 0,
   onWheelSpin,
@@ -174,7 +176,7 @@ export function AnimatedSlide({
       data-slide={slide.id}
       data-animation-kind={config?.kind ?? "none"}
     >
-      <NativeSlideArtwork slide={slide} step={step} hiddenCategorySlideIds={hiddenCategorySlideIds} onNavigate={onNavigate} onResetCategories={onResetCategories} onAudioPlay={onAudioPlay} wheelRotation={wheelRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} onWheelSpin={onWheelSpin} />
+      <NativeSlideArtwork slide={slide} step={step} hiddenCategorySlideIds={hiddenCategorySlideIds} onNavigate={onNavigate} onResetCategories={onResetCategories} onAudioPlay={onAudioPlay} wheelRotation={wheelRotation} wheelFromRotation={wheelFromRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} onWheelSpin={onWheelSpin} />
       <QuestionArtwork slide={slide} showAnswers={false} />
 
       {config?.kind && (

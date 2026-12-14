@@ -27,7 +27,7 @@ export function createWheelSpin(currentRotation: number, random: () => number = 
 }
 
 export type DisplayMessage =
-  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null; usedCategories?: number[]; wheelRotation?: number; wheelResult?: number; wheelSpinStartedAt?: number }
+  | { type: 'state'; slide: number; black: boolean; step?: number; enteredAt?: number; revealStartedAt?: number | null; timerStartedAt?: number | null; usedCategories?: number[]; wheelRotation?: number; wheelFromRotation?: number; wheelResult?: number; wheelSpinStartedAt?: number }
   | { type: 'hello' }
   | { type: 'ping' }
   | { type: 'bye' };
@@ -41,6 +41,7 @@ export function isDisplayMessage(value: unknown): value is DisplayMessage {
   if ('timerStartedAt' in value && value.timerStartedAt !== undefined && value.timerStartedAt !== null && (typeof value.timerStartedAt !== 'number' || !Number.isFinite(value.timerStartedAt) || value.timerStartedAt < 0)) return false;
   if ('usedCategories' in value && value.usedCategories !== undefined && (!Array.isArray(value.usedCategories) || value.usedCategories.some(id => typeof id !== 'number' || !Number.isSafeInteger(id) || id < 1))) return false;
   if ('wheelRotation' in value && value.wheelRotation !== undefined && (typeof value.wheelRotation !== 'number' || !Number.isFinite(value.wheelRotation) || value.wheelRotation < 0)) return false;
+  if ('wheelFromRotation' in value && value.wheelFromRotation !== undefined && (typeof value.wheelFromRotation !== 'number' || !Number.isFinite(value.wheelFromRotation) || value.wheelFromRotation < 0)) return false;
   if ('wheelResult' in value && value.wheelResult !== undefined && ![0, 10, 15, 20].includes(value.wheelResult as number)) return false;
   if ('wheelSpinStartedAt' in value && value.wheelSpinStartedAt !== undefined && (typeof value.wheelSpinStartedAt !== 'number' || !Number.isFinite(value.wheelSpinStartedAt) || value.wheelSpinStartedAt < 0)) return false;
   return true;
