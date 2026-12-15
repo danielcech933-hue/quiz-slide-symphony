@@ -1,5 +1,5 @@
 export function clampSlide(value: number, total: number): number {
-  return Math.max(1, Math.min(total, Number.isFinite(value) ? Math.trunc(value) : 1));
+  return Math.max(0, Math.min(total, Number.isFinite(value) ? Math.trunc(value) : 0));
 }
 export async function restartAudio(audio: Pick<HTMLAudioElement, 'pause' | 'play' | 'currentTime' | 'src'>, src: string): Promise<void> {
   audio.pause();
@@ -43,7 +43,7 @@ export type DisplayMessage =
 export function isDisplayMessage(value: unknown): value is DisplayMessage {
   if (!value || typeof value !== 'object' || !('type' in value)) return false;
   if (value.type === 'hello' || value.type === 'ping' || value.type === 'bye') return true;
-  if (value.type !== 'state' || !('slide' in value) || typeof value.slide !== 'number' || !Number.isSafeInteger(value.slide) || value.slide < 1 || !('black' in value) || typeof value.black !== 'boolean') return false;
+  if (value.type !== 'state' || !('slide' in value) || typeof value.slide !== 'number' || !Number.isSafeInteger(value.slide) || value.slide < 0 || !('black' in value) || typeof value.black !== 'boolean') return false;
   if ('step' in value && value.step !== undefined && (typeof value.step !== 'number' || !Number.isSafeInteger(value.step) || value.step < 0)) return false;
   if ('enteredAt' in value && value.enteredAt !== undefined && (typeof value.enteredAt !== 'number' || !Number.isFinite(value.enteredAt) || value.enteredAt < 0)) return false;
   if ('revealStartedAt' in value && value.revealStartedAt !== undefined && value.revealStartedAt !== null && (typeof value.revealStartedAt !== 'number' || !Number.isFinite(value.revealStartedAt) || value.revealStartedAt < 0)) return false;
