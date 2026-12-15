@@ -535,7 +535,7 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
       <Header eyebrow="REKAPITULACE" title="Burzovní symboly" subtitle="Co jednotlivé značky představují." />
       <div className="native-ticker-grid">{items.map((item, i) => <article key={item[0]} className="native-ticker-card">
         <img
-          className="native-ticker-logo-image"
+          className={`native-ticker-logo-image ${id === 76 && item[0] === "NKE" ? "native-ticker-logo-image--light" : ""}`}
           src={id === 54 ? tickerLogos54[i] : tickerLogos76[i]}
           alt={`Logo / obrázek ${item[0]}`}
           loading="eager"

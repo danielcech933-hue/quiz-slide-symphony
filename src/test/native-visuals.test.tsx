@@ -192,6 +192,7 @@ describe('Native visual system coverage', () => {
     expect(recap76.match(/native-ticker-logo-image/g)).toHaveLength(5);
     for (const symbol of ['WMT', 'JPY / TRY', 'ZW', 'MDLZ', 'HOG']) expect(recap54).toContain(symbol);
     for (const symbol of ['KO', 'AXP', 'DIS', 'NKE', 'PEP']) expect(recap76).toContain(symbol);
+    expect(recap76).toContain('native-ticker-logo-image--light');
     for (const description of ['The Coca-Cola Company', 'American Express Company', 'The Walt Disney Company', 'NIKE, Inc.', 'PepsiCo, Inc.']) {
       expect(recap76).not.toContain(description);
     }
