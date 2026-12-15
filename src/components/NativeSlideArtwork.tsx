@@ -500,10 +500,8 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
     return <div className="native-slide native-outline-recap">
       {nav}
       <Header eyebrow="REKAPITULACE · OBRYSY STÁTŮ" title="Státy a jejich sousedé" subtitle="Přehled zemí a okolních států." />
-      <div className="native-outline-grid">{outlineRecap.map((item, i) => <article key={item[0]} className="native-outline-card">
-        <span className="native-outline-number">0{i + 1}</span>
+      <div className="native-outline-grid">{outlineRecap.map((item) => <article key={item[0]} className="native-outline-card">
         <img className="native-outline-recap-image" src={item[2]} alt={`Barevný obrys státu ${item[0]}`} loading="eager" />
-        <strong>{item[0]}</strong><p>{item[1]}</p>
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;

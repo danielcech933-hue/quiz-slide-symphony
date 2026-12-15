@@ -73,7 +73,7 @@ describe('Native visual system coverage', () => {
     }
   });
 
-  it('renders five matching coloured outline images in equal recap cards on slide 46', () => {
+  it('renders only the five coloured outline images in image-only cards on slide 46', () => {
     const recap = renderToStaticMarkup(<NativeSlideArtwork slide={slides[45]} step={0} />);
     const expected = [
       '/obrys norsko barevný.jpg',
@@ -85,11 +85,9 @@ describe('Native visual system coverage', () => {
     for (const src of expected) expect(recap).toContain(`src="${src}"`);
     expect(recap.match(/native-outline-recap-image/g)).toHaveLength(5);
     expect(recap.match(/native-outline-card/g)).toHaveLength(5);
-    expect(recap).toContain('NORSKO');
-    expect(recap).toContain('KYPR');
-    expect(recap).toContain('MAĎARSKO');
-    expect(recap).toContain('FRANCIE');
-    expect(recap).toContain('ARGENTINA');
+    expect(recap).not.toContain('native-outline-number');
+    expect(recap).not.toContain('<strong');
+    expect(recap).not.toContain('<p');
   });
 
   it('uses the five uploaded first-round flag images on slides 24–28 in the correct order', () => {
