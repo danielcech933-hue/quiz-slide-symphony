@@ -376,7 +376,7 @@ function Presentation() {
 
     setMusicTrack(nextTrack);
     setMusicTime(0);
-    setMusicDuration(0);
+    if (!isSameAudioSource(player.currentSrc || player.src, selected.url, window.location.href)) setMusicDuration(0);
     setMusicNotice('');
     try {
       await restartAudio(player, selected.url);
