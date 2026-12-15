@@ -20,8 +20,10 @@ describe('Question prompt separation', () => {
 });
 
 describe('Slide audio autoplay', () => {
-  it('keeps the five soundtrack samples on slide 22 manual-only', () => {
-    expect(shouldAutoPlaySlideAudio(22, true, false)).toBe(false);
+  it('keeps soundtrack samples on slides 22, 56 and 57 manual-only', () => {
+    for (const slideId of [22, 56, 57]) {
+      expect(shouldAutoPlaySlideAudio(slideId, true, false)).toBe(false);
+    }
   });
 
   it('autoplays stopky on all short countdown slides but waits for moderator on slide 90', () => {

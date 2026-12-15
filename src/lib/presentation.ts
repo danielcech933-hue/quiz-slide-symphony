@@ -135,7 +135,7 @@ export function isSameAudioSource(currentSrc: string, requestedSrc: string, base
 }
 
 
-/** Slide 22 has five soundtrack samples that the moderator starts manually. */
+/** Slides 22, 56 and 57 contain audio samples that the moderator starts manually. Slide 90 also waits for the moderator's countdown start. */
 export function shouldAutoPlaySlideAudio(slideId: number, hasAudio: boolean, hasManualAudioButtons: boolean): boolean {
-  return hasAudio && slideId !== 22 && slideId !== 90 && !hasManualAudioButtons;
+  return hasAudio && ![22, 56, 57, 90].includes(slideId) && !hasManualAudioButtons;
 }
