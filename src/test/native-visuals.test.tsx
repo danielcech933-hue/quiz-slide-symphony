@@ -143,11 +143,13 @@ describe('Native visual system coverage', () => {
     expect(recap54).not.toContain('Americký maloobchodní řetězec');
     expect(recap54).not.toContain('MĚNOVÝ PÁR');
     expect(recap54).not.toContain('FUTURES NA PŠENICI');
-    expect(recap54).toContain('Walmart Inc.');
-    expect(recap54).toContain('JPY / TRY');
-    expect(recap54).toContain('Chicago SRW pšenice');
-    expect(recap54).toContain('Mondelēz');
-    expect(recap54).toContain('Harley-Davidson, Inc.');
+    for (const symbol of ['WMT', 'JPY / TRY', 'ZW', 'MDLZ', 'HOG']) {
+      expect(recap54).toContain(symbol);
+    }
+    expect(recap54).not.toContain('Walmart Inc.');
+    expect(recap54).not.toContain('Japonský jen / Turecká lira');
+    expect(recap54).not.toContain('Chicago SRW pšenice');
+    expect(recap54).not.toContain('Harley-Davidson, Inc.');
     expect(recap76).not.toContain('native-ticker-logo-image');
     expect(recap76).toContain('native-ticker-logo');
   });

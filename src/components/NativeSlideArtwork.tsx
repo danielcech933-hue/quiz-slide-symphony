@@ -524,8 +524,8 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
         {id === 54
           ? <img className="native-ticker-logo-image" src={tickerLogos54[i]} alt={`Logo / ilustrace ${item[0]}`} loading="eager" />
           : <span className="native-ticker-logo">{item[0].slice(0, 4)}</span>}
-        <b>{item[0]}</b><strong>{item[1]}</strong>
-        {id === 76 && <span>{item[2]}</span>}
+        <b>{item[0]}</b>
+        {id === 76 && <><strong>{item[1]}</strong><span>{item[2]}</span></>}
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;
