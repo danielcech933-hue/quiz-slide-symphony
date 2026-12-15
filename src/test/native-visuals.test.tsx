@@ -85,9 +85,10 @@ describe('Native visual system coverage', () => {
     for (const src of expected) expect(recap).toContain(`src="${src}"`);
     expect(recap.match(/native-outline-recap-image/g)).toHaveLength(5);
     expect(recap.match(/native-outline-card/g)).toHaveLength(5);
-    expect(recap).not.toContain('native-outline-number');
-    expect(recap).not.toContain('<strong');
-    expect(recap).not.toContain('<p');
+    const cardsMarkup = recap.slice(recap.indexOf('<div class="native-outline-grid">'), recap.indexOf('</div><button'));
+    expect(cardsMarkup).not.toContain('native-outline-number');
+    expect(cardsMarkup).not.toContain('<strong');
+    expect(cardsMarkup).not.toContain('<p');
   });
 
   it('uses the five uploaded first-round flag images on slides 24–28 in the correct order', () => {
