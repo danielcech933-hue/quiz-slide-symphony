@@ -251,11 +251,6 @@ function Presentation() {
     if (next) { const img = new Image(); img.src = next.image; }
   }, [index, display, next]);
   useEffect(() => {
-    const openingArtwork = new Image();
-    openingArtwork.decoding = 'async';
-    openingArtwork.src = '/child-face-portrait-kling-image-4-0-ai-playground-007855.png';
-  }, []);
-  useEffect(() => {
     if (!session || !('BroadcastChannel' in window)) return;
     const bc = new BroadcastChannel(`vim-deck-${session}`);
     channel.current = bc;
@@ -610,7 +605,7 @@ function Presentation() {
   const filtered = slides.filter(s => `${s.id} ${s.title}`.toLowerCase().includes(filter.toLowerCase()));
 
   if (display) return <main className="audience">
-    {!black && (index === 0 ? <IntroVideo audience variant={introVariant} startedAt={introStartedAt} muted={true} /> : <div className="audience-slide-stage"><AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []} skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))} wheelRotation={wheelRotation} wheelFromRotation={wheelFromRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} countdownStartedAt={countdownStartedAt} introElapsedMs={introElapsedMs} priority />{index === 1 && <div key={enteredAt} className="slide-one-opening-overlay" aria-hidden="true"><img src="/child-face-portrait-kling-image-4-0-ai-playground-007855.png" alt="" /></div>}</div>)}
+    {!black && (index === 0 ? <IntroVideo audience variant={introVariant} startedAt={introStartedAt} muted={true} /> : <AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []} skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))} wheelRotation={wheelRotation} wheelFromRotation={wheelFromRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} countdownStartedAt={countdownStartedAt} introElapsedMs={introElapsedMs} priority />)}
     {started && !connected && <div className="audience-connection-warning" role="status"><Monitor size={22}/><strong>Promítací okno ztratilo spojení</strong><span>Zkontrolujte, že moderátorský panel stále běží.</span></div>}
     {!started && <div className="audience-setup"><div><Monitor size={32}/><h1>Obrazovka pro diváky</h1><p>Přetáhněte toto okno na projektor nebo druhou obrazovku.<br/>Potom spusťte promítání. Ovládání zůstává na notebooku.</p><button className="primary-button" onClick={() => { setStarted(true); void fullscreen(); }}><Maximize size={18}/> Spustit promítání</button><p className="small-note">Zvuk přehrává moderátorský notebook. Připojte jeho zvuk k reproduktorům.</p></div></div>}
   </main>;
@@ -680,7 +675,7 @@ function Presentation() {
           onCountdownReturn={returnToThirdRoundMenu}
           introElapsedMs={introElapsedMs}
           priority
-        />}{index === 1 && <div key={enteredAt} className="slide-one-opening-overlay" aria-hidden="true"><img src="/child-face-portrait-kling-image-4-0-ai-playground-007855.png" alt="" /></div>}
+        />}
         {black && <div className="black-indicator"><Monitor size={24}/><span>Diváci nyní vidí černou obrazovku</span></div>}
       </div><div className="navigation-bar"><button className="secondary-button" aria-label="Předchozí snímek" disabled={index === 0} onClick={() => go(index-1)}><ArrowLeft size={18}/><span>Předchozí</span></button><div className="slide-position"><input aria-label="Číslo snímku" type="number" key={index} min="0" max={slides.length} defaultValue={index} onBlur={e => go(Number(e.currentTarget.value))} onKeyDown={e => {if(e.key==='Enter') e.currentTarget.blur();}}/><span>/ {slides.length}</span></div><button className="next-button" aria-label={index === 0 ? "Spustit kvíz" : "Další snímek"} disabled={index === slides.length} onClick={() => go(index+1)}>{index === 0 ? <><Play size={18}/><span>Spustit kvíz</span></> : <><span>Další snímek</span><ArrowRight size={18}/></>} </button>{index === 88 && <button className="secondary-button end-button" aria-label="Přejít na závěrečný snímek 92" onClick={() => go(92)}><Flag size={17}/><span>KONEC</span></button>}{index === 0 && <button className="secondary-button ori-button" onClick={startOriVideo} aria-pressed={introVariant === 'ori'}><PhoneCall size={17}/><span>ORI</span></button>}</div><div className="below-stage"><span><span className="keyboard-pair"><kbd>←</kbd><kbd>→</kbd></span> pro přepínání snímků</span><button className="text-button" onClick={() => setGrid(true)}><Grid2X2 size={15}/> Přehled snímků</button></div>
       <section className="notes-panel"><div className="panel-caption"><span>POZNÁMKY MODERÁTORA</span><span className="private-tag">Jen pro vás</span></div><p>{index === 0 ? 'Úvodní video se přehrává automaticky ve smyčce. Tlačítkem ORI spustíte druhé video; „Spustit kvíz“ přejde na původní snímek 1.' : (slide.notes || 'Tento snímek nemá poznámky v původní prezentaci.')}</p>{index > 0 && slide.links.length > 0 && <div className="original-links"><span>Původní odkazy na snímku</span>{slide.links.map((link,n) => <button className="link-chip" key={`${link.slide}-${n}`} onClick={() => go(link.slide)}>{link.label}<ChevronRight size={13}/><span>{link.slide}</span></button>)}</div>}</section></section>
