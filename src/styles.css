@@ -1388,3 +1388,27 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .music-volume input { flex: 1; min-width: 0; accent-color: var(--warm); cursor: pointer; }
 .music-volume > span { min-width: 30px; color: var(--text-soft); text-align: right; font-size: 9px; }
 .music-notice { margin: 9px 0 0; color: var(--warm); font-size: 9px; line-height: 1.5; }
+
+/* Slide 1: brief opening artwork before the sponsor logos are revealed. */
+.audience-slide-stage { position: relative; width: 100%; height: 100%; }
+.slide-one-opening-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #070b13;
+  animation: slide-one-opening-hide 650ms ease 2.35s forwards;
+  pointer-events: none;
+}
+.slide-one-opening-overlay img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@keyframes slide-one-opening-hide {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
