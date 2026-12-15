@@ -51,7 +51,7 @@ describe('Native visual system coverage', () => {
     expect(slide38Markup).not.toContain('native-recap-flag');
     expect(slide84Markup).not.toContain('native-recap-flag');
     for (const country of ['FINSKO', 'SLOVINSKO', 'KAZACHSTÁN', 'JIŽNÍ KOREA', 'NĚMECKO']) {
-      expect(slide84Markup).not.toContain(`<strong>${country}</strong>`);
+      expect(slide84Markup).toContain(`<strong>${country}</strong>`);
     }
   });
 
