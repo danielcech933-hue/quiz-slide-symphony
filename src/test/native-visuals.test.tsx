@@ -189,7 +189,7 @@ describe('Native visual system coverage', () => {
     for (const src of logos54) expect(recap54).toContain(`src="${src}"`);
     for (const src of logos76) expect(recap76).toContain(`src="${src}"`);
     expect(recap54.match(/native-ticker-logo-image/g)).toHaveLength(5);
-    expect(recap76.match(/native-ticker-logo-image/g)).toHaveLength(5);
+    expect(recap76.match(/<img class="native-ticker-logo-image/g)).toHaveLength(5);
     for (const symbol of ['WMT', 'JPY / TRY', 'ZW', 'MDLZ', 'HOG']) expect(recap54).toContain(symbol);
     for (const symbol of ['KO', 'AXP', 'DIS', 'NKE', 'PEP']) expect(recap76).toContain(symbol);
     expect(recap76).toContain('native-ticker-logo-image--light');
