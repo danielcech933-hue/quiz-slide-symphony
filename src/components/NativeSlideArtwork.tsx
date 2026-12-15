@@ -5,20 +5,20 @@ import { getRemainingCountdownSeconds, WHEEL_SPIN_DURATION_MS } from "@/lib/pres
 
 type NativeSlideArtworkProps = {
   slide: Slide;
-  step?: number;
-  hiddenCategorySlideIds?: number[];
-  onNavigate?: (slideId: number) => void;
-  onResetCategories?: () => void;
-  onAudioPlay?: (track: number) => void;
-  wheelRotation?: number;
-  wheelFromRotation?: number;
-  wheelResult?: number;
-  wheelSpinStartedAt?: number;
-  onWheelSpin?: () => void;
-  countdownStartedAt?: number;
-  introElapsedMs?: number;
-  onCountdownStart?: () => void;
-  onCountdownReturn?: () => void;
+  step?: number | undefined;
+  hiddenCategorySlideIds?: number[] | undefined;
+  onNavigate?: ((slideId: number) => void) | undefined;
+  onResetCategories?: (() => void) | undefined;
+  onAudioPlay?: ((track: number) => void) | undefined;
+  wheelRotation?: number | undefined;
+  wheelFromRotation?: number | undefined;
+  wheelResult?: number | undefined;
+  wheelSpinStartedAt?: number | undefined;
+  onWheelSpin?: (() => void) | undefined;
+  countdownStartedAt?: number | undefined;
+  introElapsedMs?: number | undefined;
+  onCountdownStart?: (() => void) | undefined;
+  onCountdownReturn?: (() => void) | undefined;
 };
 
 const BACKGROUND = "/animations/christmas-background.webp";
@@ -55,8 +55,8 @@ function CountdownChallenge({
 }: {
   duration: number;
   startedAt: number;
-  onStart?: () => void;
-  onReturn?: () => void;
+  onStart?: (() => void) | undefined;
+  onReturn?: (() => void) | undefined;
 }) {
   const [now, setNow] = useState(() => Date.now());
 
@@ -100,8 +100,8 @@ function WheelOfFortune({
   fromRotation: number;
   result: number;
   spinStartedAt: number;
-  onSpin?: () => void;
-  onBack?: () => void;
+  onSpin?: (() => void) | undefined;
+  onBack?: (() => void) | undefined;
 }) {
   const rotorRef = useRef<HTMLDivElement>(null);
   const [spinning, setSpinning] = useState(false);
@@ -155,6 +155,7 @@ function WheelOfFortune({
             const startPoint = point(start, 278);
             const endPoint = point(end, 278);
             const center = WHEEL_SEGMENT_CENTERS[index];
+            if (center === undefined) return null;
             const labelPoint = point(center, 184);
             let labelRotation = center + 90;
             if (labelRotation > 90 && labelRotation < 270) labelRotation -= 180;
@@ -278,11 +279,11 @@ const cityRecap84 = [
 ];
 
 
-function NavChip({ label, target, onNavigate }: { label: string; target: number; onNavigate?: (slideId: number) => void }) {
+function NavChip({ label, target, onNavigate }: { label: string; target: number; onNavigate?: ((slideId: number) => void) | undefined }) {
   return <button type="button" className="native-nav-chip" onClick={event => { event.stopPropagation(); onNavigate?.(target); }}>{label}</button>;
 }
 
-function ActionButton({ slide, onNavigate, label }: { slide: Slide; onNavigate?: (slideId: number) => void; label?: string }) {
+function ActionButton({ slide, onNavigate, label }: { slide: Slide; onNavigate?: ((slideId: number) => void) | undefined; label?: string }) {
   const link = (slide.id === 85 || slide.id === 86)
     ? slide.links.find(item => /UKONČIT 2\. KOLO/i.test(item.label))
     : slide.links.find(item => /SPUSTIT|ZAČÍT|POKRAČOVAT|REKAP|ZPĚT|KONEC/i.test(item.label)) ?? slide.links[0];
@@ -300,7 +301,7 @@ function Header({ eyebrow, title, subtitle }: { eyebrow: string; title: string; 
   </header>;
 }
 
-function AudioTiles({ slide, onAudioPlay, startIndex = 0 }: { slide: Slide; onAudioPlay?: (track: number) => void; startIndex?: number }) {
+function AudioTiles({ slide, onAudioPlay, startIndex = 0 }: { slide: Slide; onAudioPlay?: ((track: number) => void) | undefined; startIndex?: number }) {
   return <div className={"native-audio-tiles count-" + slide.audio.length}>
     {slide.audio.map((clip, index) => (
       <button key={clip.file} type="button" className="native-audio-tile" onClick={event => { event.stopPropagation(); onAudioPlay?.(startIndex + index); }}>
@@ -514,7 +515,7 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
       <div className="native-recap-grid">{items.map((item, i) => <article key={item[1]} className="native-recap-card">
         {(id === 38 || id === 84)
           ? <img src={item[0]} className="native-recap-photo" alt={item[2]} loading="eager" />
-          : <FlagArtwork code={({ "🇫🇮": "FI", "🇸🇮": "SI", "🇰🇿": "KZ", "🇰🇷": "KR", "🇩🇪": "DE" } as Record<string, string>)[item[0]] ?? "FI"} className="native-recap-flag" title={item[1]} />}
+          : <FlagArtwork code={({ "🇫🇮": "FI", "🇸🇮": "SI", "🇰🇿": "KZ", "🇰🇷": "KR", "🇩🇪": "DE" } as Record<string, string>)[item[0] ?? ""] ?? "FI"} className="native-recap-flag" title={item[1]} />}
         <strong>{item[1]}</strong><span>{item[2]}</span>
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />

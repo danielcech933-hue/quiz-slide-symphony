@@ -60,7 +60,7 @@ describe('Wheel of fortune', () => {
       const spin = createWheelSpin(720, () => samples.shift() ?? 0);
       expect(spin.result).toBe(value);
       expect(spin.rotation).toBeGreaterThan(720 + 5 * 360);
-      const pointerAngle = ((centers[index] + spin.rotation) % 360 + 360) % 360;
+      const pointerAngle = ((centers[index]! + spin.rotation) % 360 + 360) % 360;
       expect(pointerAngle).toBeCloseTo(270, 6);
     });
   });

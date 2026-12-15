@@ -89,6 +89,7 @@ function Presentation() {
   const go = useCallback((value: number) => {
     const targetId = clampSlide(value, slides.length);
     const targetSlide = slides[targetId - 1];
+    const targetAudio = targetSlide?.audio[0];
     const changedSlide = targetId !== state.current.slide;
     const timestamp = Date.now();
     const selectedCategory = !display && (
@@ -125,9 +126,9 @@ function Presentation() {
       setIntroElapsedMs(0);
       setNotice('');
 
-      if (shouldAutoPlaySlideAudio(targetId, Boolean(targetSlide?.audio[0]), animationManifest[targetId]?.kind === "audio-buttons") && audio.current) {
+      if (shouldAutoPlaySlideAudio(targetId, Boolean(targetAudio), animationManifest[targetId]?.kind === "audio-buttons") && targetAudio && audio.current) {
         prestartedSlide.current = targetId;
-        void restartAudio(audio.current, targetSlide.audio[0].url).catch(() => {
+        void restartAudio(audio.current, targetAudio.url).catch(() => {
           setNotice('Automatické přehrání prohlížeč zablokoval. Klikněte na Přehrát.');
         });
       } else {

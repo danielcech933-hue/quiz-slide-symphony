@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-type FlagArtworkProps = { code: string; className?: string; title?: string };
+type FlagArtworkProps = { code: string; className?: string | undefined; title?: string | undefined };
 
 const flagTitles: Record<string, string> = {
   EE: "Estonsko", MT: "Malta", ES: "Španělsko", IR: "Írán", RO: "Rumunsko",

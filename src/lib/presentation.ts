@@ -27,12 +27,12 @@ const WHEEL_SEGMENT_CENTERS_DEG = [-60, 0, 60, 120, 180, 240] as const;
 export function createWheelSpin(currentRotation: number, random: () => number = Math.random): { rotation: number; result: (typeof WHEEL_SEGMENT_VALUES)[number] } {
   const safeRandom = (value: number) => Number.isFinite(value) ? Math.min(0.999999999, Math.max(0, value)) : 0;
   const segmentIndex = Math.floor(safeRandom(random()) * WHEEL_SEGMENT_VALUES.length);
-  const targetAngle = ((270 - WHEEL_SEGMENT_CENTERS_DEG[segmentIndex]) % 360 + 360) % 360;
+  const targetAngle = ((270 - WHEEL_SEGMENT_CENTERS_DEG[segmentIndex]!) % 360 + 360) % 360;
   const safeRotation = Number.isFinite(currentRotation) ? Math.max(0, currentRotation) : 0;
   const currentAngle = ((safeRotation % 360) + 360) % 360;
   const alignment = (targetAngle - currentAngle + 360) % 360;
   const extraTurns = 5 + Math.floor(safeRandom(random()) * 3);
-  return { rotation: safeRotation + alignment + extraTurns * 360, result: WHEEL_SEGMENT_VALUES[segmentIndex] };
+  return { rotation: safeRotation + alignment + extraTurns * 360, result: WHEEL_SEGMENT_VALUES[segmentIndex]! };
 }
 
 export type DisplayMessage =

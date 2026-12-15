@@ -121,7 +121,7 @@ describe('Native visual system coverage', () => {
   });
 
   it('renders only the five coloured outline images in image-only cards on slide 46', () => {
-    const recap = renderToStaticMarkup(<NativeSlideArtwork slide={slides[45]} step={0} />);
+    const recap = renderToStaticMarkup(<NativeSlideArtwork slide={slides[45]!} step={0} />);
     const expected = [
       '/obrys norsko barevný.jpg',
       '/obrys kypr barevný.jpg',
@@ -242,8 +242,8 @@ describe('Native visual system coverage', () => {
   });
 
   it('uses the correct five small flag images in slide 30 and slide 68 recaps', () => {
-    const recap30 = renderToStaticMarkup(<NativeSlideArtwork slide={slides[29]} step={0} />);
-    const recap68 = renderToStaticMarkup(<NativeSlideArtwork slide={slides[67]} step={0} />);
+    const recap30 = renderToStaticMarkup(<NativeSlideArtwork slide={slides[29]!} step={0} />);
+    const recap68 = renderToStaticMarkup(<NativeSlideArtwork slide={slides[67]!} step={0} />);
     const paths30 = [
       '/vlajka estonska.webp',
       '/vlajka malty.webp',
@@ -310,7 +310,7 @@ describe('Native visual system coverage', () => {
   });
 
   it('reveals partner logos in music order and resolves to the VÍM finale', () => {
-    const intro = slides[0];
+    const intro = slides[0]!;
     const opening = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={0} />);
     expect(opening).toContain("PROJEKT PODPOŘILI");
     expect(opening).not.toContain('alt="RENKEI"');
@@ -350,7 +350,7 @@ describe('Native visual system coverage', () => {
   });
 
   it('uses the real film titles from the deck notes on the film recap slide', () => {
-    const recap = renderToStaticMarkup(<NativeSlideArtwork slide={slides[59]} step={0} />);
+    const recap = renderToStaticMarkup(<NativeSlideArtwork slide={slides[59]!} step={0} />);
     for (const title of ['Císařův pekař – Pekařův císař', 'Forrest Gump', 'Kurva, hoši, guten tag!', 'Marečku, podejte mi pero!', 'Sněženky a machři']) {
       expect(recap).toContain(title);
     }
@@ -358,8 +358,8 @@ describe('Native visual system coverage', () => {
   });
 
   it('does not use old full-slide crop artifacts in native audio and recap cards', () => {
-    const audio = renderToStaticMarkup(<NativeSlideArtwork slide={slides[58]} step={0} />);
-    const recap = renderToStaticMarkup(<NativeSlideArtwork slide={slides[59]} step={0} />);
+    const audio = renderToStaticMarkup(<NativeSlideArtwork slide={slides[58]!} step={0} />);
+    const recap = renderToStaticMarkup(<NativeSlideArtwork slide={slides[59]!} step={0} />);
     expect(audio).toContain('native-audio-wave');
     expect(recap).not.toContain('NÁZEV FILMU DOPLNIT');
   });
