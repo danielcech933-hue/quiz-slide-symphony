@@ -1352,3 +1352,8 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .intro-overview-thumbnail strong { font-size: 9px; letter-spacing: .16em; }
 /* Slightly zoom only slide 1's background frame to crop the visible edge watermark. */
 .native-sponsor-intro::before { transform: scale(1.055); transform-origin: center; }
+
+/* Moderator-only shortcut from the third-round menu to the closing slide. */
+.end-button { border-color: color-mix(in srgb, var(--warm) 48%, var(--line)); color: var(--warm); background: color-mix(in srgb, var(--warm) 10%, var(--surface)); }
+.end-button:hover { border-color: var(--warm); background: color-mix(in srgb, var(--warm) 18%, var(--surface)); }
+@media (max-width: 1100px) { .navigation-bar .end-button span { display: inline; } }
