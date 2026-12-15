@@ -146,20 +146,27 @@ describe('Native visual system coverage', () => {
     }
   });
 
-  it('uses the same five small flag images in slide 30 recap and keeps slide 68 unchanged', () => {
+  it('uses the correct five small flag images in slide 30 and slide 68 recaps', () => {
     const recap30 = renderToStaticMarkup(<NativeSlideArtwork slide={slides[29]} step={0} />);
     const recap68 = renderToStaticMarkup(<NativeSlideArtwork slide={slides[67]} step={0} />);
-    const paths = [
+    const paths30 = [
       '/vlajka estonska.webp',
       '/vlajka malty.webp',
       '/vlajka španělska.webp',
       '/vlajka iránu.webp',
       '/vlajka rumunska.png',
     ];
-    for (const path of paths) expect(recap30).toContain(`src="${path}"`);
+    const paths68 = [
+      '/vlajka italie.webp',
+      '/vlajka lichtenštejnska.webp',
+      '/vlajka alžírska.svg',
+      '/vlajka bulharska.webp',
+      '/vlajka irska.svg',
+    ];
+    for (const path of paths30) expect(recap30).toContain(`src="${path}"`);
+    for (const path of paths68) expect(recap68).toContain(`src="${path}"`);
     expect(recap30.match(/native-answer-flag-image/g)).toHaveLength(5);
-    expect(recap68).toContain('native-answer-flag');
-    expect(recap68).not.toContain('native-answer-flag-image');
+    expect(recap68.match(/native-answer-flag-image/g)).toHaveLength(5);
   });
 
   it('shows the five uploaded logo images on slide 54 in recap order and leaves slide 76 unchanged', () => {
