@@ -7,11 +7,12 @@ type IntroVideoProps = {
   variant?: IntroVideoVariant;
   startedAt?: number;
   muted?: boolean;
+  onEnded?: () => void;
 };
 
 /** Full-screen pre-roll before original slide 1, with an optional moderator-selected ORI clip. */
 export const IntroVideo = forwardRef<HTMLVideoElement, IntroVideoProps>(function IntroVideo(
-  { audience = false, variant = 'intro', startedAt = 0, muted = true },
+  { audience = false, variant = 'intro', startedAt = 0, muted = true, onEnded },
   forwardedRef,
 ) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -80,6 +81,7 @@ export const IntroVideo = forwardRef<HTMLVideoElement, IntroVideoProps>(function
         muted={shouldMute}
         playsInline
         preload="auto"
+        onEnded={isOri ? onEnded : undefined}
         aria-label={isOri ? 'Video ORI' : 'Úvodní video kvízu, přehrávané ve smyčce'}
       />
       {audience && isOri && !shouldMute && audioUnlockRequired && (
