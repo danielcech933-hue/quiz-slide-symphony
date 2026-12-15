@@ -154,6 +154,9 @@ describe('Presentation rules', () => {
     expect(isDisplayMessage({ type: 'state', slide: 1, black: false, introElapsedMs: -1 })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 22, black: false, usedCategories: [5, 0] })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 0, black: false })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: 0, black: false, introVariant: 'ori', introStartedAt: 1797345000000 })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: 0, black: false, introVariant: 'other' })).toBe(false);
+    expect(isDisplayMessage({ type: 'state', slide: 0, black: false, introStartedAt: -1 })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: -1, black: false })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 1.5, black: false })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 2, black: false, step: -1 })).toBe(false);

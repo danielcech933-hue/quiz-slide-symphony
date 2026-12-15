@@ -239,6 +239,8 @@ h1>span { color: var(--mint); }
 .navigation-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 17px; }
 .secondary-button { border: 1px solid var(--line); background: var(--surface); color: var(--text-soft); }
 .secondary-button:hover { background: var(--surface-hover); }
+.ori-button { border-color: color-mix(in srgb, var(--mint) 42%, var(--line)); color: var(--mint); background: var(--mint-wash); }
+.ori-button:hover,.ori-button[aria-pressed="true"] { border-color: var(--mint); background: color-mix(in srgb, var(--mint) 18%, var(--surface)); }
 .slide-position { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-dim); }
 .slide-position input { width: 40px; padding: 6px 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; color: var(--foreground); text-align: center; appearance: textfield; }
 .below-stage { display: flex; justify-content: space-between; align-items: center; color: var(--text-dim); margin-top: 15px; font-size: 10px; }
