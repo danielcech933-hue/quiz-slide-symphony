@@ -110,6 +110,16 @@ describe('Native visual system coverage', () => {
     }
   });
 
+  it('shows the uploaded looping reaction GIF on slide 86 only and keeps slide 85 as the jackpot', () => {
+    const slide86 = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 86)!} step={0} />);
+    const slide85 = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 85)!} step={0} />);
+    expect(slide86).toContain('src="/slide-86-laugh.gif"');
+    expect(slide86).toContain('native-penalty-gif');
+    expect(slide86).toContain('POKRAČOVAT');
+    expect(slide85).not.toContain('slide-86-laugh.gif');
+    expect(slide85).toContain('JACKPOT!');
+  });
+
   it('uses the uploaded national flag images on slides 78–82 in the correct country order', () => {
     const expected = [
       { id: 78, src: '/vlajka finska.webp', alt: 'Vlajka FINSKO' },

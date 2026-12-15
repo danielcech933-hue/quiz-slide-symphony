@@ -1135,3 +1135,31 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
   .native-ticker-card b { font-size: 12px; }
   .native-ticker-card strong { font-size: 9px; }
 }
+
+
+/* Slide 86: prominent looping reaction GIF with the -5 BODŮ text embedded in the animation. */
+.native-score-event--gif {
+  justify-content: center;
+  gap: clamp(10px,1.8vh,22px);
+}
+.native-penalty-gif {
+  display: block;
+  flex: 0 1 auto;
+  width: auto;
+  height: 62%;
+  max-width: min(78vw,900px);
+  max-height: 62%;
+  object-fit: contain;
+  object-position: center;
+  border: 1px solid rgba(245,213,139,.28);
+  border-radius: 14px;
+  box-shadow: 0 18px 56px rgba(0,0,0,.4), 0 0 28px rgba(226,74,74,.12);
+}
+@media (max-width: 720px) {
+  .native-penalty-gif {
+    width: auto;
+    max-width: 92%;
+    height: auto;
+    max-height: 58%;
+  }
+}

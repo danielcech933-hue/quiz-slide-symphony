@@ -614,13 +614,26 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
     </div>;
   }
 
-  if (id === 85 || id === 86) {
-    return <div className={"native-slide native-score-event " + (id === 85 ? "jackpot" : "penalty")}>
+  if (id === 86) {
+    return <div className="native-slide native-score-event penalty native-score-event--gif">
       {nav}
-      <div className="native-score-icon">{id === 85 ? "✦" : "−"}</div>
-      <span className="native-eyebrow">{id === 85 ? "MIMOŘÁDNÁ ODMĚNA" : "ZTRÁTA BODŮ"}</span>
-      <h1>{id === 85 ? "JACKPOT!" : "MÍNUS 5 BODŮ"}</h1>
-      <p>{id === 85 ? "ZLATÁ CIHLA · +5 BODŮ" : "Pokračujte ve hře."}</p>
+      <img
+        className="native-penalty-gif"
+        src="/slide-86-laugh.gif"
+        alt="Komická animace smíchu a gesta ruky s označením mínus pět bodů"
+        loading="eager"
+      />
+      <ActionButton slide={slide} onNavigate={onNavigate} label="POKRAČOVAT" />
+    </div>;
+  }
+
+  if (id === 85) {
+    return <div className="native-slide native-score-event jackpot">
+      {nav}
+      <div className="native-score-icon">✦</div>
+      <span className="native-eyebrow">MIMOŘÁDNÁ ODMĚNA</span>
+      <h1>JACKPOT!</h1>
+      <p>ZLATÁ CIHLA · +5 BODŮ</p>
       <ActionButton slide={slide} onNavigate={onNavigate} label="POKRAČOVAT" />
     </div>;
   }
