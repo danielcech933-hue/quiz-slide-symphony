@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { NativeSlideArtwork } from '@/components/NativeSlideArtwork';
+import { AnimatedSlide } from '@/components/AnimatedSlide';
 import { FlagArtwork, CountryOutline } from '@/components/FlagArtwork';
 import { slides } from '@/data/deck';
 
@@ -14,6 +15,23 @@ describe('Native visual system coverage', () => {
         expect(markup).toContain('native-slide');
       }
     }
+  });
+
+  it('adds the winter edge frame to the special category board while keeping its content above it', () => {
+    const categorySlide = slides.find(slide => slide.id === 4)!;
+    const markup = renderToStaticMarkup(
+      <AnimatedSlide
+        slide={categorySlide}
+        step={0}
+        enteredAt={0}
+        revealStartedAt={null}
+        timerStartedAt={null}
+      />
+    );
+    expect(markup).toContain('category-board-winter-frame');
+    expect(markup).toContain('category-board-backdrop');
+    expect(markup).toContain('category-board-content');
+    expect(markup.indexOf('category-board-winter-frame')).toBeLessThan(markup.indexOf('category-board-content'));
   });
 
   it('uses city photos on slides 38 and 84, with only the city name below slide 84 photos', () => {

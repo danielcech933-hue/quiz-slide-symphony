@@ -130,6 +130,7 @@ export function AnimatedSlide({
       >
         <div className="category-board-backdrop" aria-hidden="true" />
         <div className="category-board-vignette" aria-hidden="true" />
+        <div className="category-board-winter-frame" aria-hidden="true" />
         <div className="category-board-content">
           <header className="category-board-heading">
             <div>

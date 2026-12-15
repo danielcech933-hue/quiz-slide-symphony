@@ -339,7 +339,8 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .category-board-slide { isolation: isolate; background: #061326; color: #fff; }
 .category-board-backdrop { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(135deg, rgba(2, 13, 30, .08), rgba(2, 13, 30, .20)), url("/animations/christmas-background.webp"); background-size: cover; background-position: center; filter: saturate(1.2) brightness(1.12); }
 .category-board-vignette { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(2, 9, 22, .22) 100%), linear-gradient(180deg, rgba(3, 13, 28, .025), rgba(3, 13, 28, .16)); pointer-events: none; }
-.category-board-content { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; padding: 3.4% 4.2% 2.4%; }
+.category-board-winter-frame { position: absolute; inset: 0; z-index: 1; background: url("/winter-frame-overlay.png") center / 100% 100% no-repeat; pointer-events: none; }
+.category-board-content { position: relative; z-index: 2; display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; padding: 3.4% 4.2% 2.4%; }
 .category-board-heading { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 24px; padding: 0 1.2% 2.3%; }
 .category-board-kicker { display: block; margin-bottom: 9px; color: #f5d47a; font-size: clamp(10px, 1.05vw, 17px); font-weight: 800; letter-spacing: .24em; }
 .category-board-heading h1 { margin: 0; color: #fff; font-size: clamp(30px, 3.4vw, 58px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; text-shadow: 0 3px 20px rgba(0,0,0,.4); }
@@ -398,6 +399,7 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
   inset: 0;
   z-index: -1;
   background:
+    url("/winter-frame-overlay.png") center / 100% 100% no-repeat,
     linear-gradient(180deg, rgba(2, 11, 26, .025), rgba(2, 10, 24, .14)),
     radial-gradient(ellipse at 50% 48%, rgba(3, 17, 38, .015), rgba(2, 10, 25, .20) 90%);
   content: "";
