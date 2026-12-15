@@ -161,7 +161,8 @@ describe('Native visual system coverage', () => {
     expect(tickerSlide).not.toContain('PRASÁTKO');
     expect(recapSlide).toContain('HOG');
     expect(recapSlide).not.toContain('PRASÁTKO');
-    expect(recapSlide).toContain('Harley-Davidson, Inc.');
+    expect(recapSlide).toContain('native-ticker-logo-image');
+    expect(recapSlide).not.toContain('Harley-Davidson, Inc.');
   });
 
   it('reveals partner logos in music order and resolves to the VÍM finale', () => {
