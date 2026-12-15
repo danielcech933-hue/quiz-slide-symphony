@@ -56,6 +56,42 @@ describe('Native visual system coverage', () => {
     }
   });
 
+  it('uses the uploaded black-and-white outline images on slides 40–44 in country order', () => {
+    const expected = [
+      { id: 40, src: '/obrys_norsko.png', alt: 'Obrys státu OBRYS 01' },
+      { id: 41, src: '/obrys_kypr.png', alt: 'Obrys státu OBRYS 02' },
+      { id: 42, src: '/obrys_madarsko.png', alt: 'Obrys státu OBRYS 03' },
+      { id: 43, src: '/obrys_francie.png', alt: 'Obrys státu OBRYS 04' },
+      { id: 44, src: '/obrys_argentina.png', alt: 'Obrys státu OBRYS 05' },
+    ];
+    for (const item of expected) {
+      const slide = slides.find(candidate => candidate.id === item.id)!;
+      const markup = renderToStaticMarkup(<NativeSlideArtwork slide={slide} step={0} />);
+      expect(markup).toContain(`src="${item.src}"`);
+      expect(markup).toContain(`alt="${item.alt}"`);
+      expect(markup).toContain('native-outline-hero-image');
+    }
+  });
+
+  it('renders five matching coloured outline images in equal recap cards on slide 46', () => {
+    const recap = renderToStaticMarkup(<NativeSlideArtwork slide={slides[45]} step={0} />);
+    const expected = [
+      '/obrys norsko barevný.jpg',
+      '/obrys kypr barevný.jpg',
+      '/obrys madarsko barevný.jpg',
+      '/obrys francie barevný.jpg',
+      '/obrys argentina barevný.jpg',
+    ];
+    for (const src of expected) expect(recap).toContain(`src="${src}"`);
+    expect(recap.match(/native-outline-recap-image/g)).toHaveLength(5);
+    expect(recap.match(/native-outline-card/g)).toHaveLength(5);
+    expect(recap).toContain('NORSKO');
+    expect(recap).toContain('KYPR');
+    expect(recap).toContain('MAĎARSKO');
+    expect(recap).toContain('FRANCIE');
+    expect(recap).toContain('ARGENTINA');
+  });
+
   it('uses the five uploaded first-round flag images on slides 24–28 in the correct order', () => {
     const expected = [
       { id: 24, src: '/vlajka estonska.webp', alt: 'Vlajka UKÁZKA 1' },

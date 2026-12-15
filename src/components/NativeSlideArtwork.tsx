@@ -189,7 +189,7 @@ function WheelOfFortune({
   </div>;
 }
 
-const countryRounds: Record<number, { heading: string; subject: string; flagCode?: string; flagSrc?: string; symbol?: string; count: string }> = {
+const countryRounds: Record<number, { heading: string; subject: string; flagCode?: string; flagSrc?: string; outlineSrc?: string; symbol?: string; count: string }> = {
   24: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 1", flagSrc: "/vlajka estonska.webp", count: "01 / 05" },
   25: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 2", flagSrc: "/vlajka malty.webp", count: "02 / 05" },
   26: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 3", flagSrc: "/vlajka španělska.webp", count: "03 / 05" },
@@ -200,11 +200,11 @@ const countryRounds: Record<number, { heading: string; subject: string; flagCode
   34: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KANADA", flagSrc: "/vlajka kanady.webp", count: "03 / 05" },
   35: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "THAJSKO", flagSrc: "/vlajka thajska.webp", count: "04 / 05" },
   36: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "VIETNAM", flagSrc: "/vlajka vietnamu.webp", count: "05 / 05" },
-  40: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 01", count: "01 / 05" },
-  41: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 02", count: "02 / 05" },
-  42: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 03", count: "03 / 05" },
-  43: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 04", count: "04 / 05" },
-  44: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 05", count: "05 / 05" },
+  40: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 01", outlineSrc: "/obrys_norsko.png", count: "01 / 05" },
+  41: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 02", outlineSrc: "/obrys_kypr.png", count: "02 / 05" },
+  42: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 03", outlineSrc: "/obrys_madarsko.png", count: "03 / 05" },
+  43: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 04", outlineSrc: "/obrys_francie.png", count: "04 / 05" },
+  44: { heading: "UHÁDNI 5 OBRYSŮ STÁTŮ", subject: "OBRYS 05", outlineSrc: "/obrys_argentina.png", count: "05 / 05" },
   48: { heading: "UHÁDNI 5 TICKERŮ", subject: "WMT", symbol: "WMT", count: "01 / 05" },
   49: { heading: "UHÁDNI 5 TICKERŮ", subject: "JPY / TRY", symbol: "JPY / TRY", count: "02 / 05" },
   50: { heading: "UHÁDNI 5 TICKERŮ", subject: "ZW", symbol: "ZW", count: "03 / 05" },
@@ -235,11 +235,11 @@ const cityRecap = [
   ["/hanoj-hlavni-mesto-vietnamu-00.jpg", "VIETNAM", "HANOJ"],
 ];
 const outlineRecap = [
-  ["NORSKO", "ŠVÉDSKO · FINSKO · RUSKO"],
-  ["KYPR", "TURECKO · SÝRIE · LIBANON · IZRAEL · ŘECKO"],
-  ["MAĎARSKO", "RAKOUSKO · SLOVENSKO · UKRAJINA · RUMUNSKO · SRBSKO · CHORVATSKO · SLOVINSKO"],
-  ["FRANCIE", "BELGIE · LUCEMBURSKO · NĚMECKO · ŠVÝCARSKO · ITÁLIE · MONAKO · ANDORRA · ŠPANĚLSKO"],
-  ["ARGENTINA", "CHILE · BOLÍVIE · PARAGUAY · BRAZÍLIE · URUGUAY"],
+  ["NORSKO", "ŠVÉDSKO · FINSKO · RUSKO", "/obrys norsko barevný.jpg"],
+  ["KYPR", "TURECKO · SÝRIE · LIBANON · IZRAEL · ŘECKO", "/obrys kypr barevný.jpg"],
+  ["MAĎARSKO", "RAKOUSKO · SLOVENSKO · UKRAJINA · RUMUNSKO · SRBSKO · CHORVATSKO · SLOVINSKO", "/obrys madarsko barevný.jpg"],
+  ["FRANCIE", "BELGIE · LUCEMBURSKO · NĚMECKO · ŠVÝCARSKO · ITÁLIE · MONAKO · ANDORRA · ŠPANĚLSKO", "/obrys francie barevný.jpg"],
+  ["ARGENTINA", "CHILE · BOLÍVIE · PARAGUAY · BRAZÍLIE · URUGUAY", "/obrys argentina barevný.jpg"],
 ];
 const tickerRecap54 = [
   ["WMT", "Walmart Inc.", "Americký maloobchodní řetězec"],
@@ -433,7 +433,8 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
       </div>
       <div className="native-timed-card">
         <span className="native-timed-label">{isOutline ? "POZNEJ PODLE OBRYSU" : isTicker ? "BURZOVNÍ SYMBOL" : "POZNEJ PODLE VLAJKY"}</span>
-        {isOutline && outlineCode ? <CountryOutline code={outlineCode} /> :
+        {isOutline && item.outlineSrc ? <img src={item.outlineSrc} className="native-outline-hero-image" alt={`Obrys státu ${item.subject}`} /> :
+          isOutline && outlineCode ? <CountryOutline code={outlineCode} /> :
           isTicker ? <div className="native-ticker-symbol">{item.symbol}</div> :
           item.flagSrc ? <img src={item.flagSrc} className="native-flag-hero native-flag-hero-image" alt={`Vlajka ${item.subject}`} /> :
           item.flagCode ? <FlagArtwork code={item.flagCode} className="native-flag-hero" /> :
@@ -500,7 +501,9 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
       {nav}
       <Header eyebrow="REKAPITULACE · OBRYSY STÁTŮ" title="Státy a jejich sousedé" subtitle="Přehled zemí a okolních států." />
       <div className="native-outline-grid">{outlineRecap.map((item, i) => <article key={item[0]} className="native-outline-card">
-        <span className="native-outline-number">0{i + 1}</span><strong>{item[0]}</strong><p>{item[1]}</p>
+        <span className="native-outline-number">0{i + 1}</span>
+        <img className="native-outline-recap-image" src={item[2]} alt={`Barevný obrys státu ${item[0]}`} loading="eager" />
+        <strong>{item[0]}</strong><p>{item[1]}</p>
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;
