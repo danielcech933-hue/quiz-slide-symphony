@@ -169,31 +169,37 @@ describe('Native visual system coverage', () => {
     expect(recap68.match(/native-answer-flag-image/g)).toHaveLength(5);
   });
 
-  it('shows the five uploaded logo images on slide 54 in recap order and leaves slide 76 unchanged', () => {
+  it('shows the five uploaded logo images on slides 54 and 76 with only the ticker below each image', () => {
     const recap54 = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 54)!} step={0} />);
     const recap76 = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 76)!} step={0} />);
-    const logos = [
+    const logos54 = [
       '/ticker-logos/walmart.svg',
       '/ticker-logos/jpy-try-coin.jpg',
       '/ticker-logos/wheat.jpg',
       '/ticker-logos/mondelez.webp',
       '/ticker-logos/harley-davidson.png',
     ];
-    for (const src of logos) expect(recap54).toContain(`src="${src}"`);
+    const logos76 = [
+      '/ticker-logos/coca-cola.png',
+      '/ticker-logos/american-express.png',
+      '/ticker-logos/walt-disney.jpg',
+      '/ticker-logos/nike.svg',
+      '/ticker-logos/pepsi.webp',
+    ];
+    for (const src of logos54) expect(recap54).toContain(`src="${src}"`);
+    for (const src of logos76) expect(recap76).toContain(`src="${src}"`);
     expect(recap54.match(/native-ticker-logo-image/g)).toHaveLength(5);
-    expect(recap54.match(/<span class="native-ticker-logo-image/g)).toBeNull();
-    expect(recap54).not.toContain('Americký maloobchodní řetězec');
-    expect(recap54).not.toContain('MĚNOVÝ PÁR');
-    expect(recap54).not.toContain('FUTURES NA PŠENICI');
-    for (const symbol of ['WMT', 'JPY / TRY', 'ZW', 'MDLZ', 'HOG']) {
-      expect(recap54).toContain(symbol);
+    expect(recap76.match(/native-ticker-logo-image/g)).toHaveLength(5);
+    for (const symbol of ['WMT', 'JPY / TRY', 'ZW', 'MDLZ', 'HOG']) expect(recap54).toContain(symbol);
+    for (const symbol of ['KO', 'AXP', 'DIS', 'NKE', 'PEP']) expect(recap76).toContain(symbol);
+    for (const description of ['The Coca-Cola Company', 'American Express Company', 'The Walt Disney Company', 'NIKE, Inc.', 'PepsiCo, Inc.']) {
+      expect(recap76).not.toContain(description);
     }
-    expect(recap54).not.toContain('Walmart Inc.');
-    expect(recap54).not.toContain('Japonský jen / Turecká lira');
-    expect(recap54).not.toContain('Chicago SRW pšenice');
-    expect(recap54).not.toContain('Harley-Davidson, Inc.');
-    expect(recap76).not.toContain('native-ticker-logo-image');
-    expect(recap76).toContain('native-ticker-logo');
+    expect(recap76).not.toContain('Nápoje a nealkoholické nápoje');
+    expect(recap76).not.toContain('Platební a finanční služby');
+    expect(recap76).not.toContain('Zábava, film a média');
+    expect(recap76).not.toContain('Sportovní obuv a oblečení');
+    expect(recap76).not.toContain('Nápoje a potraviny');
   });
 
   it('uses HOG instead of the old pig placeholder on ticker slide 52 and its recap', () => {

@@ -262,6 +262,13 @@ const tickerRecap76 = [
   ["NKE", "NIKE, Inc.", "Sportovní obuv a oblečení"],
   ["PEP", "PepsiCo, Inc.", "Nápoje a potraviny"],
 ];
+const tickerLogos76 = [
+  "/ticker-logos/coca-cola.png",
+  "/ticker-logos/american-express.png",
+  "/ticker-logos/walt-disney.jpg",
+  "/ticker-logos/nike.svg",
+  "/ticker-logos/pepsi.webp",
+];
 const cityRecap84 = [
   ["🇫🇮", "FINSKO", "HELSINKY"],
   ["🇸🇮", "SLOVINSKO", "LUBLAŇ"],
@@ -527,11 +534,13 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
       {nav}
       <Header eyebrow="REKAPITULACE" title="Burzovní symboly" subtitle="Co jednotlivé značky představují." />
       <div className="native-ticker-grid">{items.map((item, i) => <article key={item[0]} className="native-ticker-card">
-        {id === 54
-          ? <img className="native-ticker-logo-image" src={tickerLogos54[i]} alt={`Logo / ilustrace ${item[0]}`} loading="eager" />
-          : <span className="native-ticker-logo">{item[0].slice(0, 4)}</span>}
+        <img
+          className="native-ticker-logo-image"
+          src={id === 54 ? tickerLogos54[i] : tickerLogos76[i]}
+          alt={`Logo / obrázek ${item[0]}`}
+          loading="eager"
+        />
         <b>{item[0]}</b>
-        {id === 76 && <><strong>{item[1]}</strong><span>{item[2]}</span></>}
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;
