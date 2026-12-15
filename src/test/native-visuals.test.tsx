@@ -89,6 +89,9 @@ describe('Native visual system coverage', () => {
     expect(cardsMarkup).not.toContain('native-outline-number');
     expect(cardsMarkup).not.toContain('<strong');
     expect(cardsMarkup).not.toContain('<p');
+    for (const country of ['NORSKO', 'KYPR', 'MAĎARSKO', 'FRANCIE', 'ARGENTINA']) {
+      expect(cardsMarkup).toContain(`class="native-outline-card-title">${country}</span>`);
+    }
   });
 
   it('uses the five uploaded first-round flag images on slides 24–28 in the correct order', () => {

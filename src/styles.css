@@ -1060,12 +1060,27 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 }
 .native-outline-card:nth-child(4) { grid-column: 2 / span 2; }
 .native-outline-card:nth-child(5) { grid-column: 4 / span 2; }
+.native-outline-card-title {
+  position: absolute;
+  z-index: 3;
+  top: clamp(7px,.9vh,12px);
+  left: 8px;
+  right: 8px;
+  color: #f7d88f;
+  font-size: clamp(12px,1.2vw,18px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: .08em;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,.8);
+  pointer-events: none;
+}
 .native-outline-recap-image {
   position: absolute;
-  inset: clamp(5px,.55vw,9px);
+  inset: clamp(30px,3.6vh,42px) 7px 7px;
   display: block;
-  width: calc(100% - clamp(10px,1.1vw,18px));
-  height: calc(100% - clamp(10px,1.1vw,18px));
+  width: calc(100% - 14px);
+  height: calc(100% - clamp(37px,4.2vh,49px));
   max-width: none;
   max-height: none;
   padding: 0;
@@ -1086,5 +1101,6 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
   .native-outline-card:nth-child(4),
   .native-outline-card:nth-child(5) { grid-column: span 1; }
   .native-outline-card:nth-child(5) { grid-column: 1 / -1; width: 50%; justify-self: center; }
-  .native-outline-recap-image { height: clamp(58px,9vh,86px); }
+  .native-outline-card-title { top: 5px; font-size: clamp(9px,1.8vw,13px); }
+  .native-outline-recap-image { inset: 25px 4px 4px; width: calc(100% - 8px); height: calc(100% - 29px); }
 }
