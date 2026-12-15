@@ -127,6 +127,27 @@ describe('Native visual system coverage', () => {
     expect(recap68).not.toContain('native-answer-flag-image');
   });
 
+  it('shows the five uploaded logo images on slide 54 in recap order and leaves slide 76 unchanged', () => {
+    const recap54 = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 54)!} step={0} />);
+    const recap76 = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 76)!} step={0} />);
+    const logos = [
+      '/walmart logo.svg',
+      '/japonský jen logo.JPG',
+      '/pšenice logo.jpg',
+      '/mendelez logo.webp',
+      '/harley davidson logo.png',
+    ];
+    for (const src of logos) expect(recap54).toContain(`src="${src}"`);
+    expect(recap54.match(/native-ticker-logo-image/g)).toHaveLength(5);
+    expect(recap54).toContain('Walmart Inc.');
+    expect(recap54).toContain('JPY / TRY');
+    expect(recap54).toContain('Chicago SRW pšenice');
+    expect(recap54).toContain('Mondelēz');
+    expect(recap54).toContain('Harley-Davidson, Inc.');
+    expect(recap76).not.toContain('native-ticker-logo-image');
+    expect(recap76).toContain('native-ticker-logo');
+  });
+
   it('uses HOG instead of the old pig placeholder on ticker slide 52 and its recap', () => {
     const tickerSlide = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 52)!} step={0} />);
     const recapSlide = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 54)!} step={0} />);

@@ -248,6 +248,13 @@ const tickerRecap54 = [
   ["MDLZ", "Mezinárodní letiště Mondelēz", "Potravinářská společnost"],
   ["HOG", "Harley-Davidson, Inc.", "Výrobce motocyklů"],
 ];
+const tickerLogos54 = [
+  "/walmart logo.svg",
+  "/japonský jen logo.JPG",
+  "/pšenice logo.jpg",
+  "/mendelez logo.webp",
+  "/harley davidson logo.png",
+];
 const tickerRecap76 = [
   ["KO", "The Coca-Cola Company", "Nápoje a nealkoholické nápoje"],
   ["AXP", "American Express Company", "Platební a finanční služby"],
@@ -514,7 +521,9 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
       {nav}
       <Header eyebrow="REKAPITULACE" title="Burzovní symboly" subtitle="Co jednotlivé značky představují." />
       <div className="native-ticker-grid">{items.map((item, i) => <article key={item[0]} className="native-ticker-card">
-        <span className="native-ticker-logo">{item[0].slice(0, 4)}</span>
+        {id === 54
+          ? <img className="native-ticker-logo-image" src={tickerLogos54[i]} alt={`Logo / ilustrace ${item[0]}`} loading="eager" />
+          : <span className="native-ticker-logo">{item[0].slice(0, 4)}</span>}
         <b>{item[0]}</b><strong>{item[1]}</strong><span>{item[2]}</span>
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />

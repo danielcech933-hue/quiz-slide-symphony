@@ -634,6 +634,18 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .native-ticker-card strong { color: #fff; font-size: clamp(10px,1vw,16px); }
 .native-ticker-card span { color: rgba(240,244,250,.68); font-size: clamp(8px,.78vw,12px); }
 .native-ticker-logo { position: relative !important; left: auto !important; top: auto !important; width: 78% !important; height: 42% !important; background-repeat: no-repeat; background-color: rgba(255,255,255,.08); border-radius: 8px; }
+.native-ticker-logo-image {
+  display: block;
+  width: min(82%,220px);
+  height: clamp(68px,10vh,122px);
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  padding: clamp(5px,.7vw,10px);
+  border: 1px solid rgba(245,213,139,.28);
+  border-radius: 9px;
+  background: rgba(255,255,255,.96);
+}
 .native-audio-round { justify-content: flex-start; padding-top: 3%; }
 .native-audio-tiles { position: relative; z-index: 2; display: grid; width: 100%; flex: 1; min-height: 0; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(8px,1vw,16px); align-items: center; }
 .native-audio-tiles.count-3 { grid-template-columns: repeat(3,minmax(0,1fr)); width: 88%; }
