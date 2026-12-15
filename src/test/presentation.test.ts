@@ -87,6 +87,13 @@ describe('Third-round countdown', () => {
   });
 });
 
+describe('Opening music transitions', () => {
+  it('uses gentle fades into slide 1 and from the music intro to slide 2', () => {
+    expect(animationManifest[1]?.transition).toEqual({ effect: 'fade', durationMs: 950 });
+    expect(animationManifest[2]?.transition).toEqual({ effect: 'fade', durationMs: 1250 });
+  });
+});
+
 describe('Presentation rules', () => {
   it('does not navigate before the first slide', () => { expect(clampSlide(0,92)).toBe(1); });
   it('does not navigate beyond the 92 original slides', () => { expect(clampSlide(93,92)).toBe(92); });

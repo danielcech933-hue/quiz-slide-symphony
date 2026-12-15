@@ -95,7 +95,8 @@ const smallFlags: AnimationRect = countdownCorner;
 
 
 const transitions: Record<number, SlideAnimation["transition"]> = {
-  2: { effect: "vortex", durationMs: 1400 },
+  1: { effect: "fade", durationMs: 950 },
+  2: { effect: "fade", durationMs: 1250 },
   3: { effect: "doors", durationMs: 400 },
   4: { effect: "cut", durationMs: 400 },
   5: { effect: "doors", durationMs: 400 },

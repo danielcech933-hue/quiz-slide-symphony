@@ -203,6 +203,27 @@ describe('Native visual system coverage', () => {
     expect(recap68).toContain('Irsko');
   });
 
+  it('reveals partner logos in stable phases and cross-fades the intro finale on slide 1', () => {
+    const intro = slides.find(slide => slide.id === 1)!;
+    const firstPartner = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={5000} />);
+    const allPartners = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={17000} />);
+    const finale = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={21000} />);
+
+    expect(firstPartner).toContain('data-intro-phase="partners-1"');
+    expect(firstPartner).toContain('native-intro-partner-grid count-1');
+    expect(firstPartner).toContain('RENKEI');
+    expect(allPartners).toContain('data-intro-phase="partners-4"');
+    expect(allPartners.match(/class="native-intro-partner native-intro-partner--/g)).toHaveLength(4);
+    expect(finale).toContain('data-intro-phase="finale"');
+    expect(finale).toContain('native-intro-heading-group--partners');
+    expect(finale).toContain('native-intro-heading-group--finale');
+    expect(finale).toContain('native-intro-partner-grid is-finale');
+    expect(finale).toContain('ZÁBAVNÝ KVÍZ ZNALOSTÍ');
+    for (const logo of ['/sponsors/renkei.webp', '/sponsors/brandlift.webp', '/sponsors/siris.webp', '/sponsors/vintas.webp']) {
+      expect(finale).toContain(`src="${logo}"`);
+    }
+  });
+
   it('uses the five uploaded first-round flag images on slides 24–28 in the correct order', () => {
     const expected = [
       { id: 24, src: '/vlajka estonska.webp', alt: 'Vlajka UKÁZKA 1' },

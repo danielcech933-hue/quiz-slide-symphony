@@ -328,24 +328,29 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
     const finale = elapsed >= INTRO_FINALE_START_MS;
     const layout = finale ? "is-finale" : `count-${visibleCount}`;
 
-    return <div className={`native-slide native-sponsor-intro ${finale ? "is-finale" : ""}`} data-intro-elapsed-ms={Math.floor(elapsed)}>
+    return <div
+      className={`native-slide native-sponsor-intro ${finale ? "is-finale" : ""}`}
+      data-intro-elapsed-ms={Math.floor(elapsed)}
+      data-intro-phase={finale ? "finale" : `partners-${visibleCount}`}
+    >
       <div className="native-intro-glow native-intro-glow--left" aria-hidden="true" />
       <div className="native-intro-glow native-intro-glow--right" aria-hidden="true" />
       <div className={`native-intro-heading ${finale ? "is-finale" : ""}`}>
-        {!finale ? <>
+        <div className="native-intro-heading-group native-intro-heading-group--partners">
           <span className="native-eyebrow">DĚKUJEME NAŠIM PARTNERŮM</span>
           <h1>PROJEKT PODPOŘILI</h1>
           <p>RENKEI · BRANDLIFT · SIRIS · VINTAS</p>
-        </> : <>
+        </div>
+        <div className="native-intro-heading-group native-intro-heading-group--finale">
           <div className="native-intro-brand-mark">VÍM</div>
           <span className="native-eyebrow">VÍM · VĚDOMOSTNÍ KVÍZ</span>
           <p>ZÁBAVNÝ KVÍZ ZNALOSTÍ</p>
-        </>}
+        </div>
       </div>
 
       {visibleCount > 0 && <div className={`native-intro-partner-grid ${layout}`}>
         {INTRO_PARTNERS.slice(0, visibleCount).map((partner, index) => (
-          <div key={partner.id} className={`native-intro-partner native-intro-partner--${partner.id}`} style={{ animationDelay: `${index * 70}ms` }}>
+          <div key={partner.id} className={`native-intro-partner native-intro-partner--${partner.id}`} style={{ animationDelay: `${index * 45}ms` }}>
             <span className="native-intro-partner-glint" aria-hidden="true" />
             <img src={partner.src} alt={partner.name} />
           </div>
