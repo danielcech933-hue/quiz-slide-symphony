@@ -41,10 +41,13 @@ describe('Native visual system coverage', () => {
     ]) {
       expect(slide84Markup).toContain(`src="${path}"`);
       expect(slide84Markup).toContain(`alt="${city}"`);
-      expect(slide84Markup).toContain(`<strong>${city}</strong>`);
+      expect(slide84Markup).toContain(`<span>${city}</span>`);
     }
     expect(slide38Markup.match(/native-recap-photo/g)).toHaveLength(5);
     expect(slide84Markup.match(/native-recap-photo/g)).toHaveLength(5);
+    for (const country of ['FINSKO', 'SLOVINSKO', 'KAZACHSTÁN', 'JIŽNÍ KOREA', 'NĚMECKO']) {
+      expect(slide84Markup).toContain(`<strong>${country}</strong>`);
+    }
     expect(slide38Markup).not.toContain('native-recap-flag');
     expect(slide84Markup).not.toContain('native-recap-flag');
     for (const country of ['FINSKO', 'SLOVINSKO', 'KAZACHSTÁN', 'JIŽNÍ KOREA', 'NĚMECKO']) {

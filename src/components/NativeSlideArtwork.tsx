@@ -510,9 +510,7 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
         {(id === 38 || id === 84)
           ? <img src={item[0]} className="native-recap-photo" alt={item[2]} loading="eager" />
           : <FlagArtwork code={({ "🇫🇮": "FI", "🇸🇮": "SI", "🇰🇿": "KZ", "🇰🇷": "KR", "🇩🇪": "DE" } as Record<string, string>)[item[0]] ?? "FI"} className="native-recap-flag" title={item[1]} />}
-        {id === 84
-          ? <strong>{item[2]}</strong>
-          : <><strong>{item[1]}</strong><span>{item[2]}</span></>}
+        <strong>{item[1]}</strong><span>{item[2]}</span>
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;
