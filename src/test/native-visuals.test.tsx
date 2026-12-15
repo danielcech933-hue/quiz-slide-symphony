@@ -84,7 +84,7 @@ describe('Native visual system coverage', () => {
     ];
     for (const src of expected) expect(recap).toContain(`src="${src}"`);
     expect(recap.match(/native-outline-recap-image/g)).toHaveLength(5);
-    expect(recap.match(/native-outline-card/g)).toHaveLength(5);
+    expect(recap.match(/class="native-outline-card"/g)).toHaveLength(5);
     const cardsMarkup = recap.slice(recap.indexOf('<div class="native-outline-grid">'), recap.indexOf('</div><button'));
     expect(cardsMarkup).not.toContain('native-outline-number');
     expect(cardsMarkup).not.toContain('<strong');
