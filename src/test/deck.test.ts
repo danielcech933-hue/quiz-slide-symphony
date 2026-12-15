@@ -54,7 +54,7 @@ describe('Original quiz deck integrity', () => {
     expect(menu.links).toEqual([
       { label: "Filmy", slide: 89 },
       { label: "Povolání", slide: 89 },
-      { label: "České nářečí", slide: 89 },
+      { label: "Činnosti a situace", slide: 89 },
       { label: "Osobnosti", slide: 89 },
     ]);
     expect(registry.find(slide => slide.id === 89)?.title).toBe("KOLO ŠTĚSTÍ");
