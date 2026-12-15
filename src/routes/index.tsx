@@ -251,6 +251,11 @@ function Presentation() {
     if (next) { const img = new Image(); img.src = next.image; }
   }, [index, display, next]);
   useEffect(() => {
+    const openingArtwork = new Image();
+    openingArtwork.decoding = 'async';
+    openingArtwork.src = '/child-face-portrait-kling-image-4-0-ai-playground-007855.png';
+  }, []);
+  useEffect(() => {
     if (!session || !('BroadcastChannel' in window)) return;
     const bc = new BroadcastChannel(`vim-deck-${session}`);
     channel.current = bc;
@@ -424,6 +429,16 @@ function Presentation() {
     setMusicNotice('');
   }, []);
 
+  const finishOriVideo = useCallback(() => {
+    setIntroVariant('intro');
+    setIntroStartedAt(0);
+    void navigate({
+      to: '.',
+      search: previous => ({ ...previous, introVariant: 'intro', introStartedAt: 0 }),
+      replace: true,
+    });
+  }, [navigate]);
+
   const startOriVideo = useCallback(() => {
     if (display || index !== 0) return;
     const startedAt = Date.now();
@@ -439,7 +454,7 @@ function Presentation() {
       video.pause();
       video.src = '/Ori_prichozi_hovor_8s.mp4';
       video.loop = false;
-      video.muted = connected;
+      video.muted = false;
       video.currentTime = 0;
       void video.play().catch(() => {
         setNotice('Přehrávání videa ORI bylo zablokováno. Klikněte na ORI ještě jednou.');
@@ -595,7 +610,7 @@ function Presentation() {
   const filtered = slides.filter(s => `${s.id} ${s.title}`.toLowerCase().includes(filter.toLowerCase()));
 
   if (display) return <main className="audience">
-    {!black && (index === 0 ? <IntroVideo audience variant={introVariant} startedAt={introStartedAt} muted={false} /> : <div className="audience-slide-stage"><AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []} skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))} wheelRotation={wheelRotation} wheelFromRotation={wheelFromRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} countdownStartedAt={countdownStartedAt} introElapsedMs={introElapsedMs} priority />{index === 1 && <div key={enteredAt} className="slide-one-opening-overlay" aria-hidden="true"><img src="/child-face-portrait-kling-image-4-0-ai-playground-007855.png" alt="" /></div>}</div>)}
+    {!black && (index === 0 ? <IntroVideo audience variant={introVariant} startedAt={introStartedAt} muted={true} /> : <div className="audience-slide-stage"><AnimatedSlide slide={slide} step={animationStep} enteredAt={enteredAt} revealStartedAt={revealStartedAt} timerStartedAt={timerStartedAt} hiddenCategorySlideIds={index === 4 ? usedCategories.filter(id => categorySlideIds.has(id)) : index === 21 ? usedCategories.filter(id => secondRoundCategorySlideIds.has(id)) : []} skipEntryAnimation={index === 4 && usedCategories.some(id => categorySlideIds.has(id))} wheelRotation={wheelRotation} wheelFromRotation={wheelFromRotation} wheelResult={wheelResult} wheelSpinStartedAt={wheelSpinStartedAt} countdownStartedAt={countdownStartedAt} introElapsedMs={introElapsedMs} priority />{index === 1 && <div key={enteredAt} className="slide-one-opening-overlay" aria-hidden="true"><img src="/child-face-portrait-kling-image-4-0-ai-playground-007855.png" alt="" /></div>}</div>)}
     {started && !connected && <div className="audience-connection-warning" role="status"><Monitor size={22}/><strong>Promítací okno ztratilo spojení</strong><span>Zkontrolujte, že moderátorský panel stále běží.</span></div>}
     {!started && <div className="audience-setup"><div><Monitor size={32}/><h1>Obrazovka pro diváky</h1><p>Přetáhněte toto okno na projektor nebo druhou obrazovku.<br/>Potom spusťte promítání. Ovládání zůstává na notebooku.</p><button className="primary-button" onClick={() => { setStarted(true); void fullscreen(); }}><Maximize size={18}/> Spustit promítání</button><p className="small-note">Zvuk přehrává moderátorský notebook. Připojte jeho zvuk k reproduktorům.</p></div></div>}
   </main>;
@@ -642,7 +657,7 @@ function Presentation() {
       <aside className="slide-sidebar"><div className="sidebar-title"><span>Vaše prezentace</span><span className="pill">{slides.length + 1}</span></div><label className="search-box"><Search size={15}/><input aria-label="Vyhledat snímek" placeholder="Najít snímek…" value={filter} onChange={e => setFilter(e.target.value)}/><kbd>⌕</kbd></label><div className="slide-list">{introMatches && <button key="intro-video" className={`slide-list-item ${index === 0 ? 'selected' : ''}`} aria-label="Přejít na úvodní video" aria-current={index === 0 ? 'step' : undefined} onClick={() => go(0)}><div className="thumbnail intro-video-thumbnail"><Play size={24}/><span>VIDEO SMYČKA</span><span className="slide-number">00</span></div><span className="thumbnail-title">Úvodní video · Smyčka</span></button>}{filtered.map(s => <button key={s.id} className={`slide-list-item ${s.id === index ? 'selected' : ''}`} aria-label={`Přejít na snímek ${s.id}`} aria-current={s.id === index ? 'step' : undefined} onClick={() => go(s.id)}><div className="thumbnail"><SlideImage slide={s}/><span className="slide-number">{String(s.id).padStart(2,'0')}</span>{s.audio.length > 0 && <span className="thumbnail-audio"><Volume2 size={12}/></span>}</div><span className="thumbnail-title">{s.title}</span></button>)}{filtered.length === 0 && !introMatches && <p className="small-note">Žádný odpovídající snímek.</p>}</div><div className="sidebar-footer"><Check size={14}/> 92 původních snímků + úvodní video</div></aside>
       <main className="main-workspace"><div className="page-heading"><div><div className="eyebrow">VAŠE PÓDIUM. VAŠE TEMPO.</div><h1>Všechno pod kontrolou<span>.</span></h1><p>Vy řídíte kvíz. Diváci vidí jen prezentaci.</p></div><div className="session-timer"><Clock3 size={17}/><span>{formatTime(seconds)}</span><button className="icon-button" aria-label={timerRunning ? 'Pozastavit časomíru' : 'Spustit časomíru'} onClick={() => setTimerRunning(v => !v)}>{timerRunning ? <Pause size={14}/> : <Play size={14}/>}</button><button className="icon-button" aria-label="Vynulovat časomíru" onClick={() => {setSeconds(0);setTimerRunning(false);}}><RotateCcw size={14}/></button></div></div>
       <div className="presentation-columns"><section className="current-panel"><div className="panel-caption"><span><i className="live-dot"/> AKTUÁLNĚ NA PLÁTNĚ</span><span>Snímek {index} <span className="muted-text">/ {slides.length}</span></span></div><div className={`main-stage ${black ? 'blacked' : ''}`} onClick={index === 0 ? undefined : advance} onTouchStart={e => {touchX.current = e.touches[0]?.clientX ?? null;}} onTouchEnd={e => { const x=e.changedTouches[0]?.clientX; if(index > 0 && x !== undefined && touchX.current !== null && Math.abs(x-touchX.current)>50) go(index+(x<touchX.current?1:-1)); touchX.current=null; }}>
-        {index === 0 ? <IntroVideo ref={introVideoRef} variant={introVariant} startedAt={introStartedAt} muted={connected} /> : <AnimatedSlide
+        {index === 0 ? <IntroVideo ref={introVideoRef} variant={introVariant} startedAt={introStartedAt} muted={false} onEnded={finishOriVideo} /> : <AnimatedSlide
           slide={slide}
           step={animationStep}
           enteredAt={enteredAt}
