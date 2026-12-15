@@ -1,8 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, AudioLines, Check, ChevronLeft, ChevronRight, CircleHelp, Clock3, ExternalLink, Flag, Grid2X2, Maximize, Monitor, Pause, PhoneCall, Play, RotateCcw, Search, Square, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, AudioLines, Check, ChevronLeft, ChevronRight, CircleHelp, Clock3, ExternalLink, Flag, Grid2X2, Maximize, Monitor, Music2, Pause, PhoneCall, Play, RotateCcw, Search, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { slides } from '@/data/deck';
+import { presenterMusicTracks } from '@/data/presenterMusic';
 import { SlideImage } from '@/components/SlideImage';
 import { IntroVideo } from '@/components/IntroVideo';
 import { AnimatedSlide } from '@/components/AnimatedSlide';
@@ -68,6 +69,12 @@ function Presentation() {
   const [audioTime, setAudioTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [notice, setNotice] = useState('');
+  const [musicTrack, setMusicTrack] = useState(0);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicTime, setMusicTime] = useState(0);
+  const [musicDuration, setMusicDuration] = useState(0);
+  const [musicVolume, setMusicVolume] = useState(80);
+  const [musicNotice, setMusicNotice] = useState('');
   const [help, setHelp] = useState(false);
   const [grid, setGrid] = useState(false);
   const [filter, setFilter] = useState('');
@@ -76,6 +83,7 @@ function Presentation() {
   const channel = useRef<BroadcastChannel | null>(null);
   const output = useRef<Window | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
+  const musicAudio = useRef<HTMLAudioElement | null>(null);
   const introVideoRef = useRef<HTMLVideoElement | null>(null);
   const prestartedSlide = useRef<number | null>(null);
   const state = useRef({ slide: index, black, step: animationStep, enteredAt, revealStartedAt, timerStartedAt, usedCategories, wheelRotation, wheelFromRotation, wheelResult, wheelSpinStartedAt, countdownStartedAt, introElapsedMs, introVariant, introStartedAt });
@@ -331,6 +339,9 @@ function Presentation() {
   useEffect(() => {
     if (audio.current) { audio.current.volume = volume / 100; audio.current.muted = muted; }
   }, [volume, muted]);
+  useEffect(() => {
+    if (musicAudio.current) musicAudio.current.volume = musicVolume / 100;
+  }, [musicVolume]);
 
   const playTrack = useCallback(async (n: number) => {
     const clip = index === 0 ? undefined : slide.audio[n];
@@ -357,6 +368,61 @@ function Presentation() {
       setNotice('Zvuk se nepodařilo spustit. Zkuste to znovu tlačítkem Přehrát.');
     }
   }, [slide, track, display, index]);
+
+  const selectMusicTrack = useCallback(async (nextTrack: number) => {
+    const selected = presenterMusicTracks[nextTrack];
+    const player = musicAudio.current;
+    if (!selected || !player || display) return;
+
+    setMusicTrack(nextTrack);
+    setMusicTime(0);
+    setMusicDuration(0);
+    setMusicNotice('');
+    try {
+      await restartAudio(player, selected.url);
+    } catch {
+      setMusicNotice('Hudbu se nepodařilo spustit. Zkuste skladbu pustit znovu.');
+    }
+  }, [display]);
+
+  const toggleMusicPlayback = useCallback(async () => {
+    const player = musicAudio.current;
+    const selected = presenterMusicTracks[musicTrack];
+    if (!player || !selected || display) return;
+
+    setMusicNotice('');
+    try {
+      const currentSource = player.currentSrc || player.src;
+      if (!isSameAudioSource(currentSource, selected.url, window.location.href)) {
+        await restartAudio(player, selected.url);
+      } else {
+        await toggleAudioPlayback(player);
+      }
+    } catch {
+      setMusicNotice('Hudbu se nepodařilo přehrát. Zkontrolujte připojení a zkuste to znovu.');
+    }
+  }, [musicTrack, display]);
+
+  const restartMusicTrack = useCallback(async () => {
+    const player = musicAudio.current;
+    const selected = presenterMusicTracks[musicTrack];
+    if (!player || !selected || display) return;
+    setMusicNotice('');
+    try {
+      await restartAudio(player, selected.url);
+    } catch {
+      setMusicNotice('Hudbu se nepodařilo spustit od začátku.');
+    }
+  }, [musicTrack, display]);
+
+  const stopMusicTrack = useCallback(() => {
+    const player = musicAudio.current;
+    if (!player) return;
+    player.pause();
+    player.currentTime = 0;
+    setMusicTime(0);
+    setMusicNotice('');
+  }, []);
 
   const startOriVideo = useCallback(() => {
     if (display || index !== 0) return;
@@ -557,6 +623,20 @@ function Presentation() {
       onError={() => setNotice('Zvuk se nepodařilo načíst. Zkontrolujte připojení a zkuste přehrávání znovu.')}
       preload="metadata"
     />
+    <audio
+      ref={musicAudio}
+      src={presenterMusicTracks[musicTrack]?.url}
+      preload="metadata"
+      onPlay={() => setMusicPlaying(true)}
+      onPause={() => setMusicPlaying(false)}
+      onEnded={event => {
+        setMusicPlaying(false);
+        setMusicTime(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : musicDuration);
+      }}
+      onTimeUpdate={event => setMusicTime(event.currentTarget.currentTime)}
+      onLoadedMetadata={event => setMusicDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
+      onError={() => setMusicNotice('Hudební soubor se nepodařilo načíst. Zkuste to znovu.')}
+    />
     <header className="topbar"><div className="wordmark">VÍM<span>Kvízová režie</span></div><div className="header-divider"/><span className="top-label">MODERÁTORSKÝ PULT</span><div className="top-actions"><span className={`connection ${connected ? 'is-connected' : ''}`}><i/>{connected ? 'Projektor připojen' : 'Projektor nepřipojen'}</span><button className="icon-button" aria-label="Nápověda" onClick={() => setHelp(true)}><CircleHelp size={20}/></button><button className="primary-button" onClick={openDisplay} disabled={!ready}><Monitor size={18}/><span>Otevřít promítací okno</span><ExternalLink size={15}/></button></div></header>
     <div className="workspace">
       <aside className="slide-sidebar"><div className="sidebar-title"><span>Vaše prezentace</span><span className="pill">{slides.length + 1}</span></div><label className="search-box"><Search size={15}/><input aria-label="Vyhledat snímek" placeholder="Najít snímek…" value={filter} onChange={e => setFilter(e.target.value)}/><kbd>⌕</kbd></label><div className="slide-list">{introMatches && <button key="intro-video" className={`slide-list-item ${index === 0 ? 'selected' : ''}`} aria-label="Přejít na úvodní video" aria-current={index === 0 ? 'step' : undefined} onClick={() => go(0)}><div className="thumbnail intro-video-thumbnail"><Play size={24}/><span>VIDEO SMYČKA</span><span className="slide-number">00</span></div><span className="thumbnail-title">Úvodní video · Smyčka</span></button>}{filtered.map(s => <button key={s.id} className={`slide-list-item ${s.id === index ? 'selected' : ''}`} aria-label={`Přejít na snímek ${s.id}`} aria-current={s.id === index ? 'step' : undefined} onClick={() => go(s.id)}><div className="thumbnail"><SlideImage slide={s}/><span className="slide-number">{String(s.id).padStart(2,'0')}</span>{s.audio.length > 0 && <span className="thumbnail-audio"><Volume2 size={12}/></span>}</div><span className="thumbnail-title">{s.title}</span></button>)}{filtered.length === 0 && !introMatches && <p className="small-note">Žádný odpovídající snímek.</p>}</div><div className="sidebar-footer"><Check size={14}/> 92 původních snímků + úvodní video</div></aside>
@@ -589,7 +669,17 @@ function Presentation() {
         {black && <div className="black-indicator"><Monitor size={24}/><span>Diváci nyní vidí černou obrazovku</span></div>}
       </div><div className="navigation-bar"><button className="secondary-button" aria-label="Předchozí snímek" disabled={index === 0} onClick={() => go(index-1)}><ArrowLeft size={18}/><span>Předchozí</span></button><div className="slide-position"><input aria-label="Číslo snímku" type="number" key={index} min="0" max={slides.length} defaultValue={index} onBlur={e => go(Number(e.currentTarget.value))} onKeyDown={e => {if(e.key==='Enter') e.currentTarget.blur();}}/><span>/ {slides.length}</span></div><button className="next-button" aria-label={index === 0 ? "Spustit kvíz" : "Další snímek"} disabled={index === slides.length} onClick={() => go(index+1)}>{index === 0 ? <><Play size={18}/><span>Spustit kvíz</span></> : <><span>Další snímek</span><ArrowRight size={18}/></>} </button>{index === 88 && <button className="secondary-button end-button" aria-label="Přejít na závěrečný snímek 92" onClick={() => go(92)}><Flag size={17}/><span>KONEC</span></button>}{index === 0 && <button className="secondary-button ori-button" onClick={startOriVideo} aria-pressed={introVariant === 'ori'}><PhoneCall size={17}/><span>ORI</span></button>}</div><div className="below-stage"><span><span className="keyboard-pair"><kbd>←</kbd><kbd>→</kbd></span> pro přepínání snímků</span><button className="text-button" onClick={() => setGrid(true)}><Grid2X2 size={15}/> Přehled snímků</button></div>
       <section className="notes-panel"><div className="panel-caption"><span>POZNÁMKY MODERÁTORA</span><span className="private-tag">Jen pro vás</span></div><p>{index === 0 ? 'Úvodní video se přehrává automaticky ve smyčce. Tlačítkem ORI spustíte druhé video; „Spustit kvíz“ přejde na původní snímek 1.' : (slide.notes || 'Tento snímek nemá poznámky v původní prezentaci.')}</p>{index > 0 && slide.links.length > 0 && <div className="original-links"><span>Původní odkazy na snímku</span>{slide.links.map((link,n) => <button className="link-chip" key={`${link.slide}-${n}`} onClick={() => go(link.slide)}>{link.label}<ChevronRight size={13}/><span>{link.slide}</span></button>)}</div>}</section></section>
-      <aside className="right-panels"><section className="next-panel"><div className="panel-caption"><span>NÁSLEDUJE</span><span>{next ? String(index+1).padStart(2,'0') : 'KONEC'}</span></div>{next ? <button className="next-preview" aria-label="Otevřít následující snímek" onClick={() => go(index+1)}><SlideImage slide={next}/><span className="preview-arrow"><ArrowRight size={18}/></span></button> : <div className="end-preview"><Check size={28}/><p>Konec prezentace</p></div>}<p className="next-title">{next?.title ?? 'Všech 92 snímků je za vámi.'}</p></section>
+      <aside className="right-panels"><section className="music-panel">
+        <div className="panel-caption"><span><Music2 size={15}/> HUDBA KDYKOLIV</span><span className="pill">MODERÁTOR</span></div>
+        <div className="music-track-list">{presenterMusicTracks.map((item, itemIndex) => <button key={item.id} type="button" className={`music-track-button ${musicTrack === itemIndex ? 'active' : ''}`} aria-pressed={musicTrack === itemIndex} onClick={() => void selectMusicTrack(itemIndex)}><span className="music-track-number">{String(itemIndex + 1).padStart(2, '0')}</span><span className="music-track-info"><strong>{item.title}</strong><small>{item.artist}</small></span><Play size={14}/></button>)}</div>
+        <div className={`music-status ${musicPlaying ? 'is-playing' : ''}`}><span className="music-status-icon"><Music2 size={18}/></span><span className="music-status-copy"><strong>{presenterMusicTracks[musicTrack]?.title}</strong><small>{musicPlaying ? 'Právě hraje' : musicTime > 0 && musicTime < musicDuration ? 'Pozastaveno' : 'Připraveno k přehrání'}</small></span>{musicPlaying && <span className="playing-dot"/>}</div>
+        <button type="button" className="music-play-button" onClick={() => void toggleMusicPlayback()} aria-label={musicPlaying ? 'Pozastavit hudbu' : musicTime > 0 && musicTime < musicDuration ? 'Pokračovat v hudbě' : 'Přehrát hudbu'} aria-pressed={musicPlaying}>{musicPlaying ? <Pause size={16}/> : <Play size={16}/>}<span>{musicPlaying ? 'Pozastavit' : musicTime > 0 && musicTime < musicDuration ? 'Pokračovat' : 'Přehrát'}</span></button>
+        <input className="music-seek" type="range" min="0" max={musicDuration || 0} step="0.1" value={Math.min(musicTime, musicDuration || 0)} aria-label="Pozice v hudbě" disabled={!musicDuration} onChange={event => { const time = Number(event.currentTarget.value); if (musicAudio.current) musicAudio.current.currentTime = time; setMusicTime(time); }}/>
+        <div className="time-labels music-time-labels"><span>{formatTime(musicTime)}</span><span>{formatTime(musicDuration)}</span></div>
+        <div className="music-secondary-controls"><button type="button" onClick={() => void restartMusicTrack()}><RotateCcw size={14}/> Od začátku</button><button type="button" onClick={stopMusicTrack}><Square size={12}/> Zastavit</button></div>
+        <div className="music-volume"><Volume2 size={15}/><input type="range" min="0" max="100" value={musicVolume} aria-label="Hlasitost hudby" onChange={event => setMusicVolume(Number(event.currentTarget.value))}/><span>{musicVolume}%</span></div>
+        {musicNotice && <p className="music-notice" role="status">{musicNotice}</p>}
+      </section><section className="next-panel"><div className="panel-caption"><span>NÁSLEDUJE</span><span>{next ? String(index+1).padStart(2,'0') : 'KONEC'}</span></div>{next ? <button className="next-preview" aria-label="Otevřít následující snímek" onClick={() => go(index+1)}><SlideImage slide={next}/><span className="preview-arrow"><ArrowRight size={18}/></span></button> : <div className="end-preview"><Check size={28}/><p>Konec prezentace</p></div>}<p className="next-title">{next?.title ?? 'Všech 92 snímků je za vámi.'}</p></section>
       <section className="audio-panel"><div className="panel-caption"><span><AudioLines size={15}/> ZVUK SNÍMKU</span><span className="pill">{slideAudio.length} {slideAudio.length === 1 ? 'stopa' : 'stop'}</span></div>{slideAudio.length ? <><div className={`audio-status ${playing ? 'playing' : ''}`}><div className="audio-symbol"><AudioLines size={25}/></div><div><strong>{slideAudio[track]?.label}</strong><span>{playing ? 'Právě hraje' : 'Připraveno k přehrání'}</span></div>{playing && <span className="playing-dot"/>}</div>{slideAudio.length>1 && <div className="track-list">{slideAudio.map((clip,n) => <button key={clip.url} className={`track-button ${track === n ? 'active' : ''}`} onClick={() => void playTrack(n)}><Play size={13}/>{clip.label}<span>{n+1}</span></button>)}</div>}<button
       className="audio-toggle-button"
       onClick={() => void toggleTrackPlayback()}

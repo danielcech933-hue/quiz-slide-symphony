@@ -1,7 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getQuestionPrompt } from '@/components/QuestionArtwork';
+import { presenterMusicTracks } from '@/data/presenterMusic';
 import { animationManifest, COUNTDOWN_COMPACT_FONT_SIZE, COUNTDOWN_COMPACT_OFFSET_Y, COUNTDOWN_MASK_COLOR, COUNTDOWN_COMPACT_RADIUS_X, COUNTDOWN_COMPACT_RADIUS_Y, getCountdownMaskGeometry } from '@/data/animationManifest';
 import { createWheelSpin, getRemainingCountdownSeconds, WHEEL_SPIN_DURATION_MS, WHEEL_TO_COUNTDOWN_DELAY_MS, AUTO_REVEAL_FIRST_DELAY_MS, AUTO_REVEAL_INTERVAL_MS, AUTO_REVEAL_SLIDE_IDS, applyAutoRevealStep, autoRevealSchedule, isAutoRevealSlide, startAutoReveal, clampSlide, isDisplayMessage, isSameAudioSource, parseUsedCategories, restartAudio, resolveSessionId, shouldAutoPlaySlideAudio, toggleAudioPlayback } from '@/lib/presentation';
+describe('Moderator music tracks', () => {
+  it('lists the two uploaded tracks from the public folder', () => {
+    expect(presenterMusicTracks.map(track => track.title)).toEqual(['We Are the Champions', 'Rocky Theme']);
+    expect(presenterMusicTracks.map(track => track.url)).toEqual([
+      '/Queen - We Are The Champions (Official Video Remastered).mp3',
+      '/Rocky Balboa - Theme Song (HD).mp3',
+    ]);
+  });
+});
+
 describe('Question prompt separation', () => {
   it('removes all answer choices from question titles without changing the prompt', () => {
     expect(getQuestionPrompt('V jakém státě bylo založeno divadlo MCHAT? A) Bělorusko B) Ukrajina C) Rusko D) Lotyšsko'))

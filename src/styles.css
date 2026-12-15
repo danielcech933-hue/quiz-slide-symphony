@@ -1357,3 +1357,34 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .end-button { border-color: color-mix(in srgb, var(--warm) 48%, var(--line)); color: var(--warm); background: color-mix(in srgb, var(--warm) 10%, var(--surface)); }
 .end-button:hover { border-color: var(--warm); background: color-mix(in srgb, var(--warm) 18%, var(--surface)); }
 @media (max-width: 1100px) { .navigation-bar .end-button span { display: inline; } }
+
+/* Persistent, moderator-only music player. Its audio element is independent of slide audio. */
+.music-panel { padding: 17px; margin-bottom: 20px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--warm) 28%, var(--soft-line)); border-radius: 9px; }
+.music-panel .panel-caption { font-size: 8px; letter-spacing: 1px; margin-bottom: 14px; }
+.music-track-list { display: grid; gap: 6px; margin-bottom: 15px; }
+.music-track-button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--text-soft); background: var(--surface-raised); text-align: left; }
+.music-track-button:hover,.music-track-button.active { border-color: var(--warm); background: color-mix(in srgb, var(--warm) 9%, var(--surface-raised)); color: var(--foreground); }
+.music-track-number { display: grid; place-items: center; width: 25px; height: 25px; flex: 0 0 auto; border-radius: 5px; background: color-mix(in srgb, var(--warm) 15%, transparent); color: var(--warm); font-size: 9px; font-weight: 800; }
+.music-track-info { display: grid; min-width: 0; gap: 3px; flex: 1; }
+.music-track-info strong { overflow: hidden; color: var(--foreground); font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.music-track-info small { color: var(--text-dim); font-size: 9px; }
+.music-track-button > svg { color: var(--warm); }
+.music-status { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0 0 13px; }
+.music-status-icon { display: flex; padding: 9px; border-radius: 8px; color: var(--warm); background: color-mix(in srgb, var(--warm) 12%, transparent); }
+.music-status-copy { display: grid; min-width: 0; gap: 4px; flex: 1; }
+.music-status-copy strong { overflow: hidden; color: var(--foreground); font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.music-status-copy small { color: var(--text-soft); font-size: 9px; }
+.music-status.is-playing .music-status-icon { animation: music-status-pulse 1.8s ease-in-out infinite alternate; }
+@keyframes music-status-pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warm) 0%, transparent); } to { box-shadow: 0 0 0 5px color-mix(in srgb, var(--warm) 12%, transparent); } }
+.music-play-button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; margin-bottom: 12px; padding: 11px 12px; border: 1px solid var(--warm); border-radius: 7px; color: #20180a; background: var(--warm); font-size: 11px; font-weight: 800; }
+.music-play-button:hover { filter: brightness(1.08); }
+.music-seek { display: block; width: 100%; margin: 0; accent-color: var(--warm); cursor: pointer; }
+.music-seek:disabled { cursor: not-allowed; opacity: .35; }
+.music-time-labels { margin: 6px 0 10px; }
+.music-secondary-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.music-secondary-controls button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 5px; padding: 7px 8px; background: transparent; color: var(--text-soft); font-size: 9px; }
+.music-secondary-controls button:hover { border-color: var(--warm); color: var(--warm); }
+.music-volume { display: flex; align-items: center; gap: 8px; padding-top: 11px; border-top: 1px solid var(--soft-line); color: var(--text-soft); }
+.music-volume input { flex: 1; min-width: 0; accent-color: var(--warm); cursor: pointer; }
+.music-volume > span { min-width: 30px; color: var(--text-soft); text-align: right; font-size: 9px; }
+.music-notice { margin: 9px 0 0; color: var(--warm); font-size: 9px; line-height: 1.5; }
