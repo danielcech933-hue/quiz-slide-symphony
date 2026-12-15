@@ -56,6 +56,39 @@ describe('Native visual system coverage', () => {
     }
   });
 
+  it('uses the five uploaded first-round flag images on slides 24–28 in the correct order', () => {
+    const expected = [
+      { id: 24, src: '/vlajka estonska.webp', alt: 'Vlajka UKÁZKA 1' },
+      { id: 25, src: '/vlajka malty.webp', alt: 'Vlajka UKÁZKA 2' },
+      { id: 26, src: '/vlajka španělska.webp', alt: 'Vlajka UKÁZKA 3' },
+      { id: 27, src: '/vlajka iránu.webp', alt: 'Vlajka UKÁZKA 4' },
+      { id: 28, src: '/vlajka rumunska.png', alt: 'Vlajka UKÁZKA 5' },
+    ];
+    for (const item of expected) {
+      const slide = slides.find(candidate => candidate.id === item.id)!;
+      const markup = renderToStaticMarkup(<NativeSlideArtwork slide={slide} step={0} />);
+      expect(markup).toContain(`src="${item.src}"`);
+      expect(markup).toContain(`alt="${item.alt}"`);
+      expect(markup).toContain('native-flag-hero-image');
+    }
+  });
+
+  it('uses the same five small flag images in slide 30 recap and keeps slide 68 unchanged', () => {
+    const recap30 = renderToStaticMarkup(<NativeSlideArtwork slide={slides[29]} step={0} />);
+    const recap68 = renderToStaticMarkup(<NativeSlideArtwork slide={slides[67]} step={0} />);
+    const paths = [
+      '/vlajka estonska.webp',
+      '/vlajka malty.webp',
+      '/vlajka španělska.webp',
+      '/vlajka iránu.webp',
+      '/vlajka rumunska.png',
+    ];
+    for (const path of paths) expect(recap30).toContain(`src="${path}"`);
+    expect(recap30.match(/native-answer-flag-image/g)).toHaveLength(5);
+    expect(recap68).toContain('native-answer-flag');
+    expect(recap68).not.toContain('native-answer-flag-image');
+  });
+
   it('reveals partner logos in music order and resolves to the VÍM finale', () => {
     const intro = slides[0];
     const opening = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={0} />);
@@ -80,16 +113,14 @@ describe('Native visual system coverage', () => {
     expect(finale).toContain('native-intro-partner-grid is-finale');
   });
 
-  it('renders every country flag as native vector artwork, never as a cropped slide image', () => {
-    const codes = ["EE","MT","ES","IR","RO","LV","CA","TH","VN","IT","LI","DZ","BG","IE","FI","SI","KZ","KR","DE","GB","LB","AO","MN","IL","CM","SD","CR","PT","VA","SM","UY","CZ"];
+  it('renders remaining country flags as native vector artwork', () => {
+    const codes = ["LV","CA","TH","VN","IT","LI","DZ","BG","IE","FI","SI","KZ","KR","DE","GB","LB","AO","MN","IL","CM","SD","CR","PT","VA","SM","UY","CZ"];
     for (const code of codes) {
       const markup = renderToStaticMarkup(<FlagArtwork code={code} />);
       expect(markup).toContain('<svg');
       expect(markup).toContain('Vlajka:');
       expect(markup).not.toContain('>?</text>');
     }
-    const slide28 = renderToStaticMarkup(<NativeSlideArtwork slide={slides[27]} step={0} />);
-    expect(slide28).toContain('Vlajka: Rumunsko');
   });
 
   it('uses a distinct silhouette for each country in the outline round', () => {

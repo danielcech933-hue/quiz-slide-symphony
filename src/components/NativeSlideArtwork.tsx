@@ -190,11 +190,11 @@ function WheelOfFortune({
 }
 
 const countryRounds: Record<number, { heading: string; subject: string; flagCode?: string; flagSrc?: string; symbol?: string; count: string }> = {
-  24: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 1", flagCode: "EE", count: "01 / 05" },
-  25: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 2", flagCode: "MT", count: "02 / 05" },
-  26: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 3", flagCode: "ES", count: "03 / 05" },
-  27: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 4", flagCode: "IR", count: "04 / 05" },
-  28: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 5", flagCode: "RO", count: "05 / 05" },
+  24: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 1", flagSrc: "/vlajka estonska.webp", count: "01 / 05" },
+  25: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 2", flagSrc: "/vlajka malty.webp", count: "02 / 05" },
+  26: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 3", flagSrc: "/vlajka španělska.webp", count: "03 / 05" },
+  27: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 4", flagSrc: "/vlajka iránu.webp", count: "04 / 05" },
+  28: { heading: "HÁDEJ VLAJKU", subject: "UKÁZKA 5", flagSrc: "/vlajka rumunska.png", count: "05 / 05" },
   32: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "ŠPANĚLSKO", flagSrc: "/vlajka španělska.webp", count: "01 / 05" },
   33: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "LOTYŠSKO", flagSrc: "/vlajka lotyšska.webp", count: "02 / 05" },
   34: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KANADA", flagSrc: "/vlajka kanady.webp", count: "03 / 05" },
@@ -459,12 +459,22 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
 
   if (id === 30 || id === 68) {
     const answers = id === 30
-      ? [["🇪🇪", "Estonsko"], ["🇲🇹", "Malta"], ["🇪🇸", "Španělsko"], ["🇮🇷", "Írán"], ["🇷🇴", "Rumunsko"]]
+      ? [
+          ["/vlajka estonska.webp", "Estonsko"],
+          ["/vlajka malty.webp", "Malta"],
+          ["/vlajka španělska.webp", "Španělsko"],
+          ["/vlajka iránu.webp", "Írán"],
+          ["/vlajka rumunska.png", "Rumunsko"],
+        ]
       : [["🇮🇹", "Itálie"], ["🇱🇮", "Lichtenštejnsko"], ["🇩🇿", "Alžírsko"], ["🇧🇬", "Bulharsko"], ["🇮🇪", "Irsko"]];
     return <div className="native-slide native-recap-list">
       <Header eyebrow="SPRÁVNÉ ODPOVĚDI" title="Rekapitulace" subtitle="Přehled pěti správných odpovědí." />
       <div className="native-answer-list">{answers.map((answer, i) => <div key={answer[1]} className="native-answer-row">
-        <span className="native-answer-number">{i + 1}</span><span className="native-answer-flag">{answer[0]}</span><strong>{answer[1]}</strong><span className="native-answer-check">✓</span>
+        <span className="native-answer-number">{i + 1}</span>
+        {id === 30
+          ? <img className="native-answer-flag-image" src={answer[0]} alt={`Vlajka ${answer[1]}`} />
+          : <span className="native-answer-flag">{answer[0]}</span>}
+        <strong>{answer[1]}</strong><span className="native-answer-check">✓</span>
       </div>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;

@@ -611,6 +611,7 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .native-answer-row { display: grid; grid-template-columns: 46px 90px 1fr 40px; align-items: center; min-height: clamp(48px,7.2vh,82px); padding: 0 2%; border: 1px solid rgba(242,211,137,.34); border-radius: 16px; background: linear-gradient(90deg, rgba(13,40,69,.95), rgba(7,22,43,.91)); box-shadow: 0 8px 18px rgba(0,0,0,.2); text-align: left; }
 .native-answer-number { display: grid; place-items: center; width: 32px; aspect-ratio: 1; border-radius: 50%; background: #e7b64f; color: #17243b; font-size: 16px; font-weight: 950; }
 .native-answer-flag { font-size: clamp(24px,2.2vw,36px); }
+.native-answer-flag-image { display: block; width: 58px; height: 34px; object-fit: contain; object-position: center; border-radius: 4px; background: rgba(255,255,255,.06); }
 .native-answer-row strong { color: #fff1cf; font-size: clamp(14px,1.4vw,22px); }
 .native-answer-check { color: #9de0a8; font-size: 22px; font-weight: 900; }
 .native-recap-cards { justify-content: flex-start; padding-top: 3%; }
