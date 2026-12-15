@@ -95,7 +95,7 @@ describe('Opening music transitions', () => {
 });
 
 describe('Presentation rules', () => {
-  it('does not navigate before the first slide', () => { expect(clampSlide(0,92)).toBe(1); });
+  it('keeps the separate intro video at slide 0 before the 92 original slides', () => { expect(clampSlide(0,92)).toBe(0); expect(clampSlide(-5,92)).toBe(0); expect(clampSlide(1,92)).toBe(1); });
   it('does not navigate beyond the 92 original slides', () => { expect(clampSlide(93,92)).toBe(92); });
   it('reuses the presenter session saved in the URL after a page refresh', () => {
     const createId = vi.fn(() => 'new-session');
@@ -153,7 +153,8 @@ describe('Presentation rules', () => {
     expect(isDisplayMessage({ type: 'state', slide: 90, black: false, countdownStartedAt: -1 })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 1, black: false, introElapsedMs: -1 })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 22, black: false, usedCategories: [5, 0] })).toBe(false);
-    expect(isDisplayMessage({ type: 'state', slide: 0, black: false })).toBe(false);
+    expect(isDisplayMessage({ type: 'state', slide: 0, black: false })).toBe(true);
+    expect(isDisplayMessage({ type: 'state', slide: -1, black: false })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 1.5, black: false })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 2, black: false, step: -1 })).toBe(false);
     expect(isDisplayMessage({ type: 'state', slide: 2, black: false, enteredAt: -10 })).toBe(false);
