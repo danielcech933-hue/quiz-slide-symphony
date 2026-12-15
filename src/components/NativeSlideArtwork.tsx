@@ -209,7 +209,7 @@ const countryRounds: Record<number, { heading: string; subject: string; flagCode
   49: { heading: "UHÁDNI 5 TICKERŮ", subject: "JPY / TRY", symbol: "JPY / TRY", count: "02 / 05" },
   50: { heading: "UHÁDNI 5 TICKERŮ", subject: "ZW", symbol: "ZW", count: "03 / 05" },
   51: { heading: "UHÁDNI 5 TICKERŮ", subject: "MDLZ", symbol: "MDLZ", count: "04 / 05" },
-  52: { heading: "UHÁDNI 5 TICKERŮ", subject: "PRASÁTKO", symbol: "PRASÁTKO", count: "05 / 05" },
+  52: { heading: "UHÁDNI 5 TICKERŮ", subject: "HOG", symbol: "HOG", count: "05 / 05" },
   62: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 01", flagCode: "IT", count: "01 / 05" },
   63: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 02", flagCode: "LI", count: "02 / 05" },
   64: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 03", flagCode: "DZ", count: "03 / 05" },
@@ -246,7 +246,7 @@ const tickerRecap54 = [
   ["JPY / TRY", "Japonský jen / Turecká lira", "MĚNOVÝ PÁR · nejde o firmu"],
   ["ZW", "Chicago SRW pšenice", "FUTURES NA PŠENICI · CBOT"],
   ["MDLZ", "Mezinárodní letiště Mondelēz", "Potravinářská společnost"],
-  ["PRASÁTKO", "Harley-Davidson, Inc.", "Výrobce motocyklů"],
+  ["HOG", "Harley-Davidson, Inc.", "Výrobce motocyklů"],
 ];
 const tickerRecap76 = [
   ["KO", "The Coca-Cola Company", "Nápoje a nealkoholické nápoje"],

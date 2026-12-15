@@ -127,6 +127,16 @@ describe('Native visual system coverage', () => {
     expect(recap68).not.toContain('native-answer-flag-image');
   });
 
+  it('uses HOG instead of the old pig placeholder on ticker slide 52 and its recap', () => {
+    const tickerSlide = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 52)!} step={0} />);
+    const recapSlide = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 54)!} step={0} />);
+    expect(tickerSlide).toContain('HOG');
+    expect(tickerSlide).not.toContain('PRASÁTKO');
+    expect(recapSlide).toContain('HOG');
+    expect(recapSlide).not.toContain('PRASÁTKO');
+    expect(recapSlide).toContain('Harley-Davidson, Inc.');
+  });
+
   it('reveals partner logos in music order and resolves to the VÍM finale', () => {
     const intro = slides[0];
     const opening = renderToStaticMarkup(<NativeSlideArtwork slide={intro} step={0} introElapsedMs={0} />);
