@@ -1393,12 +1393,16 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .audience-slide-stage { position: relative; width: 100%; height: 100%; }
 .slide-one-opening-overlay {
   position: absolute;
-  inset: 0;
-  z-index: 5;
+  top: 40%;
+  left: 50%;
+  z-index: 4;
   display: grid;
+  width: min(80%, 1080px);
+  height: 33%;
   place-items: center;
   overflow: hidden;
-  background: #070b13;
+  transform: translateX(-50%);
+  background: transparent;
   animation: slide-one-opening-hide 650ms ease 2.35s forwards;
   pointer-events: none;
 }
