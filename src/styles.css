@@ -1338,3 +1338,15 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
     max-height: 58%;
   }
 }
+
+
+/* The pre-roll video is a separate, unnumbered intro before the original 92 slides. */
+.intro-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: #020812; }
+.intro-video-thumbnail { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #f4d17c; background: radial-gradient(ellipse at center, #1a3b5f 0%, #09172b 72%); }
+.intro-video-thumbnail span:not(.slide-number) { font-size: 8px; font-weight: 850; letter-spacing: .16em; }
+.intro-start-button { position: absolute; z-index: 5; left: 50%; bottom: 20px; transform: translateX(-50%); display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 19px; border: 1px solid rgba(255,235,184,.85); border-radius: 999px; background: linear-gradient(135deg,#d9ac4e,#f6d982); color: #152034; box-shadow: 0 8px 26px rgba(0,0,0,.4); font-size: 11px; font-weight: 900; letter-spacing: .1em; white-space: nowrap; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.intro-start-button:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 11px 30px rgba(0,0,0,.48); }
+.intro-overview-thumbnail { display: flex; aspect-ratio: 4/3; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 5px; background: radial-gradient(ellipse at center, #1a3b5f 0%, #09172b 72%); color: #f4d17c; }
+.intro-overview-thumbnail strong { font-size: 9px; letter-spacing: .16em; }
+/* Slightly zoom only slide 1's background frame to crop the visible edge watermark. */
+.native-sponsor-intro::before { transform: scale(1.055); transform-origin: center; }
