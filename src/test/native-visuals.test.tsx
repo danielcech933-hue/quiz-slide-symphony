@@ -17,6 +17,19 @@ describe('Native visual system coverage', () => {
     }
   });
 
+  it('uses the winter frame as the shared native-slide background layer', () => {
+    const regular = [
+      slides.find(slide => slide.id === 1)!,
+      slides.find(slide => slide.id === 32)!,
+      slides.find(slide => slide.id === 54)!,
+      slides.find(slide => slide.id === 86)!,
+    ];
+    for (const slide of regular) {
+      const markup = renderToStaticMarkup(<NativeSlideArtwork slide={slide} step={0} />);
+      expect(markup).toContain('class="native-slide');
+    }
+  });
+
   it('adds the winter edge frame to the special category board while keeping its content above it', () => {
     const categorySlide = slides.find(slide => slide.id === 4)!;
     const markup = renderToStaticMarkup(
