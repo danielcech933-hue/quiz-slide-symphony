@@ -270,11 +270,11 @@ const tickerLogos76 = [
   "/ticker-logos/pepsi.webp",
 ];
 const cityRecap84 = [
-  ["🇫🇮", "FINSKO", "HELSINKY"],
-  ["🇸🇮", "SLOVINSKO", "LUBLAŇ"],
-  ["🇰🇿", "KAZACHSTÁN", "ASTANA"],
-  ["🇰🇷", "JIŽNÍ KOREA", "SOUL"],
-  ["🇩🇪", "NĚMECKO", "BERLÍN"],
+  ["/helsinky.jpeg", "FINSKO", "HELSINKY"],
+  ["/lublaň.jpg", "SLOVINSKO", "LUBLAŇ"],
+  ["/astana.jpg", "KAZACHSTÁN", "ASTANA"],
+  ["/soul.jpg", "JIŽNÍ KOREA", "SOUL"],
+  ["/berlín.jpg", "NĚMECKO", "BERLÍN"],
 ];
 
 
@@ -507,10 +507,12 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
       {nav}
       <Header eyebrow="REKAPITULACE" title="Správná hlavní města" subtitle="Pět států a jejich hlavní města." />
       <div className="native-recap-grid">{items.map((item, i) => <article key={item[1]} className="native-recap-card">
-        {id === 38
+        {(id === 38 || id === 84)
           ? <img src={item[0]} className="native-recap-photo" alt={item[2]} loading="eager" />
           : <FlagArtwork code={({ "🇫🇮": "FI", "🇸🇮": "SI", "🇰🇿": "KZ", "🇰🇷": "KR", "🇩🇪": "DE" } as Record<string, string>)[item[0]] ?? "FI"} className="native-recap-flag" title={item[1]} />}
-        <strong>{item[1]}</strong><span>{item[2]}</span>
+        {id === 84
+          ? <strong>{item[2]}</strong>
+          : <><strong>{item[1]}</strong><span>{item[2]}</span></>}
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;

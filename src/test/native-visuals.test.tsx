@@ -16,7 +16,7 @@ describe('Native visual system coverage', () => {
     }
   });
 
-  it('uses the five uploaded city photos on slide 38 without changing slide 84 flags', () => {
+  it('uses city photos on slides 38 and 84, with only the city name below slide 84 photos', () => {
     const slide38 = slides.find(slide => slide.id === 38)!;
     const slide84 = slides.find(slide => slide.id === 84)!;
     const slide38Markup = renderToStaticMarkup(<NativeSlideArtwork slide={slide38} step={0} />);
@@ -32,11 +32,24 @@ describe('Native visual system coverage', () => {
       expect(slide38Markup).toContain(`src="${path}"`);
       expect(slide38Markup).toContain(`alt="${city}"`);
     }
+    for (const [path, city] of [
+      ['/helsinky.jpeg', 'HELSINKY'],
+      ['/lublaň.jpg', 'LUBLAŇ'],
+      ['/astana.jpg', 'ASTANA'],
+      ['/soul.jpg', 'SOUL'],
+      ['/berlín.jpg', 'BERLÍN'],
+    ]) {
+      expect(slide84Markup).toContain(`src="${path}"`);
+      expect(slide84Markup).toContain(`alt="${city}"`);
+      expect(slide84Markup).toContain(`<strong>${city}</strong>`);
+    }
     expect(slide38Markup.match(/native-recap-photo/g)).toHaveLength(5);
-    expect(slide38Markup).toContain('native-recap-photo');
+    expect(slide84Markup.match(/native-recap-photo/g)).toHaveLength(5);
     expect(slide38Markup).not.toContain('native-recap-flag');
-    expect(slide84Markup).toContain('native-recap-flag');
-    expect(slide84Markup).not.toContain('/madrid.jpg');
+    expect(slide84Markup).not.toContain('native-recap-flag');
+    for (const country of ['FINSKO', 'SLOVINSKO', 'KAZACHSTÁN', 'JIŽNÍ KOREA', 'NĚMECKO']) {
+      expect(slide84Markup).not.toContain(`<strong>${country}</strong>`);
+    }
   });
 
   it('uses the uploaded national flag images on slides 32–36 in the correct country order', () => {
