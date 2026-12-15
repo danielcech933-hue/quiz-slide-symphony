@@ -131,14 +131,18 @@ describe('Native visual system coverage', () => {
     const recap54 = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 54)!} step={0} />);
     const recap76 = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 76)!} step={0} />);
     const logos = [
-      '/walmart logo.svg',
-      '/japonský jen logo.JPG',
-      '/pšenice logo.jpg',
-      '/mendelez logo.webp',
-      '/harley davidson logo.png',
+      '/ticker-logos/walmart.svg',
+      '/ticker-logos/jpy-try-coin.jpg',
+      '/ticker-logos/wheat.jpg',
+      '/ticker-logos/mondelez.webp',
+      '/ticker-logos/harley-davidson.png',
     ];
     for (const src of logos) expect(recap54).toContain(`src="${src}"`);
     expect(recap54.match(/native-ticker-logo-image/g)).toHaveLength(5);
+    expect(recap54.match(/<span class="native-ticker-logo-image/g)).toBeNull();
+    expect(recap54).not.toContain('Americký maloobchodní řetězec');
+    expect(recap54).not.toContain('MĚNOVÝ PÁR');
+    expect(recap54).not.toContain('FUTURES NA PŠENICI');
     expect(recap54).toContain('Walmart Inc.');
     expect(recap54).toContain('JPY / TRY');
     expect(recap54).toContain('Chicago SRW pšenice');

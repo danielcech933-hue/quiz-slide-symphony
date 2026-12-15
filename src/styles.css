@@ -628,23 +628,29 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
 .native-outline-card p { margin: 0; color: rgba(245,246,250,.78); font-size: clamp(9px,.92vw,14px); line-height: 1.4; }
 .native-outline-number { position: absolute; top: 9px; right: 12px; color: rgba(245,215,150,.25); font-size: clamp(18px,2vw,32px); font-weight: 950; }
 .native-ticker-recap { justify-content: flex-start; padding-top: 3%; }
-.native-ticker-grid { position: relative; z-index: 2; display: grid; width: 100%; flex: 1; min-height: 0; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); gap: 10px; }
-.native-ticker-card { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 7px; border: 1px solid rgba(245,213,139,.4); border-radius: 15px; background: rgba(5,20,41,.88); }
-.native-ticker-card b { color: #f6d78e; font-size: clamp(14px,1.5vw,24px); }
-.native-ticker-card strong { color: #fff; font-size: clamp(10px,1vw,16px); }
+.native-ticker-grid { position: relative; z-index: 2; display: grid; width: min(96%,1500px); flex: 1; min-height: 0; margin: 0 auto; grid-template-columns: repeat(6,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); gap: clamp(9px,1.1vw,16px); align-items: stretch; }
+.native-ticker-card { grid-column: span 2; display: flex; min-width: 0; min-height: 0; flex-direction: column; align-items: center; justify-content: flex-start; gap: clamp(3px,.55vh,7px); overflow: hidden; padding: clamp(7px,.8vw,12px); border: 1px solid rgba(245,213,139,.4); border-radius: 15px; background: rgba(5,20,41,.92); }
+.native-ticker-card:nth-child(4) { grid-column: 2 / span 2; }
+.native-ticker-card:nth-child(5) { grid-column: 4 / span 2; }
+.native-ticker-card b { flex: 0 0 auto; color: #f6d78e; font-size: clamp(13px,1.35vw,20px); line-height: 1.05; }
+.native-ticker-card strong { flex: 0 0 auto; max-width: 100%; color: #fff; font-size: clamp(9px,.86vw,13px); line-height: 1.12; text-align: center; }
 .native-ticker-card span { color: rgba(240,244,250,.68); font-size: clamp(8px,.78vw,12px); }
 .native-ticker-logo { position: relative !important; left: auto !important; top: auto !important; width: 78% !important; height: 42% !important; background-repeat: no-repeat; background-color: rgba(255,255,255,.08); border-radius: 8px; }
 .native-ticker-logo-image {
+  position: relative;
   display: block;
-  width: min(82%,220px);
-  height: clamp(68px,10vh,122px);
-  min-height: 0;
+  flex: 0 0 clamp(58px,8vh,92px);
+  flex-shrink: 0;
+  width: min(92%,260px);
+  height: clamp(58px,8vh,92px);
+  min-height: 58px;
+  max-height: none;
   object-fit: contain;
   object-position: center;
-  padding: clamp(5px,.7vw,10px);
-  border: 1px solid rgba(245,213,139,.28);
-  border-radius: 9px;
-  background: rgba(255,255,255,.96);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .native-audio-round { justify-content: flex-start; padding-top: 3%; }
 .native-audio-tiles { position: relative; z-index: 2; display: grid; width: 100%; flex: 1; min-height: 0; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(8px,1vw,16px); align-items: center; }
@@ -1115,4 +1121,10 @@ kbd { font: inherit; font-size: 9px; border: 1px solid var(--line); border-radiu
   .native-outline-card:nth-child(5) { grid-column: 1 / -1; width: 50%; justify-self: center; }
   .native-outline-card-title { top: 5px; font-size: clamp(9px,1.8vw,13px); }
   .native-outline-recap-image { inset: 25px 4px 4px; width: calc(100% - 8px); height: calc(100% - 29px); }
+  .native-ticker-grid { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); width: 100%; gap: 6px; }
+  .native-ticker-card, .native-ticker-card:nth-child(4), .native-ticker-card:nth-child(5) { grid-column: span 1; padding: 5px; gap: 3px; }
+  .native-ticker-card:nth-child(5) { grid-column: 1 / -1; width: 50%; justify-self: center; }
+  .native-ticker-logo-image { flex-basis: 54px; height: 54px; min-height: 54px; width: 94%; }
+  .native-ticker-card b { font-size: 12px; }
+  .native-ticker-card strong { font-size: 9px; }
 }

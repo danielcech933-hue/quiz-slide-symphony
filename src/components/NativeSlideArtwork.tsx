@@ -249,11 +249,11 @@ const tickerRecap54 = [
   ["HOG", "Harley-Davidson, Inc.", "Výrobce motocyklů"],
 ];
 const tickerLogos54 = [
-  "/walmart logo.svg",
-  "/japonský jen logo.JPG",
-  "/pšenice logo.jpg",
-  "/mendelez logo.webp",
-  "/harley davidson logo.png",
+  "/ticker-logos/walmart.svg",
+  "/ticker-logos/jpy-try-coin.jpg",
+  "/ticker-logos/wheat.jpg",
+  "/ticker-logos/mondelez.webp",
+  "/ticker-logos/harley-davidson.png",
 ];
 const tickerRecap76 = [
   ["KO", "The Coca-Cola Company", "Nápoje a nealkoholické nápoje"],
@@ -524,7 +524,8 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
         {id === 54
           ? <img className="native-ticker-logo-image" src={tickerLogos54[i]} alt={`Logo / ilustrace ${item[0]}`} loading="eager" />
           : <span className="native-ticker-logo">{item[0].slice(0, 4)}</span>}
-        <b>{item[0]}</b><strong>{item[1]}</strong><span>{item[2]}</span>
+        <b>{item[0]}</b><strong>{item[1]}</strong>
+        {id === 76 && <span>{item[2]}</span>}
       </article>)}</div>
       <ActionButton slide={slide} onNavigate={onNavigate} label="ZPĚT NA VÝBĚR" />
     </div>;
