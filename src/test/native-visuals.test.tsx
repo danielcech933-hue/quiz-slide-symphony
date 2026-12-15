@@ -94,6 +94,41 @@ describe('Native visual system coverage', () => {
     }
   });
 
+  it('uses the uploaded national flag images on slides 62–66 in the correct order', () => {
+    const expected = [
+      { id: 62, src: '/vlajka italie.webp', alt: 'Vlajka VLAJKA 01' },
+      { id: 63, src: '/vlajka lichtenštejnska.webp', alt: 'Vlajka VLAJKA 02' },
+      { id: 64, src: '/vlajka alžírska.svg', alt: 'Vlajka VLAJKA 03' },
+      { id: 65, src: '/vlajka bulharska.webp', alt: 'Vlajka VLAJKA 04' },
+      { id: 66, src: '/vlajka irska.svg', alt: 'Vlajka VLAJKA 05' },
+    ];
+    for (const item of expected) {
+      const slide = slides.find(candidate => candidate.id === item.id)!;
+      const markup = renderToStaticMarkup(<NativeSlideArtwork slide={slide} step={0} />);
+      expect(markup).toContain(`src="${item.src}"`);
+      expect(markup).toContain(`alt="${item.alt}"`);
+      expect(markup).toContain('native-flag-hero-image');
+    }
+  });
+
+  it('uses the same five small flag images in slide 68 recap, preserving slide 30 flags', () => {
+    const recap68 = renderToStaticMarkup(<NativeSlideArtwork slide={slides.find(slide => slide.id === 68)!} step={0} />);
+    const expected = [
+      '/vlajka italie.webp',
+      '/vlajka lichtenštejnska.webp',
+      '/vlajka alžírska.svg',
+      '/vlajka bulharska.webp',
+      '/vlajka irska.svg',
+    ];
+    for (const src of expected) expect(recap68).toContain(`src="${src}"`);
+    expect(recap68.match(/native-answer-flag-image/g)).toHaveLength(5);
+    expect(recap68).toContain('Itálie');
+    expect(recap68).toContain('Lichtenštejnsko');
+    expect(recap68).toContain('Alžírsko');
+    expect(recap68).toContain('Bulharsko');
+    expect(recap68).toContain('Irsko');
+  });
+
   it('uses the five uploaded first-round flag images on slides 24–28 in the correct order', () => {
     const expected = [
       { id: 24, src: '/vlajka estonska.webp', alt: 'Vlajka UKÁZKA 1' },

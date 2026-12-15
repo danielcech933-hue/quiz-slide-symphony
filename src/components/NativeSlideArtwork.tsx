@@ -210,11 +210,11 @@ const countryRounds: Record<number, { heading: string; subject: string; flagCode
   50: { heading: "UHÁDNI 5 TICKERŮ", subject: "ZW", symbol: "ZW", count: "03 / 05" },
   51: { heading: "UHÁDNI 5 TICKERŮ", subject: "MDLZ", symbol: "MDLZ", count: "04 / 05" },
   52: { heading: "UHÁDNI 5 TICKERŮ", subject: "HOG", symbol: "HOG", count: "05 / 05" },
-  62: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 01", flagCode: "IT", count: "01 / 05" },
-  63: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 02", flagCode: "LI", count: "02 / 05" },
-  64: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 03", flagCode: "DZ", count: "03 / 05" },
-  65: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 04", flagCode: "BG", count: "04 / 05" },
-  66: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 05", flagCode: "IE", count: "05 / 05" },
+  62: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 01", flagSrc: "/vlajka italie.webp", count: "01 / 05" },
+  63: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 02", flagSrc: "/vlajka lichtenštejnska.webp", count: "02 / 05" },
+  64: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 03", flagSrc: "/vlajka alžírska.svg", count: "03 / 05" },
+  65: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 04", flagSrc: "/vlajka bulharska.webp", count: "04 / 05" },
+  66: { heading: "HÁDEJ VLAJKU", subject: "VLAJKA 05", flagSrc: "/vlajka irska.svg", count: "05 / 05" },
   70: { heading: "UHÁDNI 5 TICKERŮ", subject: "KO", symbol: "KO", count: "01 / 05" },
   71: { heading: "UHÁDNI 5 TICKERŮ", subject: "AXP", symbol: "AXP", count: "02 / 05" },
   72: { heading: "UHÁDNI 5 TICKERŮ", subject: "DIS", symbol: "DIS", count: "03 / 05" },
@@ -474,12 +474,18 @@ export function NativeSlideArtwork({ slide, step = 0, hiddenCategorySlideIds = [
           ["/vlajka iránu.webp", "Írán"],
           ["/vlajka rumunska.png", "Rumunsko"],
         ]
-      : [["🇮🇹", "Itálie"], ["🇱🇮", "Lichtenštejnsko"], ["🇩🇿", "Alžírsko"], ["🇧🇬", "Bulharsko"], ["🇮🇪", "Irsko"]];
+      : [
+          ["/vlajka italie.webp", "Itálie"],
+          ["/vlajka lichtenštejnska.webp", "Lichtenštejnsko"],
+          ["/vlajka alžírska.svg", "Alžírsko"],
+          ["/vlajka bulharska.webp", "Bulharsko"],
+          ["/vlajka irska.svg", "Irsko"],
+        ];
     return <div className="native-slide native-recap-list">
       <Header eyebrow="SPRÁVNÉ ODPOVĚDI" title="Rekapitulace" subtitle="Přehled pěti správných odpovědí." />
       <div className="native-answer-list">{answers.map((answer, i) => <div key={answer[1]} className="native-answer-row">
         <span className="native-answer-number">{i + 1}</span>
-        {id === 30
+        {id === 30 || id === 68
           ? <img className="native-answer-flag-image" src={answer[0]} alt={`Vlajka ${answer[1]}`} />
           : <span className="native-answer-flag">{answer[0]}</span>}
         <strong>{answer[1]}</strong><span className="native-answer-check">✓</span>
