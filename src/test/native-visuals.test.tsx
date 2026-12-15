@@ -110,6 +110,23 @@ describe('Native visual system coverage', () => {
     }
   });
 
+  it('uses the uploaded national flag images on slides 78–82 in the correct country order', () => {
+    const expected = [
+      { id: 78, src: '/vlajka finska.webp', alt: 'Vlajka FINSKO' },
+      { id: 79, src: '/vlajka slovinska.webp', alt: 'Vlajka SLOVINSKO' },
+      { id: 80, src: '/vlajka kazachstán.png', alt: 'Vlajka KAZACHSTÁN' },
+      { id: 81, src: '/vlajka jižní korea.webp', alt: 'Vlajka JIŽNÍ KOREA' },
+      { id: 82, src: '/vlajka německa.png', alt: 'Vlajka NĚMECKO' },
+    ];
+    for (const item of expected) {
+      const slide = slides.find(candidate => candidate.id === item.id)!;
+      const markup = renderToStaticMarkup(<NativeSlideArtwork slide={slide} step={0} />);
+      expect(markup).toContain(`src="${item.src}"`);
+      expect(markup).toContain(`alt="${item.alt}"`);
+      expect(markup).toContain('native-flag-hero-image');
+    }
+  });
+
   it('uses the uploaded national flag images on slides 62–66 in the correct order', () => {
     const expected = [
       { id: 62, src: '/vlajka italie.webp', alt: 'Vlajka VLAJKA 01' },

@@ -220,11 +220,11 @@ const countryRounds: Record<number, { heading: string; subject: string; flagCode
   72: { heading: "UHÁDNI 5 TICKERŮ", subject: "DIS", symbol: "DIS", count: "03 / 05" },
   73: { heading: "UHÁDNI 5 TICKERŮ", subject: "NKE", symbol: "NKE", count: "04 / 05" },
   74: { heading: "UHÁDNI 5 TICKERŮ", subject: "PEP", symbol: "PEP", count: "05 / 05" },
-  78: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "FINSKO", flagCode: "FI", count: "01 / 05" },
-  79: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "SLOVINSKO", flagCode: "SI", count: "02 / 05" },
-  80: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KAZACHSTÁN", flagCode: "KZ", count: "03 / 05" },
-  81: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "JIŽNÍ KOREA", flagCode: "KR", count: "04 / 05" },
-  82: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "NĚMECKO", flagCode: "DE", count: "05 / 05" },
+  78: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "FINSKO", flagSrc: "/vlajka finska.webp", count: "01 / 05" },
+  79: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "SLOVINSKO", flagSrc: "/vlajka slovinska.webp", count: "02 / 05" },
+  80: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "KAZACHSTÁN", flagSrc: "/vlajka kazachstán.png", count: "03 / 05" },
+  81: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "JIŽNÍ KOREA", flagSrc: "/vlajka jižní korea.webp", count: "04 / 05" },
+  82: { heading: "UHÁDNI 5 HLAVNÍCH MĚST", subject: "NĚMECKO", flagSrc: "/vlajka německa.png", count: "05 / 05" },
 };
 
 const cityRecap = [
