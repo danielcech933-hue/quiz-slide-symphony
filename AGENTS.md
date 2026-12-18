@@ -31,7 +31,7 @@ use the editor.
 
 ## Presentation app
 - Keep the original deck registry in `src/data/deck.json` and resolve media through CDN pointers in `src/assets`; this allows slide updates without changing the player.
-- The `/` route uses validated `slide`, `mode` and `session` search parameters; the URL owns slide position so reloads preserve the current slide.
+- The presenter console lives at `/show/vim` (`src/routes/show.vim.tsx`); `/` forwards there with its query string. That route uses validated `slide`, `mode` and `session` search parameters; the URL owns slide position so reloads preserve the current slide.
 - Synchronize presenter and audience with a session-scoped BroadcastChannel on one browser/computer; no database or accounts are needed.
 - Play audio only in the moderator window and restart it on slide entry or replay; this avoids duplicated audio and audience autoplay restrictions.
 - Preserve original 4:3 slide proportions using the shared SlideImage renderer; no cropping or reconstructed quiz content.
