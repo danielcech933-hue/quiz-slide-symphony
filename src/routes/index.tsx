@@ -41,6 +41,8 @@ function StudioApp() {
 
 function Dashboard({ projects, view, onView, onOpen }: { projects: StudioProject[]; view: 'home' | 'projects' | 'templates'; onView: (view?: 'home' | 'projects' | 'templates') => void; onOpen: (id: string) => void }) {
   const [dialog, setDialog] = useState(false);
+  const [persistentStorage, setPersistentStorage] = useState(true);
+  useEffect(() => setPersistentStorage(projectStore.isPersistent()), []);
   const [type, setType] = useState<ProjectType>('presentation');
   const [name, setName] = useState('Moje prezentace');
   const [templateId, setTemplateId] = useState('');
@@ -63,6 +65,7 @@ function Dashboard({ projects, view, onView, onOpen }: { projects: StudioProject
       <nav><button className={view === 'home' ? 'active' : ''} onClick={() => onView('home')}>Domů</button><button className={view === 'projects' ? 'active' : ''} onClick={() => onView('projects')}>Moje projekty</button><button className={view === 'templates' ? 'active' : ''} onClick={() => onView('templates')}>Šablony</button></nav>
       <button className="st-button dark" onClick={() => start('presentation')}><Plus size={16} /> Nový projekt</button>
     </header>
+    {!persistentStorage && <div className="st-storage-warning" role="status">Ukládání v tomto prohlížeči není dostupné. Nové projekty zůstanou zachované jen do zavření této stránky.</div>}
     <div className="st-page">
       {view === 'home' && <>
         <section className="st-hero">
@@ -77,7 +80,7 @@ function Dashboard({ projects, view, onView, onOpen }: { projects: StudioProject
       </>}
       {view === 'projects' && <section className="st-library"><div className="st-page-title"><div><small>VAŠE TVORBA</small><h1>Moje projekty</h1><p>Všechny vaše prezentace, kvízy a show na jednom místě.</p></div><button className="st-button accent" onClick={() => start('presentation')}><Plus size={16} /> Nový projekt</button></div><label className="st-search"><Search size={16} /><input value={filter} onChange={e => setFilter(e.target.value)} placeholder="Hledat projekty…" /></label><div className="st-projects"><VimCard onOpen={() => window.location.assign('/show/vim')} />{shown.map(p => <ProjectCard key={p.id} project={p} open={() => onOpen(p.id)} rename={() => rename(p)} remove={() => remove(p)} />)}</div></section>}
       {view === 'templates' && <section className="st-library"><div className="st-page-title"><div><small>INSPIRACE PRO TVORBU</small><h1>Vyberte si šablonu</h1><p>Připravený základ upravíte podle svých představ.</p></div></div><div className="st-templates large">{TEMPLATES.map((t, i) => <TemplateCard key={t.id} template={t} i={i} onClick={() => start(t.type, t.id)} />)}</div></section>}
-      <footer className="st-footer"><b>SLIDE STUDIO</b><span>Váš prostor pro nápady.</span></footer>
+      <footer className="st-footer"><b>SLIDE STUDIO</b><span>Nové projekty se ukládají v tomto prohlížeči.</span></footer>
     </div>
     {dialog && <div className="st-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setDialog(false); }}><section className="st-dialog" role="dialog" aria-modal="true"><button className="st-close" onClick={() => setDialog(false)} aria-label="Zavřít"><X size={18} /></button><small>NOVÝ ZAČÁTEK</small><h2>Co jdeme vytvořit?</h2><p>Vyberte typ projektu a pojmenujte ho.</p><div className="st-type-grid">{(['presentation', 'quiz', 'show', 'blank'] as ProjectType[]).map(t => <button key={t} className={type === t ? 'chosen' : ''} onClick={() => { setType(t); setTemplateId(''); }}><b>{t === 'presentation' ? <Presentation /> : t === 'quiz' ? <Trophy /> : t === 'show' ? <Film /> : <Plus />}</b>{PROJECT_TYPE_INFO[t].label}{type === t && <Check size={14} />}</button>)}</div><label className="st-field">Název projektu<input autoFocus maxLength={80} value={name} onChange={e => setName(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') create(); }} /></label>{error && <p className="st-error">{error}</p>}<button className="st-button accent wide" onClick={create}><Plus size={16} /> Vytvořit projekt <ArrowRight size={16} /></button></section></div>}
     </main>;

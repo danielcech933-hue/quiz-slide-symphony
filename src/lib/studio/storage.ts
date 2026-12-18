@@ -77,7 +77,7 @@ export function createProjectRepository(storage: KeyValueStorage, key = STORAGE_
       return [];
     }
     const file = fileSchema.safeParse(parsed);
-    if (!file.success) return [];
+    if (!file.success || file.data.version !== SCHEMA_VERSION) return [];
     const projects: StudioProject[] = [];
     for (const entry of file.data.projects) {
       const project = projectSchema.safeParse(entry);
