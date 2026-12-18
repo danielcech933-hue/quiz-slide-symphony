@@ -42,7 +42,7 @@ const INTRO_PARTNERS = [
   { id: "siris", name: "SIRIS", src: "/sponsors/siris.webp" },
   { id: "vintas", name: "VINTAS", src: "/sponsors/vintas.webp" },
 ] as const;
-const INTRO_PARTNER_REVEALS_MS = [0, 7150, 11190, 16630] as const;
+const INTRO_PARTNER_REVEALS_MS = [3500, 7150, 11190, 16630] as const;
 const INTRO_FINALE_START_MS = 20250;
 
 const WHEEL_SEGMENTS = [10, 15, 20, 10, 15, 20] as const;

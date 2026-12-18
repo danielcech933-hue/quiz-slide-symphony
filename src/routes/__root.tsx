@@ -75,15 +75,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // The root metadata describes the VÍM quiz presentation app. Route-specific metadata may override it.
+    // The root metadata describes Slide Studio. Individual routes can supply their own metadata.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VÍM — Kvízová režie" },
-      { name: "description", content: "Moderátorský pult s původní prezentací a odděleným promítáním." },
-      { name: "author", content: "VÍM – Kvízová režie" },
-      { property: "og:title", content: "VÍM — Kvízová režie" },
-      { property: "og:description", content: "Moderátorský pult s původní prezentací a odděleným promítáním." },
+      { title: "Slide Studio — Tvorba prezentací a kvízů" },
+      { name: "description", content: "Vizuální studio pro tvorbu prezentací, kvízů a interaktivních show." },
+      { name: "author", content: "Slide Studio" },
+      { property: "og:title", content: "Slide Studio" },
+      { property: "og:description", content: "Vizuální studio pro tvorbu prezentací, kvízů a interaktivních show." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       

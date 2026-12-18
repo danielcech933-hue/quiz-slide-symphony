@@ -54,14 +54,28 @@ export const projectStore = {
   getServerSnapshot: () => EMPTY,
   /** Keeps the change on screen even when writing fails, then rethrows so the UI can warn. */
   save(project: StudioProject) {
-    cache = sortByRecent([...getSnapshot().filter(item => item.id !== project.id), project]);
+    const previous = getSnapshot();
+    cache = sortByRecent([...previous.filter(item => item.id !== project.id), project]);
     emit();
-    getRepository().save(project);
+    try {
+      getRepository().save(project);
+    } catch (error) {
+      cache = previous;
+      emit();
+      throw error;
+    }
   },
   remove(id: string) {
-    cache = getSnapshot().filter(item => item.id !== id);
+    const previous = getSnapshot();
+    cache = previous.filter(item => item.id !== id);
     emit();
-    getRepository().remove(id);
+    try {
+      getRepository().remove(id);
+    } catch (error) {
+      cache = previous;
+      emit();
+      throw error;
+    }
   },
   /** False when the browser blocks storage and projects live only until the tab closes. */
   isPersistent() {
