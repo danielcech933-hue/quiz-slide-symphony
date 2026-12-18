@@ -130,7 +130,7 @@ function Editor({ project: initial, index, onIndex, onBack, onPlay }: { project:
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = (project.name.trim().replace(/[\\/:*?"<>|]+/g, '-').replace(/\\s+/g, '-') || 'slide-studio-project') + '.json';
+    anchor.download = (project.name.replace(/[^a-zA-Z0-9-]+/g, '-') || 'slide-studio-project') + '.json';
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -152,7 +152,8 @@ function Editor({ project: initial, index, onIndex, onBack, onPlay }: { project:
         onDragLeave={event => { if (event.currentTarget === event.target) setDropIndex(current => current === i ? null : current); }}
         onDrop={event => {
           event.preventDefault();
-          const transferred = Number(event.dataTransfer.getData('text/plain'));
+          const transferText = event.dataTransfer.getData('text/plain');
+          const transferred = transferText ? Number(transferText) : -1;
           const from = dragIndex ?? (Number.isInteger(transferred) ? transferred : -1);
           if (from >= 0) reorder(from, i);
           setDragIndex(null);
