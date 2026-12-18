@@ -13,7 +13,7 @@ Nové projekty se v první etapě ukládají do úložiště aktuálního prohl�
 
 Editor nabízí plátno 16:9, seznam snímků, vlastnosti vybraného snímku, automatické ukládání a režim prezentování. Podporované typy snímků: titulní, text, obrázek, otázka se čtyřmi odpověďmi, odpočet a závěr. Snímky lze přidávat, duplikovat, mazat a přesouvat. U otázky se označuje správná odpověď; při prezentování se odhalí dalším stisknutím.
 
-Obrázky lze vložit URL adresou nebo nahrát jako soubor do 2,5 MB. Uložené obrázky jsou v této verzi součástí lokálního projektu v prohlížeči.
+Obrázky lze vložit URL adresou nebo nahrát jako soubor do 2,5 MB. Uložené obrázky jsou v této verzi součástí lokálního projektu v prohlížeči. V editoru lze projekt stáhnout jako JSON zálohu.
 
 ## Původní prezentace VÍM
 

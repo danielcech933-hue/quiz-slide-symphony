@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { z } from 'zod';
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowDown, AudioLines, BookOpen, Check, Clock3, Copy, Film, Grid2X2, ImagePlus, MonitorPlay, Pencil, Play, Plus, Presentation, Save, Search, Settings2, Sparkles, Trophy, Trash2, Type, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowDown, AudioLines, BookOpen, Check, Clock3, Copy, Download, Film, Grid2X2, ImagePlus, Maximize, MonitorPlay, Pencil, Play, Plus, Presentation, Save, Search, Settings2, Sparkles, Trophy, Trash2, Type, X } from 'lucide-react';
 import { SlideImage } from '@/components/SlideImage';
 import { slides as vimSlides } from '@/data/deck';
 import { addSlide, createProject, duplicateSlide, instantiateSlides, moveSlide, normalizeProjectName, PROJECT_TYPE_INFO, readableTextColor, removeSlide, renameProject, setAnswer, slideCountLabel, updateSlide, type ProjectType, type SlideKind, type StudioProject, type StudioSlide } from '@/lib/studio/model';
@@ -110,11 +110,32 @@ function Editor({ project: initial, index, onIndex, onBack, onPlay }: { project:
   const [addMenu, setAddMenu] = useState(false);
   const [error, setError] = useState('');
   const [nameDraft, setNameDraft] = useState(project.name);
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [dropIndex, setDropIndex] = useState<number | null>(null);
   useEffect(() => setNameDraft(project.name), [project.id, project.name]);
   const currentIndex = Math.max(0, Math.min(index, project.slides.length - 1));
   const slide = project.slides[currentIndex];
   const save = (next: StudioProject) => { try { projectStore.save(next); setError(''); } catch (e) { setError(e instanceof Error ? e.message : 'Uložení selhalo.'); } };
   const edit = (fn: (p: StudioProject) => StudioProject) => save(fn(project));
+  const reorder = (from: number, to: number) => {
+    if (from === to || from < 0 || to < 0 || from >= project.slides.length || to >= project.slides.length) return;
+    edit(p => moveSlide(p, from, to));
+    if (currentIndex === from) onIndex(to);
+    else if (from < currentIndex && to >= currentIndex) onIndex(currentIndex - 1);
+    else if (from > currentIndex && to <= currentIndex) onIndex(currentIndex + 1);
+  };
+  const exportBackup = () => {
+    const backup = { format: 'slide-studio-project', version: 1, project };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = (project.name.trim().replace(/[\\/:*?"<>|]+/g, '-').replace(/\\s+/g, '-') || 'slide-studio-project') + '.json';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  };
   const add = (kind: SlideKind) => { edit(p => addSlide(p, kind, slide ? currentIndex : -1)); onIndex(slide ? currentIndex + 1 : 0); setAddMenu(false); };
   const upload = (file?: File) => {
     if (!file || !slide) return;
@@ -122,9 +143,22 @@ function Editor({ project: initial, index, onIndex, onBack, onPlay }: { project:
     const reader = new FileReader(); reader.onload = () => edit(p => updateSlide(p, slide.id, { imageUrl: String(reader.result ?? '') })); reader.readAsDataURL(file);
   };
   return <main className="studio st-editor">
-    <header className="st-editor-top"><button className="st-brand" onClick={onBack}><span className="st-mark"><i /><i /><i /></span><b>slide<span>studio</span></b></button><button className="st-back" onClick={onBack}><ArrowLeft size={15} /> Projekty</button><input className="st-project-name" aria-label="Název projektu" value={nameDraft} onChange={e => setNameDraft(e.target.value)} onBlur={() => { const next = renameProject(project, nameDraft); setNameDraft(next.name); if (next !== project) save(next); }} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }} /><span className="st-saved"><Check size={13} /> {error ? 'Chyba uložení' : 'Uloženo'}</span><button className="st-button outline" onClick={onPlay}><Play size={14} /> Náhled</button><button className="st-button dark" onClick={onPlay}><MonitorPlay size={15} /> Prezentovat</button></header>
+    <header className="st-editor-top"><button className="st-brand" onClick={onBack}><span className="st-mark"><i /><i /><i /></span><b>slide<span>studio</span></b></button><button className="st-back" onClick={onBack}><ArrowLeft size={15} /> Projekty</button><input className="st-project-name" aria-label="Název projektu" value={nameDraft} onChange={e => setNameDraft(e.target.value)} onBlur={() => { const next = renameProject(project, nameDraft); setNameDraft(next.name); if (next !== project) save(next); }} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }} /><span className="st-saved"><Check size={13} /> {error ? 'Chyba uložení' : 'Uloženo'}</span><button className="st-button outline" onClick={exportBackup}><Download size={14} /> Záloha</button><button className="st-button outline" onClick={onPlay}><Play size={14} /> Náhled</button><button className="st-button dark" onClick={onPlay}><MonitorPlay size={15} /> Prezentovat</button></header>
     <div className="st-editor-grid">
-      <aside className="st-slide-list"><div className="st-rail-head">SNÍMKY <span>{project.slides.length}</span></div>{project.slides.map((s, i) => <div className={'st-thumb-wrap' + (i === currentIndex ? ' selected' : '')} key={s.id}><button className="st-thumb" onClick={() => onIndex(i)}><MiniSlide slide={s} /><span>{String(i + 1).padStart(2, '0')}</span></button><div className="st-thumb-buttons"><button title="Nahoru" aria-label="Posunout snímek nahoru" disabled={i === 0} onClick={() => { edit(p => moveSlide(p, i, i - 1)); if (currentIndex === i) onIndex(i - 1); else if (currentIndex === i - 1) onIndex(i); }}><ArrowUp /></button><button title="Dolů" aria-label="Posunout snímek dolů" disabled={i === project.slides.length - 1} onClick={() => { edit(p => moveSlide(p, i, i + 1)); if (currentIndex === i) onIndex(i + 1); else if (currentIndex === i + 1) onIndex(i); }}><ArrowDown /></button><button title="Duplikovat" onClick={() => { edit(p => duplicateSlide(p, s.id)); onIndex(i + 1); }}><Copy /></button><button title="Smazat" aria-label="Smazat snímek" onClick={() => { if (window.confirm('Smazat snímek?')) { edit(p => removeSlide(p, s.id)); if (i < currentIndex) onIndex(currentIndex - 1); else if (i === currentIndex) onIndex(Math.max(0, Math.min(i, project.slides.length - 2))); } }}><Trash2 /></button></div></div>)}<div className="st-add-wrap"><button className="st-add" onClick={() => setAddMenu(!addMenu)}><Plus size={14} /> Přidat snímek</button>{addMenu && <div className="st-add-menu">{(['title', 'text', 'image', 'question', 'countdown', 'ending'] as SlideKind[]).map(k => <button key={k} onClick={() => add(k)}>{k === 'title' ? 'Titulní' : k === 'text' ? 'Text' : k === 'image' ? 'Obrázek' : k === 'question' ? 'Otázka se 4 odpověďmi' : k === 'countdown' ? 'Odpočet' : 'Závěr'}</button>)}</div>}</div></aside>
+      <aside className="st-slide-list"><div className="st-rail-head">SNÍMKY <span>{project.slides.length}</span></div>{project.slides.map((s, i) => <div
+        className={'st-thumb-wrap' + (i === currentIndex ? ' selected' : '') + (dragIndex === i ? ' dragging' : '') + (dropIndex === i ? ' drop-target' : '')}
+        key={s.id}
+        onDragOver={event => { event.preventDefault(); setDropIndex(current => current === i ? current : i); }}
+        onDragLeave={event => { if (event.currentTarget === event.target) setDropIndex(current => current === i ? null : current); }}
+        onDrop={event => {
+          event.preventDefault();
+          const transferred = Number(event.dataTransfer.getData('text/plain'));
+          const from = dragIndex ?? (Number.isInteger(transferred) ? transferred : -1);
+          if (from >= 0) reorder(from, i);
+          setDragIndex(null);
+          setDropIndex(null);
+        }}
+      ><button className="st-thumb" draggable onDragStart={event => { setDragIndex(i); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(i)); }} onDragEnd={() => { setDragIndex(null); setDropIndex(null); }} onClick={() => onIndex(i)}><MiniSlide slide={s} /><span>{String(i + 1).padStart(2, '0')}</span></button><div className="st-thumb-buttons"><button title="Nahoru" aria-label="Posunout snímek nahoru" disabled={i === 0} onClick={() => reorder(i, i - 1)}><ArrowUp /></button><button title="Dolů" aria-label="Posunout snímek dolů" disabled={i === project.slides.length - 1} onClick={() => reorder(i, i + 1)}><ArrowDown /></button><button title="Duplikovat" onClick={() => { edit(p => duplicateSlide(p, s.id)); onIndex(i + 1); }}><Copy /></button><button title="Smazat" aria-label="Smazat snímek" onClick={() => { if (window.confirm('Smazat snímek?')) { edit(p => removeSlide(p, s.id)); if (i < currentIndex) onIndex(currentIndex - 1); else if (i === currentIndex) onIndex(Math.max(0, Math.min(i, project.slides.length - 2))); } }}><Trash2 /></button></div></div>)}<div className="st-add-wrap"><button className="st-add" onClick={() => setAddMenu(!addMenu)}><Plus size={14} /> Přidat snímek</button>{addMenu && <div className="st-add-menu">{(['title', 'text', 'image', 'question', 'countdown', 'ending'] as SlideKind[]).map(k => <button key={k} onClick={() => add(k)}>{k === 'title' ? 'Titulní' : k === 'text' ? 'Text' : k === 'image' ? 'Obrázek' : k === 'question' ? 'Otázka se 4 odpověďmi' : k === 'countdown' ? 'Odpočet' : 'Závěr'}</button>)}</div>}</div></aside>
       <section className="st-canvas"><div className="st-canvas-head"><span>{slide ? 'SNÍMEK ' + (currentIndex + 1) : 'PRÁZDNÉ PLÁTNO'}</span><span>FORMÁT 16:9</span></div>{slide ? <div className="st-canvas-frame"><Artwork slide={slide} /></div> : <div className="st-canvas-empty"><h2>Začněte prvním snímkem</h2><p>Vyberte typ snímku, který chcete vytvořit.</p><button className="st-button accent" onClick={() => add('title')}><Plus size={15} /> Přidat titulní snímek</button></div>}<div className="st-canvas-foot"><span>{project.slides.length ? (currentIndex + 1) + ' / ' + project.slides.length : 'Zatím žádné snímky'}</span><span><Save size={13} /> Automatické ukládání</span></div></section>
       <aside className="st-inspector"><h3><Settings2 size={16} /> Vlastnosti snímku</h3>{slide ? <>
         <small className="st-inspector-kind">{slide.kind.toUpperCase()}</small>
@@ -157,9 +191,21 @@ function Player({ project, index, onIndex, onExit }: { project: StudioProject; i
   const [revealed, setRevealed] = useState(false);
   const [seconds, setSeconds] = useState(slide?.countdownSeconds ?? 30);
   useEffect(() => { setRevealed(false); setSeconds(slide?.countdownSeconds ?? 30); }, [slide?.id]);
-  useEffect(() => { if (!slide || slide.kind !== 'countdown') return; const timer = window.setInterval(() => setSeconds(n => Math.max(0, n - 1)), 1000); return () => window.clearInterval(timer); }, [slide?.id]);
+  useEffect(() => {
+    if (!slide || slide.kind !== 'countdown') return;
+    const timer = window.setInterval(() => {
+      setSeconds(value => {
+        if (value <= 1) {
+          window.clearInterval(timer);
+          return 0;
+        }
+        return value - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [slide?.id]);
   const next = () => { if (slide?.kind === 'question' && !revealed) setRevealed(true); else if (index < project.slides.length - 1) onIndex(index + 1); else onExit(); };
   useEffect(() => { const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onExit(); if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); next(); } if (e.key === 'ArrowLeft' && index > 0) onIndex(index - 1); }; window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key); }, [index, revealed, slide?.id]);
   if (!slide) return <div className="st-player-empty">Tento projekt zatím nemá snímky. <button onClick={onExit}>Zpět do editoru</button></div>;
-  return <main className="st-player"><section className="st-player-stage"><Artwork slide={slide} />{slide.kind === 'countdown' && <strong className="st-player-time">{seconds}</strong>}{slide.kind === 'question' && revealed && <div className="st-reveal"><small>SPRÁVNÁ ODPOVĚĎ</small><b>{String.fromCharCode(65 + slide.correctAnswer)} · {slide.answers[slide.correctAnswer]}</b></div>}</section><footer><button onClick={onExit}><X size={15} /> Ukončit prezentaci</button><span>{index + 1} / {project.slides.length}</span><button onClick={next}>{slide.kind === 'question' && !revealed ? 'Odhalit odpověď' : 'Další snímek'} <ArrowRight size={15} /></button></footer></main>;
+  return <main className="st-player"><section className="st-player-stage"><Artwork slide={slide} />{slide.kind === 'countdown' && <strong className="st-player-time">{seconds}</strong>}{slide.kind === 'question' && revealed && <div className="st-reveal"><small>SPRÁVNÁ ODPOVĚĎ</small><b>{String.fromCharCode(65 + slide.correctAnswer)} · {slide.answers[slide.correctAnswer]}</b></div>}</section><footer><button onClick={onExit}><X size={15} /> Ukončit prezentaci</button><span>{index + 1} / {project.slides.length}</span><button onClick={() => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.(); }}><Maximize size={15} /> Celá obrazovka</button><button onClick={next}>{slide.kind === 'question' && !revealed ? 'Odhalit odpověď' : 'Další snímek'} <ArrowRight size={15} /></button></footer></main>;
 }
